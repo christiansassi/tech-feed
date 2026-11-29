@@ -434,7 +434,9 @@ function refreshPage() {
 }
 
 /**
- * Attach pull to refresh on touch screens: pulling down from the top of the page fills a ring, pushing back empties it, and a closed ring refreshes the page.
+ * Attach pull to refresh on touch screens: pulling down from the top of the page fills a ring and fades the page out by the same amount, pushing back undoes both, and a closed ring refreshes the page.
+ *
+ * The ring is as tall as the letters of the home link and comes down to its line.
  *
  * @returns {void}
  */
@@ -452,17 +454,24 @@ function bindPullToRefresh() {
 	let start = null;
 	let done = false;
 
+	// The page, the home link and the ring all read --pull from the body: 0 at rest, 1 when the ring is closed.
 	const show = (progress) => {
-		ring.style.setProperty("--progress", progress.toFixed(3));
+		document.body.style.setProperty("--pull", progress.toFixed(3));
 		ring.classList.toggle("active", progress > 0);
 	};
 
 	document.addEventListener("touchstart", (event) => {
 		// Only a pull that starts at the very top, with one finger and no layer open, counts.
 		const blocked = window.scrollY > 0 || event.touches.length !== 1 || document.querySelector(".follow-layer.open") || done;
+		const link = document.querySelector(".home-link");
 
 		start = blocked ? null : event.touches[0].clientY;
-		ring.classList.add("dragging");
+
+		if (link) {
+			ring.style.setProperty("--size", link.style.getPropertyValue("--text-height") || "0.9rem");
+		}
+
+		document.body.classList.add("pull-dragging");
 	}, {passive: true});
 
 	document.addEventListener("touchmove", (event) => {
@@ -473,7 +482,7 @@ function bindPullToRefresh() {
 
 		const progress = Math.min(Math.max((event.touches[0].clientY - start) / PULL_DISTANCE, 0), 1);
 
-		// While the finger pulls down the page stays still and the ring follows.
+		// While the finger pulls down the page stays still: only the ring and the fade follow it.
 		if (progress > 0) {
 			event.preventDefault();
 		}
@@ -483,20 +492,20 @@ function bindPullToRefresh() {
 		if (progress === 1) {
 			done = true;
 			start = null;
-			ring.classList.remove("dragging");
+			document.body.classList.remove("pull-dragging");
 			ring.classList.add("closed");
 			refreshPage();
 		}
 	}, {passive: false});
 
 	const release = () => {
+		document.body.classList.remove("pull-dragging");
 
 		if (done) {
 			return;
 		}
 
 		start = null;
-		ring.classList.remove("dragging");
 		show(0);
 	};
 
