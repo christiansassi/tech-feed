@@ -183,7 +183,7 @@ function coverRecipe(key) {
 }
 
 /**
- * Create the hidden canvas, the WebGL context and one program per style.
+ * Create the hidden canvas and the WebGL context shared by every cover; the programs are added as styles are used.
  *
  * @returns {{canvas: HTMLCanvasElement, gl: WebGLRenderingContext, programs: Object<string, WebGLProgram>}} Renderer shared by every cover.
  */
@@ -203,13 +203,31 @@ function createCoverRenderer() {
 	gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
 	gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 
+	// Styles are compiled the first time a cover needs them (see coverProgram): compiling all of them up front blocked the page for half a second.
 	const programs = {};
 
-	for (const [name, source] of Object.entries(COVER_STYLES)) {
+	return {canvas, gl, programs};
+}
+
+/**
+ * Return the program of a cover style, compiling it the first time.
+ *
+ * @param {{gl: WebGLRenderingContext, programs: Object<string, WebGLProgram>}} renderer Renderer from `createCoverRenderer`.
+ * @param {string} name Key of `COVER_STYLES`.
+ * @returns {WebGLProgram} Linked program.
+ */
+function coverProgram(renderer, name) {
+	if (!COVER_STYLES[name]) {
+		throw new RangeError("name must be a known style");
+	}
+
+	const {gl, programs} = renderer;
+
+	if (!programs[name]) {
 		const program = gl.createProgram();
 
 		gl.attachShader(program, compileShader(gl, gl.VERTEX_SHADER, VERTEX_GLSL));
-		gl.attachShader(program, compileShader(gl, gl.FRAGMENT_SHADER, COVER_PRELUDE + source));
+		gl.attachShader(program, compileShader(gl, gl.FRAGMENT_SHADER, COVER_PRELUDE + COVER_STYLES[name]));
 		gl.linkProgram(program);
 
 		if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
@@ -219,7 +237,7 @@ function createCoverRenderer() {
 		programs[name] = program;
 	}
 
-	return {canvas, gl, programs};
+	return programs[name];
 }
 
 /**
@@ -235,8 +253,8 @@ function drawCover(recipe) {
 
 	coverRenderer = coverRenderer || createCoverRenderer();
 
-	const {canvas, gl, programs} = coverRenderer;
-	const program = programs[recipe.style];
+	const {canvas, gl} = coverRenderer;
+	const program = coverProgram(coverRenderer, recipe.style);
 	const position = gl.getAttribLocation(program, "aPosition");
 
 	gl.useProgram(program);
@@ -263,7 +281,8 @@ function coverUrl(key) {
 	requireText("key", key);
 
 	if (!coverCache.has(key)) {
-		const result = coverQueue.then(async () => URL.createObjectURL(await drawCover(coverRecipe(key))));
+		// One frame passes before each cover, so the background keeps moving while the covers are drawn.
+		const result = coverQueue.then(() => new Promise((resolve) => requestAnimationFrame(resolve))).then(async () => URL.createObjectURL(await drawCover(coverRecipe(key))));
 
 		coverQueue = result.catch(() => {});
 		coverCache.set(key, result);

@@ -234,6 +234,7 @@ function startField(canvas, fieldSource, bands) {
 	const start = performance.now();
 	let frameId = 0;
 	let lastDraw = -Infinity;
+	let sizeStale = true;
 
 	/**
 	 * Match the drawing buffer to the canvas size, scaled down for speed.
@@ -262,7 +263,13 @@ function startField(canvas, fieldSource, bands) {
 	 */
 	function render(now) {
 		lastDraw = now;
-		resize();
+
+		// Reading the canvas size forces a layout, so it happens only after the window changed size, not on every frame while the page builds.
+		if (sizeStale) {
+			sizeStale = false;
+			resize();
+		}
+
 		gl.uniform1f(uTime, seed + (now - start) / 1000);
 		gl.drawArrays(gl.TRIANGLES, 0, 3);
 	}
@@ -304,6 +311,7 @@ function startField(canvas, fieldSource, bands) {
 	 * @returns {void}
 	 */
 	function onResize() {
+		sizeStale = true;
 
 		if (reduceMotion || document.hidden) {
 			render(performance.now());

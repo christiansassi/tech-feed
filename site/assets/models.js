@@ -107,12 +107,17 @@ function emptyState() {
 	return block;
 }
 
+// Rows drawn at once when the page opens, then per frame: drawing all the lines in one go blocked the page for over a second.
+const FIRST_ROWS = 60;
+
+const ROWS_PER_FRAME = 60;
+
 /**
- * Render the model lines, grouped by month, into a container.
+ * Render the model lines, grouped by month, into a container: the first lines at once, the rest a block per frame.
  *
  * @param {HTMLElement} container Element that receives the month groups.
  * @param {Array<{lab: object, model: object}>} entries Models from `loadModels`.
- * @returns {void}
+ * @returns {Promise<void>} Resolves when every line is in the page; the first FIRST_ROWS are there when the call returns.
  */
 function renderModels(container, entries) {
 	requireInstance("container", container, HTMLElement);
@@ -125,13 +130,13 @@ function renderModels(container, entries) {
 
 	if (!entries.length) {
 		container.append(emptyState());
-		return;
+		return Promise.resolve();
 	}
 
 	let rows = null;
 	let current = "";
 
-	for (const {lab, model} of entries) {
+	const add = ({lab, model}) => {
 		const month = Number.isInteger(model.date) ? monthOf(model.date) : "Undated";
 
 		if (month !== current) {
@@ -145,7 +150,17 @@ function renderModels(container, entries) {
 
 		row.append(labIcon(lab.slug), element("span", "model", model.label), element("span", "dots"), element("span", "lab", lab.label), element("span", "day", when));
 		rows.append(row);
-	}
+	};
+
+	entries.slice(0, FIRST_ROWS).forEach(add);
+
+	return (async () => {
+
+		for (let start = FIRST_ROWS; start < entries.length; start += ROWS_PER_FRAME) {
+			await new Promise((resolve) => requestAnimationFrame(resolve));
+			entries.slice(start, start + ROWS_PER_FRAME).forEach(add);
+		}
+	})();
 }
 
 /**
@@ -230,9 +245,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 	renderFollowing(labEntries(index), "labs");
 
 	if (container) {
-		renderModels(container, await loadModels(index));
-		watchLabNames(container);
+		const rest = renderModels(container, await loadModels(index));
+
+		// The first lines are in: they start their entrance and the loading blob goes; the lab names are fitted once every line is there.
 		cascade(container);
+		hideLoader();
+		await rest;
+		watchLabNames(container);
 	}
 
 	hideLoader();
