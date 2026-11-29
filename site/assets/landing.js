@@ -233,6 +233,7 @@ function startField(canvas, fieldSource, bands) {
 	const seed = Math.random() * 1000;
 	const start = performance.now();
 	let frameId = 0;
+	let lastDraw = -Infinity;
 
 	/**
 	 * Match the drawing buffer to the canvas size, scaled down for speed.
@@ -254,15 +255,30 @@ function startField(canvas, fieldSource, bands) {
 	}
 
 	/**
-	 * Draw one frame and schedule the next one unless motion is reduced.
+	 * Draw one frame of the field at a given time.
+	 *
+	 * @param {number} now Timestamp in milliseconds, on the `performance.now()` clock.
+	 * @returns {void}
+	 */
+	function render(now) {
+		lastDraw = now;
+		resize();
+		gl.uniform1f(uTime, seed + (now - start) / 1000);
+		gl.drawArrays(gl.TRIANGLES, 0, 3);
+	}
+
+	/**
+	 * Run the animation loop: draw when a new grain frame is due, then schedule the next check unless motion is reduced.
 	 *
 	 * @param {number} now Timestamp from `requestAnimationFrame`, in milliseconds.
 	 * @returns {void}
 	 */
 	function draw(now) {
-		resize();
-		gl.uniform1f(uTime, seed + (now - start) / 1000);
-		gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+		// The grain changes GRAIN_FPS times a second and the blobs move slowly, so drawing more often only costs time.
+		if (now - lastDraw >= 1000 / GRAIN_FPS - 1) {
+			render(now);
+		}
 
 		if (!reduceMotion && !document.hidden) {
 			frameId = requestAnimationFrame(draw);
@@ -282,13 +298,29 @@ function startField(canvas, fieldSource, bands) {
 		}
 	}
 
+	/**
+	 * Redraw at the new size: the running loop does it on its next frame; a still field (reduced motion, hidden tab) is drawn once now.
+	 *
+	 * @returns {void}
+	 */
+	function onResize() {
+
+		if (reduceMotion || document.hidden) {
+			render(performance.now());
+		} else {
+			lastDraw = -Infinity;
+		}
+	}
+
 	document.addEventListener("visibilitychange", onVisibility);
-	window.addEventListener("resize", () => draw(performance.now()));
+	// A resize only asks for a redraw: starting another loop here would stack loops on every resize, as phones fire many while scrolling.
+	window.addEventListener("resize", onResize);
 	frameId = requestAnimationFrame(draw);
 
 	return () => {
 		cancelAnimationFrame(frameId);
 		document.removeEventListener("visibilitychange", onVisibility);
+		window.removeEventListener("resize", onResize);
 	};
 }
 

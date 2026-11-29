@@ -1031,7 +1031,7 @@ body.hot-only .flip-card:not(.is-hot) {
 	background: #ee7c37;
 }
 
-/* Loading blob: a precomputed loop of the background blobs, centered while the page reads its data. It fades in only after 250 ms, so a fast load never shows it; the dark frame blends into the page and its square edges fade out. */
+/* Loading blob: a precomputed loop of the background blobs, centered while the page reads its data. It fades in only after 250 ms, so a fast load never shows it; lighten drops its dark frame, whose edges are already black, so no mask is needed. */
 .loader {
 	position: fixed;
 	top: 50%;
@@ -1042,8 +1042,6 @@ body.hot-only .flip-card:not(.is-hot) {
 	translate: -50% -50%;
 	pointer-events: none;
 	mix-blend-mode: lighten;
-	-webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%);
-	mask-image: radial-gradient(circle, #000 52%, transparent 71%);
 	opacity: 0;
 	animation: loader-in 0.3s ease 0.25s forwards;
 }
