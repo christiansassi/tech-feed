@@ -135,6 +135,8 @@ async function showUpdated() {
 			const time = when.toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit"});
 
 			node.textContent = `Updated ${day}, ${time}`;
+			// The time of the data on screen, which watchForUpdates compares with the server.
+			node.dataset.generated = String(index.generated_at);
 		}
 
 		if (line) {
@@ -515,3 +517,43 @@ function bindPullToRefresh() {
 
 document.addEventListener("DOMContentLoaded", bindPullToRefresh);
 
+// Time between two checks for newer data on the server, in milliseconds.
+const UPDATE_CHECK_MS = 5 * 60 * 1000;
+
+/**
+ * Refresh the page when its data was updated on the server after it was opened: check every UPDATE_CHECK_MS and when the tab comes back into view.
+ *
+ * The check compares the generation time of the page index with the time shown
+ * under the title. It waits while the page is hidden or the visitor reads the
+ * back of a card or a list, and tries again on the next check.
+ *
+ * @returns {void}
+ */
+function watchForUpdates() {
+	const node = document.querySelector(".updated[data-index]");
+
+	if (!node) {
+		return;
+	}
+
+	const check = async () => {
+		const seen = Number(node.dataset.generated);
+		const busy = document.hidden || document.body.classList.contains("refreshing") || document.querySelector(".flip-card.flipped, .follow-layer.open");
+
+		if (!seen || busy) {
+			return;
+		}
+
+		// A query string that changes every time gets past the cache of the GitHub Pages CDN as well.
+		const index = await getJson(`${node.dataset.index}?t=${Date.now()}`);
+
+		if (index && Number.isInteger(index.generated_at) && index.generated_at > seen) {
+			refreshPage();
+		}
+	};
+
+	setInterval(check, UPDATE_CHECK_MS);
+	document.addEventListener("visibilitychange", check);
+}
+
+document.addEventListener("DOMContentLoaded", watchForUpdates);
