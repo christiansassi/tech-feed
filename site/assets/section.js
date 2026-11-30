@@ -145,26 +145,106 @@ async function showUpdated() {
 	}
 }
 
+// Arrow to the home page in a filter chip, drawn with the thin stroke of the home link chevron.
+const HOME_ARROW = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg>';
+
 /**
- * Fill the chips of the Following layer, in alphabetical order, and the count on its button.
+ * Return the keys hidden in this browser under a storage key.
  *
- * Followed entries get the `on` class; the button shows how many there are,
- * followed by `noun`. With no entries (the index could not be read) the
- * "Following" part of the update line is removed instead.
+ * @param {string} storageKey Browser storage key, such as "tech-feed:hidden-labs".
+ * @returns {Set<string>} Hidden keys; empty when nothing is saved or storage is blocked.
+ */
+function loadHidden(storageKey) {
+	requireText("storageKey", storageKey);
+
+	try {
+		const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+
+		return new Set(Array.isArray(saved) ? saved.filter((key) => typeof key === "string") : []);
+	} catch {
+		return new Set();
+	}
+}
+
+/**
+ * Save the hidden keys in this browser under a storage key.
  *
- * @param {?Array<{label: string, on: boolean, icon: ?Node, url: ?string}>} entries Chips to show, each linking to its home page when it has a `url`, or null when the index is missing.
- * @param {string} noun Plural word after the count, such as "labs".
+ * @param {string} storageKey Browser storage key, such as "tech-feed:hidden-labs".
+ * @param {Set<string>} hidden Keys to save.
  * @returns {void}
  */
-function renderFollowing(entries, noun) {
+function saveHidden(storageKey, hidden) {
+	requireText("storageKey", storageKey);
+	requireInstance("hidden", hidden, Set);
+
+	try {
+		localStorage.setItem(storageKey, JSON.stringify([...hidden]));
+	} catch {
+		// Storage can be blocked (private mode); the choice then lasts until the page closes.
+	}
+}
+
+/**
+ * Hide the rows whose `data-key` is in `hidden`, drop the months left empty, and show `quiet` when there are rows and every one of them is hidden.
+ *
+ * @param {HTMLElement} container Element that holds the month groups of `.row` lines.
+ * @param {Set<string>} hidden Keys of the hidden rows.
+ * @param {HTMLElement} quiet Empty state shown when no row is left.
+ * @returns {void}
+ */
+function filterMonths(container, hidden, quiet) {
+	requireInstance("container", container, HTMLElement);
+	requireInstance("hidden", hidden, Set);
+	requireInstance("quiet", quiet, HTMLElement);
+
+	for (const row of container.querySelectorAll(".row")) {
+		row.classList.toggle("filtered", hidden.has(row.dataset.key));
+	}
+
+	for (const rows of container.querySelectorAll(".rows")) {
+		const empty = !rows.querySelector(".row:not(.filtered)");
+
+		rows.classList.toggle("filtered", empty);
+		rows.previousElementSibling.classList.toggle("filtered", empty);
+	}
+
+	// With no rows at all the page keeps its own empty state.
+	if (container.querySelector(".row")) {
+		quiet.hidden = Boolean(container.querySelector(".row:not(.filtered)"));
+	}
+}
+
+/**
+ * Fill the Following layer with filter chips, in alphabetical order: a click on a chip shows or hides its entries, the arrow in the chip opens its home page, and "Show all" and "Hide all" act on every chip that is not locked.
+ *
+ * Locked chips (entries the feed does not follow) stay off and do not toggle.
+ * The choice is saved under `storageKey` and `apply` runs after every change
+ * and once at the start. With no entries (the index could not be read) the
+ * "Following" part of the update line is removed instead.
+ *
+ * @param {?Array<{key: string, label: string, icon: ?Node, url: ?string, locked: ?boolean}>} entries Chips to show, or null when the index is missing.
+ * @param {string} noun Plural word after the count on the button, such as "labs".
+ * @param {Set<string>} hidden Keys of the hidden entries, changed in place.
+ * @param {string} storageKey Browser storage key of `hidden`.
+ * @param {function(): void} apply Function that shows and hides the entries of the page.
+ * @returns {void}
+ */
+function renderFilterChips(entries, noun, hidden, storageKey, apply) {
 	if (entries !== null && !Array.isArray(entries)) {
 		throw new TypeError("entries must be an array or null");
 	}
 
 	requireText("noun", noun);
+	requireInstance("hidden", hidden, Set);
+	requireText("storageKey", storageKey);
+
+	if (typeof apply !== "function") {
+		throw new TypeError("apply must be a function");
+	}
 
 	const trigger = document.querySelector(".follow-trigger");
 	const chips = document.querySelector(".follow-layer .chips");
+	const bulk = document.querySelector(".follow-layer .bulk");
 
 	if (!trigger || !chips) {
 		return;
@@ -176,28 +256,93 @@ function renderFollowing(entries, noun) {
 	}
 
 	const sorted = entries.slice().sort((a, b) => a.label.localeCompare(b.label, "en", {sensitivity: "base"}));
+	const open = sorted.filter((entry) => !entry.locked);
 
 	sorted.forEach((entry, position) => {
-		const chip = element(entry.url ? "a" : "span", entry.on ? "chip on" : "chip");
+		const chip = element("span", entry.locked ? "chip pick locked" : "chip pick");
+		const toggle = element("button", "toggle");
 
-		// A chip with a home page links to it in a new tab, as every external link of the site.
-		if (entry.url) {
-			chip.href = entry.url;
-			chip.target = "_blank";
-			chip.rel = "noopener";
-		}
-
+		chip.dataset.key = entry.key;
 		chip.style.setProperty("--k", position);
+		toggle.type = "button";
+		toggle.disabled = Boolean(entry.locked);
 
 		if (entry.icon) {
-			chip.append(entry.icon);
+			toggle.append(entry.icon);
 		}
 
-		chip.append(element("span", "", entry.label));
+		toggle.append(element("span", "", entry.label));
+		chip.append(toggle);
+
+		if (entry.url) {
+			const home = element("a", "home");
+
+			home.href = entry.url;
+			home.target = "_blank";
+			home.rel = "noopener";
+			home.innerHTML = HOME_ARROW;
+			home.setAttribute("aria-label", `${entry.label} home page`);
+			chip.append(home);
+		}
+
 		chips.append(chip);
 	});
 
-	trigger.textContent = `${entries.filter((entry) => entry.on).length} ${noun}`;
+	const refresh = () => {
+		for (const chip of chips.querySelectorAll(".chip:not(.locked)")) {
+			const shown = !hidden.has(chip.dataset.key);
+
+			chip.classList.toggle("on", shown);
+			chip.querySelector(".toggle").setAttribute("aria-pressed", String(shown));
+		}
+
+		saveHidden(storageKey, hidden);
+		apply();
+	};
+
+	// Clicks on a chip or on the bulk actions stay in the layer, which otherwise closes on any click that is not a link.
+	chips.addEventListener("click", (event) => {
+		const chip = event.target.closest(".chip");
+
+		if (!chip || event.target.closest(".home")) {
+			return;
+		}
+
+		event.stopPropagation();
+
+		if (chip.classList.contains("locked")) {
+			return;
+		}
+
+		if (!hidden.delete(chip.dataset.key)) {
+			hidden.add(chip.dataset.key);
+		}
+
+		refresh();
+	});
+
+	if (bulk) {
+		bulk.addEventListener("click", (event) => {
+			const button = event.target.closest("button");
+
+			event.stopPropagation();
+
+			if (!button) {
+				return;
+			}
+
+			hidden.clear();
+
+			if (button.dataset.all === "hide") {
+				open.forEach((entry) => hidden.add(entry.key));
+			}
+
+			refresh();
+		});
+	}
+
+	refresh();
+	trigger.textContent = `${open.length} ${noun}`;
 	trigger.closest(".following").classList.remove("pending");
 }
 

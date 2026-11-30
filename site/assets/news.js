@@ -8,12 +8,20 @@
  * items), the time in the visitor's time zone and the source with its icon
  * (`icons/index.json`). A click flips the card to its back, with the intro of
  * the article and the link to it. The All / Hot
- * filter above the cards hides the items that are not HOT. Load after
+ * filter above the cards hides the items that are not HOT, and the chips of the
+ * Sources layer choose which sources the page shows; the choice is kept in the
+ * browser. Load after
  * `landing.js`, `section.js`, `cover-styles.js` and `covers.js`.
  */
 
 // Icon file of each source, by source name, from `icons/index.json` (written by the Raspberry updater).
 const SOURCE_ICONS = new Map();
+
+// Browser storage key of the sources the visitor hid; hidden ones are saved, so a source added later shows by default.
+const HIDDEN_KEY = "tech-feed:hidden-sources";
+
+// Names of the hidden sources, read once when the page opens.
+const HIDDEN_SOURCES = loadHidden(HIDDEN_KEY);
 
 /**
  * Return the date and time of a Unix timestamp in the visitor's time zone, such as "Nov 26, 09:50".
@@ -105,6 +113,7 @@ function newsCard(item, position) {
 	card.setAttribute("role", "button");
 	card.setAttribute("aria-pressed", "false");
 	card.style.setProperty("--j", position);
+	card.dataset.key = item.source || "";
 	image.alt = "";
 	image.draggable = false;
 	source.title = item.source || "";
@@ -266,10 +275,10 @@ function renderNews(grid, items) {
 }
 
 /**
- * Return the chips of the Following layer: one per publisher, all followed.
+ * Return the chips of the Sources layer: one per publisher.
  *
  * @param {?object} index Parsed `index.json`, or null when it could not be read.
- * @returns {?Array<{label: string, on: boolean, icon: ?Node, url: ?string}>} One entry per publisher, with its icon when there is one and its home page, or null without an index.
+ * @returns {?Array<{key: string, label: string, icon: ?Node, url: ?string}>} One entry per publisher, with its icon when there is one and its home page, or null without an index.
  */
 function sourceEntries(index) {
 	if (index !== null && typeof index !== "object") {
@@ -285,7 +294,29 @@ function sourceEntries(index) {
 
 	index.sources.forEach((source) => typeof source.label === "string" && !homes.has(source.label) && homes.set(source.label, typeof source.home === "string" && source.home ? source.home : null));
 
-	return [...homes].map(([label, url]) => ({label, on: true, icon: SOURCE_ICONS.has(label) ? faviconIcon(SOURCE_ICONS.get(label)) : null, url}));
+	return [...homes].map(([label, url]) => ({key: label, label, icon: SOURCE_ICONS.has(label) ? faviconIcon(SOURCE_ICONS.get(label)) : null, url}));
+}
+
+/**
+ * Hide the cards of the hidden sources, and show the empty state when there are cards but none is left in view, the All / Hot filter included.
+ *
+ * @param {HTMLElement} grid Element that holds the cards.
+ * @returns {void}
+ */
+function applySourceFilter(grid) {
+	requireInstance("grid", grid, HTMLElement);
+
+	const cards = [...grid.querySelectorAll(".flip-card")];
+	const quiet = document.querySelector(".empty");
+
+	for (const card of cards) {
+		card.classList.toggle("filtered", HIDDEN_SOURCES.has(card.dataset.key));
+	}
+
+	// With no cards at all the page keeps its own empty state.
+	if (cards.length && quiet) {
+		quiet.hidden = cards.some((card) => getComputedStyle(card).display !== "none");
+	}
 }
 
 /**
@@ -357,6 +388,7 @@ function bindNewsFilter(items) {
 		document.body.classList.toggle("hot-only", button.dataset.filter === "hot");
 		filter.querySelectorAll("button").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
 		placeThumb(filter, button, true);
+		applySourceFilter(document.querySelector(".cards"));
 		replayEntrance(document.querySelector(".cards"));
 	});
 
@@ -409,7 +441,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 	}
 
 	bindFollowing();
-	renderFollowing(sourceEntries(index), "sources");
 
 	if (grid) {
 		const items = await loadNews(index);
@@ -417,6 +448,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 		const filter = bindNewsFilter(items);
 
 		renderNews(grid, items);
+
+		// The chips apply the saved choice at once; the entrance then numbers only the cards left in view.
+		renderFilterChips(sourceEntries(index), "sources", HIDDEN_SOURCES, HIDDEN_KEY, () => applySourceFilter(grid));
+		replayEntrance(grid);
 
 		if (filter) {
 			revealFilter(filter, grid);

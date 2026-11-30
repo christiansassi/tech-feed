@@ -7,8 +7,16 @@
  * soonest first. When there is nothing to list, show the message already in the
  * page. The "Following N conferences" button opens a layer (from `section.js`)
  * that lists every conference the feed checks, so a missing edition can be told
- * apart from a missing conference. Load after `landing.js` and `section.js`.
+ * apart from a missing conference; its chips choose which conferences the list
+ * shows, and the choice is kept in the browser. Load after `landing.js` and
+ * `section.js`.
  */
+
+// Browser storage key of the conferences the visitor hid; hidden ones are saved, so a conference added later shows by default.
+const HIDDEN_KEY = "tech-feed:hidden-conferences";
+
+// Names of the hidden conferences, read once when the page opens.
+const HIDDEN_CONFERENCES = loadHidden(HIDDEN_KEY);
 
 const TICKET_TAGS = {
 	available: "Tickets",
@@ -108,6 +116,7 @@ function renderConferences(container, entries) {
 
 		lead.append(faviconIcon(icon), element("span", "model", label), element("span", "dots"), element("span", "lab", edition.place || ""));
 		row.classList.add("event");
+		row.dataset.key = label;
 		row.append(lead, element("span", "day", formatDays(edition.start, edition.end)));
 
 		if (TICKET_TAGS[status]) {
@@ -126,18 +135,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 	// Only conferences with an upcoming edition have an icon; the chips of the others show the name alone.
 	const icons = new Map(entries.filter((entry) => entry.icon).map((entry) => [entry.label, entry.icon]));
-	const chip = (on) => ({label, home}) => ({label, on, icon: on && icons.has(label) ? faviconIcon(icons.get(label)) : null, url: typeof home === "string" ? home : null});
+	const chip = (locked) => ({label, home}) => ({key: label, label, locked, icon: !locked && icons.has(label) ? faviconIcon(icons.get(label)) : null, url: typeof home === "string" ? home : null});
 
-	// Conferences left out on purpose (suspended, or a site that cannot be read) are listed as not followed.
-	const followed = index && Array.isArray(index.conferences) ? index.conferences.map(chip(true)).concat(others.map(chip(false))) : null;
+	// Conferences left out on purpose (suspended, or a site that cannot be read) stay off and cannot be turned on.
+	const followed = index && Array.isArray(index.conferences) ? index.conferences.map(chip(false)).concat(others.map(chip(true))) : null;
 
 	bindFollowing();
-	renderFollowing(followed, "conferences");
 
 	if (container) {
 		renderConferences(container, entries);
 		cascade(container);
 	}
 
+	const quiet = container ? container.querySelector(".empty") : null;
+
+	renderFilterChips(followed, "conferences", HIDDEN_CONFERENCES, HIDDEN_KEY, () => container && quiet && filterMonths(container, HIDDEN_CONFERENCES, quiet));
 	hideLoader();
 });

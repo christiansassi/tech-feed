@@ -1141,8 +1141,9 @@ body.refreshing .home-link {
 	opacity: 1;
 }
 
-/* Labs filter on Models: rows and months of hidden labs leave the list. */
-.months .filtered {
+/* Following filters: rows, months and cards of hidden labs, conferences and sources leave the page. */
+.months .filtered,
+.cards .filtered {
 	display: none !important;
 }
 
@@ -1242,6 +1243,30 @@ body.refreshing .home-link {
 
 .follow-layer .chip.pick:not(.on):focus-within {
 	opacity: 1;
+}
+
+/* A conference the feed does not follow keeps the look of a chip that is off and does not toggle; its arrow still opens the home page. */
+.follow-layer .chip.pick.locked {
+	border-color: transparent;
+	color: var(--ink-faint);
+	opacity: 1;
+}
+
+.follow-layer .chip.pick.locked .icon {
+	filter: grayscale(1);
+	opacity: 0.4;
+}
+
+.follow-layer .chip.pick.locked,
+.follow-layer .chip.pick.locked .toggle {
+	cursor: default;
+}
+
+@media (hover: hover) {
+	.follow-layer .chip.pick.locked:hover {
+		border-color: rgba(243, 239, 230, 0.22);
+		color: var(--ink);
+	}
 }
 
 @media (hover: hover) {
