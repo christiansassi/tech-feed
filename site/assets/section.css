@@ -1141,3 +1141,110 @@ body.refreshing .home-link {
 	opacity: 1;
 }
 
+/* Labs filter on Models: rows and months of hidden labs leave the list. */
+.months .filtered {
+	display: none !important;
+}
+
+/* Show all · Hide all, where the chips used to start, with the chips 0.9rem below (the layer is a grid with 1.4rem between children). Text to text they are as far apart as All and Hot in the news filter. */
+.follow-layer .bulk {
+	display: flex;
+	justify-content: center;
+	gap: calc((1.85rem - 1ch) / 2);
+	margin: 2.6rem 0 0;
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	letter-spacing: 0.04em;
+	color: var(--ink-faint);
+}
+
+.follow-layer .bulk + .chips {
+	margin-top: -0.5rem;
+}
+
+.follow-layer .bulk button {
+	all: unset;
+	cursor: pointer;
+	padding-bottom: 0.15em;
+	color: var(--ink-muted);
+	background: linear-gradient(currentColor, currentColor) center bottom / 0 1px no-repeat;
+	transition: background-size 0.3s ease, color 0.2s ease;
+}
+
+.follow-layer .bulk button:focus-visible {
+	color: var(--ink);
+	background-size: 100% 1px;
+}
+
+@media (hover: hover) {
+	.follow-layer .bulk button:hover {
+		color: var(--ink);
+		background-size: 100% 1px;
+	}
+}
+
+/* A filter chip toggles its lab; the small arrow opens the home page of the lab. */
+.follow-layer .chip.pick {
+	gap: 0.35rem;
+	padding: 0;
+	cursor: pointer;
+}
+
+.follow-layer .chip.pick .toggle {
+	all: unset;
+	display: inline-flex;
+	gap: 0.45rem;
+	align-items: center;
+	cursor: pointer;
+	padding: 0.32rem 0 0.32rem 0.75rem;
+}
+
+.follow-layer .chip.pick .home {
+	display: inline-flex;
+	align-items: center;
+	align-self: stretch;
+	padding: 0 0.7rem 0 0.15rem;
+	color: inherit;
+	cursor: pointer;
+	opacity: 0.55;
+	transition: opacity 0.2s ease;
+}
+
+.follow-layer .chip.pick .home svg {
+	height: 0.62em;
+	width: auto;
+	overflow: visible;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.follow-layer .chip.pick .home:focus-visible {
+	opacity: 1;
+}
+
+/* A hidden lab looks like a chip set back by the hover dimming: a shown chip at 30%. Hovering another chip sets the rest to the same 30%, so a hidden one never gets darker; hovering a hidden chip lights it up. */
+.follow-layer .chip.pick:not(.on) {
+	border-color: rgba(243, 239, 230, 0.22);
+	color: var(--ink);
+	opacity: 0.3;
+}
+
+.follow-layer .chip.pick:not(.on) .icon {
+	filter: none;
+	opacity: 1;
+}
+
+.follow-layer .chip.pick:not(.on):focus-within {
+	opacity: 1;
+}
+
+@media (hover: hover) {
+	.follow-layer .chip.pick .home:hover,
+	.follow-layer .chip.pick:not(.on):hover {
+		opacity: 1;
+	}
+}
+

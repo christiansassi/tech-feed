@@ -4,12 +4,18 @@
  * Read `index.json` next to the page, then the `site/latest.json` file of every
  * lab that has one (written by the Raspberry updater), and list each model as a
  * dotted-leader line grouped by the month of release, newest first. The
- * "Following N labs" button opens a layer (from `section.js`) that lists every lab in the
- * repository, followed ones highlighted. Load after
+ * "Following N labs" button opens a layer (from `section.js`) whose chips choose
+ * which labs the list shows; the choice is kept in the browser. Load after
  * `landing.js` (background and argument checks) and `section.js` (shared helpers).
  */
 
 const ICONS = new Map();
+
+// Browser storage key of the labs the visitor hid; hidden ones are saved, so a lab added later shows by default.
+const HIDDEN_KEY = "tech-feed:hidden-labs";
+
+// Arrow to the home page of a lab, drawn with the thin stroke of the home link chevron.
+const HOME_ARROW = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5"/></svg>';
 
 /**
  * Format a Unix timestamp as a short UTC date, with the time unless it is exactly midnight.
@@ -148,6 +154,8 @@ function renderModels(container, entries) {
 		const row = rowElement(model.url);
 		const when = Number.isInteger(model.date) ? formatWhen(model.date) : "";
 
+		row.dataset.lab = lab.slug;
+		row.classList.toggle("filtered", HIDDEN_LABS.has(lab.slug));
 		row.append(labIcon(lab.slug), element("span", "model", model.label), element("span", "dots"), element("span", "lab", lab.label), element("span", "day", when));
 		rows.append(row);
 	};
@@ -164,27 +172,167 @@ function renderModels(container, entries) {
 }
 
 /**
- * Return the chips of the Following layer: every lab of the repository, followed ones on.
+ * Return the slugs of the labs hidden in this browser.
  *
- * The labs of the index are the followed ones; `untracked` lists the labs whose
- * scraper is in the repository but whose data is not built.
+ * @returns {Set<string>} Lab slugs; empty when nothing is saved or storage is blocked.
+ */
+function loadHiddenLabs() {
+	try {
+		const saved = JSON.parse(localStorage.getItem(HIDDEN_KEY) || "[]");
+
+		return new Set(Array.isArray(saved) ? saved.filter((slug) => typeof slug === "string") : []);
+	} catch {
+		return new Set();
+	}
+}
+
+// Slugs of the hidden labs, read once when the page opens.
+const HIDDEN_LABS = loadHiddenLabs();
+
+/**
+ * Save the hidden labs in this browser.
+ *
+ * @returns {void}
+ */
+function saveHiddenLabs() {
+	try {
+		localStorage.setItem(HIDDEN_KEY, JSON.stringify([...HIDDEN_LABS]));
+	} catch {
+		// Storage can be blocked (private mode); the choice then lasts until the page closes.
+	}
+}
+
+/**
+ * Show only the rows of the labs that are not hidden, drop the months left empty, and show the empty state when no row is left.
+ *
+ * @param {HTMLElement} container Element that holds the model rows.
+ * @returns {void}
+ */
+function applyLabFilter(container) {
+	requireInstance("container", container, HTMLElement);
+
+	for (const row of container.querySelectorAll(".row")) {
+		row.classList.toggle("filtered", HIDDEN_LABS.has(row.dataset.lab));
+	}
+
+	for (const rows of container.querySelectorAll(".rows")) {
+		const empty = !rows.querySelector(".row:not(.filtered)");
+
+		rows.classList.toggle("filtered", empty);
+		rows.previousElementSibling.classList.toggle("filtered", empty);
+	}
+
+	let quiet = container.querySelector(".empty.no-labs");
+
+	if (!quiet) {
+		quiet = emptyState();
+		quiet.classList.add("no-labs");
+		container.append(quiet);
+	}
+
+	// The empty state shows only when there are models and every one of them is hidden.
+	quiet.hidden = !container.querySelector(".row") || Boolean(container.querySelector(".row:not(.filtered)"));
+}
+
+/**
+ * Fill the Labs layer with one chip per lab: a click shows or hides the models of the lab, and the arrow in the chip opens its home page. "Show all" and "Hide all" act on every lab.
  *
  * @param {?object} index Parsed `index.json`, or null when it could not be read.
- * @returns {?Array<{label: string, on: boolean, icon: Node, url: ?string}>} One entry per lab with its home page, or null without an index.
+ * @param {HTMLElement} container Element that holds the model rows.
+ * @returns {void}
  */
-function labEntries(index) {
+function renderLabFilter(index, container) {
 	if (index !== null && typeof index !== "object") {
 		throw new TypeError("index must be an object or null");
 	}
 
-	if (!index || !Array.isArray(index.labs)) {
-		return null;
+	requireInstance("container", container, HTMLElement);
+
+	const trigger = document.querySelector(".follow-trigger");
+	const chips = document.querySelector(".follow-layer .chips");
+	const bulk = document.querySelector(".follow-layer .bulk");
+
+	if (!trigger || !chips) {
+		return;
 	}
 
-	const others = Array.isArray(index.untracked) ? index.untracked : [];
-	const chip = (on) => (lab) => ({label: lab.label, on, icon: labIcon(lab.slug), url: typeof lab.home === "string" ? lab.home : null});
+	if (!index || !Array.isArray(index.labs)) {
+		trigger.closest(".following").remove();
+		return;
+	}
 
-	return index.labs.map(chip(true)).concat(others.map(chip(false)));
+	const labs = index.labs.slice().sort((a, b) => a.label.localeCompare(b.label, "en", {sensitivity: "base"}));
+
+	labs.forEach((lab, position) => {
+		const chip = element("span", "chip pick");
+		const toggle = element("button", "toggle");
+		const home = element("a", "home");
+
+		chip.dataset.lab = lab.slug;
+		chip.style.setProperty("--k", position);
+		toggle.type = "button";
+		toggle.append(labIcon(lab.slug), element("span", "", lab.label));
+		home.href = typeof lab.home === "string" ? lab.home : "#";
+		home.target = "_blank";
+		home.rel = "noopener";
+		home.innerHTML = HOME_ARROW;
+		home.setAttribute("aria-label", `${lab.label} home page`);
+		chip.append(toggle, home);
+		chips.append(chip);
+	});
+
+	const refresh = () => {
+		for (const chip of chips.querySelectorAll(".chip")) {
+			const shown = !HIDDEN_LABS.has(chip.dataset.lab);
+
+			chip.classList.toggle("on", shown);
+			chip.querySelector(".toggle").setAttribute("aria-pressed", String(shown));
+		}
+
+		saveHiddenLabs();
+		applyLabFilter(container);
+	};
+
+	// Clicks on a chip or on the bulk actions stay in the layer, which otherwise closes on any click that is not a link.
+	chips.addEventListener("click", (event) => {
+		const chip = event.target.closest(".chip");
+
+		if (!chip || event.target.closest(".home")) {
+			return;
+		}
+
+		event.stopPropagation();
+
+		if (!HIDDEN_LABS.delete(chip.dataset.lab)) {
+			HIDDEN_LABS.add(chip.dataset.lab);
+		}
+
+		refresh();
+	});
+
+	if (bulk) {
+		bulk.addEventListener("click", (event) => {
+			const button = event.target.closest("button");
+
+			event.stopPropagation();
+
+			if (!button) {
+				return;
+			}
+
+			HIDDEN_LABS.clear();
+
+			if (button.dataset.all === "hide") {
+				labs.forEach((lab) => HIDDEN_LABS.add(lab.slug));
+			}
+
+			refresh();
+		});
+	}
+
+	refresh();
+	trigger.textContent = `${labs.length} labs`;
+	trigger.closest(".following").classList.remove("pending");
 }
 
 /**
@@ -242,15 +390,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 	const index = await getJson("index.json");
 
 	bindFollowing();
-	renderFollowing(labEntries(index), "labs");
 
 	if (container) {
 		const rest = renderModels(container, await loadModels(index));
+
+		renderLabFilter(index, container);
 
 		// The first lines are in: they start their entrance and the loading blob goes; the lab names are fitted once every line is there.
 		cascade(container);
 		hideLoader();
 		await rest;
+		applyLabFilter(container);
 		watchLabNames(container);
 	}
 

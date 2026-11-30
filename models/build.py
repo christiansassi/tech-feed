@@ -2,8 +2,8 @@
 
 Import each ``models/labs/<lab>/source.py``, run its sources in parallel across
 labs, and write ``<out>/models/<lab>/raw/light.json``, ``medium.json`` and
-``full.json`` for every followed lab, plus ``<out>/models/index.json`` with the list of
-followed labs, their file URLs and the status of their sources, and the labs whose code is kept but whose data is not built. The index also names
+``full.json`` for every lab, plus ``<out>/models/index.json`` with the list of
+labs, their home pages, their file URLs and the status of their sources. The index also names
 ``<lab>/site/latest.json``, the latest models shown on the site, which the
 Raspberry updater publishes on the ``site-data`` branch and the workflow copies
 into the site. When ``DEFAULT_LEVEL`` is set, that level is also written as
@@ -34,8 +34,6 @@ DEFAULT_WORKERS = 8
 
 DEFAULT_LEVEL = None
 
-# Labs built and analyzed every hour; the other labs keep their code but get no data.
-TRACKED = frozenset({"anthropic", "deepseek", "google", "meta", "minimax", "mistral", "moonshotai", "openai", "qwen", "tencent", "thinkingmachines", "xai", "xiaomi", "zai"})
 
 def discover_labs() -> list[str]:
 	"""Return the names of all lab folders that contain a ``source.py``.
@@ -182,9 +180,7 @@ def build(out_dir: Path, labs: list[str], workers: int) -> list[dict]:
 			write_json(lab_dir / "index.json", to_json(at_document_level(document, DEFAULT_LEVEL)))
 
 	entries = [dict(summary_entry(document), home=lab_home(document["slug"])) for document in documents]
-	untracked = [{"slug": lab, "label": lab_label(lab), "home": lab_home(lab)} for lab in discover_labs() if lab not in TRACKED]
-
-	write_json(models_dir / "index.json", to_json({"generated_at": utc_now(), "labs": entries, "untracked": untracked}))
+	write_json(models_dir / "index.json", to_json({"generated_at": utc_now(), "labs": entries}))
 
 	return entries
 
@@ -194,14 +190,14 @@ def main() -> None:
 	parser = argparse.ArgumentParser(description="Build the GitHub Pages output for the model labs.")
 	parser.add_argument("--out", type=Path, default=Path("_site"), help="output folder (site root)")
 	parser.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="labs fetched in parallel")
-	parser.add_argument("--only", default="", help="comma-separated lab names; default is every followed lab")
+	parser.add_argument("--only", default="", help="comma-separated lab names; default is every lab")
 	parser.add_argument("--deep", action="store_true", help="read every page and skip the byte budget, for a history backfill")
 	args = parser.parse_args()
 
 	if args.deep:
 		os.environ[DEEP_ENV] = "1"
 
-	labs = [name.strip() for name in args.only.split(",") if name.strip()] or [lab for lab in discover_labs() if lab in TRACKED]
+	labs = [name.strip() for name in args.only.split(",") if name.strip()] or discover_labs()
 	entries = build(args.out, labs, args.workers)
 
 	sys.stdout.reconfigure(encoding="utf-8")
