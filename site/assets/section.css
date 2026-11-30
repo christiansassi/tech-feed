@@ -1199,7 +1199,10 @@ body.refreshing .home-link {
 	padding: 0.32rem 0 0.32rem 0.75rem;
 }
 
+/* The arrow sits above the wider hover area of the chip (its ::after), or a click on it would toggle the chip instead of opening the link. */
 .follow-layer .chip.pick .home {
+	position: relative;
+	z-index: 1;
 	display: inline-flex;
 	align-items: center;
 	align-self: stretch;
