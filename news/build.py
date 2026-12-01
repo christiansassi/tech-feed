@@ -9,7 +9,9 @@ with its fetch status and item counts, the raw file and the site file
 (``site/latest.json``, written by the Raspberry updater after the Codex filters).
 Items without a date are left out, since the site shows only the last 24 hours.
 
-Usage: ``python -m news.build [--out _site] [--workers 8]``
+With ``--only`` only the named sources are read.
+
+Usage: ``python -m news.build [--out _site] [--workers 8] [--only slug1,slug2]``
 """
 
 import argparse
@@ -20,7 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from models.common.runner import run_lab, to_json, utc_now
+from models.common.runner import parse_only, pick_slugs, run_lab, to_json, utc_now
 from models.common.validation import require_positive_number, require_text, require_type
 from news.sources import SOURCES, NewsSource
 
@@ -82,11 +84,12 @@ def home_of(result: dict) -> str:
 
 	return f"https://{host}/" if host else ""
 
-def collect(workers: int) -> dict:
+def collect(workers: int, only: list[str] | None = None) -> dict:
 	"""Read every source in parallel and return the items of the last ``WINDOW_HOURS`` with the status of each source.
 
 	Args:
 		workers (int): Maximum number of sources fetched at the same time.
+		only (list[str] | None): Slugs of the sources to read; None or empty reads every source.
 
 	Returns:
 		dict: ``generated_at``, ``items`` (newest first, each with its source ``slug`` as ``source`` and its publisher ``label``) and ``sources`` (one index entry per source, with its ``home`` page).
@@ -95,8 +98,10 @@ def collect(workers: int) -> dict:
 	require_type("workers", workers, int)
 	require_positive_number("workers", workers)
 
+	sources = pick_slugs(SOURCES, only or [])
+
 	with ThreadPoolExecutor(max_workers=min(workers, os.cpu_count() or 1)) as pool:
-		results = list(pool.map(read_source, SOURCES))
+		results = list(pool.map(read_source, sources))
 
 	now = utc_now()
 	oldest = now - WINDOW_HOURS * 3600
@@ -114,12 +119,13 @@ def collect(workers: int) -> dict:
 
 	return {"generated_at": now, "items": items, "sources": entries}
 
-def build(out_dir: Path, workers: int) -> dict:
+def build(out_dir: Path, workers: int, only: list[str] | None = None) -> dict:
 	"""Read every source and write the raw file and the index under ``out_dir``.
 
 	Args:
 		out_dir (Path): Site root, e.g. ``_site``.
 		workers (int): Maximum number of sources fetched at the same time.
+		only (list[str] | None): Slugs of the sources to read; None or empty reads every source.
 
 	Returns:
 		dict: The collected document from ``collect``, whose items keep their ``body``.
@@ -127,7 +133,7 @@ def build(out_dir: Path, workers: int) -> dict:
 
 	require_type("out_dir", out_dir, Path)
 
-	document = collect(workers)
+	document = collect(workers, only)
 	news_dir = out_dir / "news"
 
 	medium = [{key: value for key, value in item.items() if key != "body"} for item in document["items"]]
@@ -144,9 +150,10 @@ def main() -> None:
 	parser = argparse.ArgumentParser(description="Build the raw news file for the GitHub Pages site.")
 	parser.add_argument("--out", type=Path, default=Path("_site"), help="output folder (site root)")
 	parser.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="sources fetched in parallel")
+	parser.add_argument("--only", default="", help="comma-separated source slugs; default is every source")
 	args = parser.parse_args()
 
-	entries = build(args.out, args.workers)["sources"]
+	entries = build(args.out, args.workers, parse_only(args.only))["sources"]
 
 	sys.stdout.reconfigure(encoding="utf-8")
 

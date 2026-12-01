@@ -202,6 +202,47 @@ def to_json(document: dict) -> str:
 
 	return json.dumps(document, indent="\t", ensure_ascii=False)
 
+def pick_slugs(items: list, only: list[str]) -> list:
+	"""Return the items whose ``slug`` is in ``only``, or every item when ``only`` is empty.
+
+	Args:
+		items (list): Objects with a ``slug`` attribute, such as news sources or conferences.
+		only (list[str]): Slugs to keep, from ``--only``; empty keeps every item.
+
+	Returns:
+		list: The kept items, in their original order.
+
+	Raises:
+		ValueError: When a slug in ``only`` matches no item.
+	"""
+
+	require_type("items", items, list)
+	require_type("only", only, list)
+
+	if not only:
+		return items
+
+	unknown = sorted(set(only) - {item.slug for item in items})
+
+	if unknown:
+		raise ValueError(f"unknown slugs in only: {unknown}")
+
+	return [item for item in items if item.slug in only]
+
+def parse_only(text: str) -> list[str]:
+	"""Split the value of ``--only`` into slugs.
+
+	Args:
+		text (str): Comma-separated slugs, such as ``"openai, anthropic"``; empty for every slug.
+
+	Returns:
+		list[str]: Slugs with spaces trimmed and empty parts dropped.
+	"""
+
+	require_type("text", text, str)
+
+	return [name.strip() for name in text.split(",") if name.strip()]
+
 def cli(source_file: str, label: str, sources: list[Source]) -> None:
 	"""Run a lab from its ``source.py`` and print the document to stdout.
 

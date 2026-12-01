@@ -8,7 +8,9 @@ lists every conference with its raw file, its site file
 (``<slug>/site/latest.json``, written by the Raspberry updater) and the fetch
 status, and names the conferences left out as ``untracked``. Dates, place and ticket status are read from this text later by Codex.
 
-Usage: ``python -m conferences.build [--out _site] [--workers 8]``
+With ``--only`` only the named conferences are fetched.
+
+Usage: ``python -m conferences.build [--out _site] [--workers 8] [--only slug1,slug2]``
 """
 
 import argparse
@@ -24,7 +26,7 @@ from selectolax.lexbor import LexborHTMLParser
 
 from conferences.sources import CONFERENCES, UNTRACKED, Conference
 from models.common.http import FetchError, new_client, send
-from models.common.runner import to_json, utc_now
+from models.common.runner import parse_only, pick_slugs, to_json, utc_now
 from models.common.validation import require_positive_number, require_text, require_type
 
 DEFAULT_WORKERS = 8
@@ -180,12 +182,13 @@ def write_json(path: Path, text: str) -> None:
 # Home page of each conference, linked from the Following list.
 HOMES = {conference.slug: conference.home or conference.url for conference in CONFERENCES}
 
-def build(out_dir: Path, workers: int) -> list[dict]:
+def build(out_dir: Path, workers: int, only: list[str] | None = None) -> list[dict]:
 	"""Fetch every conference in parallel and write the raw files and the index.
 
 	Args:
 		out_dir (Path): Site root, such as ``_site``.
 		workers (int): Maximum number of conferences fetched at the same time.
+		only (list[str] | None): Slugs of the conferences to fetch; None or empty fetches every conference.
 
 	Returns:
 		list[dict]: Index entries, one per conference.
@@ -195,8 +198,10 @@ def build(out_dir: Path, workers: int) -> list[dict]:
 	require_type("workers", workers, int)
 	require_positive_number("workers", workers)
 
+	conferences = pick_slugs(CONFERENCES, only or [])
+
 	with ThreadPoolExecutor(max_workers=min(workers, os.cpu_count() or 1)) as pool:
-		documents = list(pool.map(fetch_conference, CONFERENCES))
+		documents = list(pool.map(fetch_conference, conferences))
 
 	root = out_dir / "conferences"
 	entries = []
@@ -216,9 +221,10 @@ def main() -> None:
 	parser = argparse.ArgumentParser(description="Fetch the tracked conference pages for the site.")
 	parser.add_argument("--out", type=Path, default=Path("_site"), help="output folder (site root)")
 	parser.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="conferences fetched in parallel")
+	parser.add_argument("--only", default="", help="comma-separated conference slugs; default is every conference")
 	args = parser.parse_args()
 
-	entries = build(args.out, args.workers)
+	entries = build(args.out, args.workers, parse_only(args.only))
 
 	sys.stdout.reconfigure(encoding="utf-8")
 

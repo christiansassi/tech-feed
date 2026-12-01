@@ -24,7 +24,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from models.common.items import LEVELS
-from models.common.runner import at_document_level, run_lab, to_json, utc_now
+from models.common.runner import at_document_level, parse_only, run_lab, to_json, utc_now
 from models.common.sources import DEEP_ENV
 from models.common.validation import require_positive_number, require_type
 
@@ -197,7 +197,7 @@ def main() -> None:
 	if args.deep:
 		os.environ[DEEP_ENV] = "1"
 
-	labs = [name.strip() for name in args.only.split(",") if name.strip()] or discover_labs()
+	labs = parse_only(args.only) or discover_labs()
 	entries = build(args.out, labs, args.workers)
 
 	sys.stdout.reconfigure(encoding="utf-8")
