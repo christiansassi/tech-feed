@@ -11,7 +11,7 @@
 
 ## Introduction
 
-[Tech Feed](https://christiansassi.github.io/tech-feed/) is a website with AI and cybersecurity news, AI model releases and security conferences, built from public sources and updated automatically.
+**Stay close to what's next.** AI and cybersecurity news, model releases and security conferences, straight from the sources.
 
 Requires Python 3.13 or newer:
 
