@@ -406,13 +406,15 @@ function bindFollowing() {
  * Fixed elements start after the scrollbar space the page reserves on the left
  * (`scrollbar-gutter: stable both-edges`), and a text box starts above and
  * before its letters. This measures both offsets and the height of the letters,
- * and stores them as CSS variables: `.home-link` subtracts the offsets, and its
- * chevron takes the height of the letters.
+ * and stores them as CSS variables on the root element: `.home-link` subtracts
+ * the offsets, its chevron takes the height of the letters, and `.bar-title`
+ * takes the same top as the link.
  *
  * @returns {void}
  */
 function placeHomeLink() {
 	const link = document.querySelector(".home-link");
+	const root = document.documentElement;
 
 	if (!link) {
 		return;
@@ -446,16 +448,16 @@ function placeHomeLink() {
 	// The chevron, when present, comes first and its stroke reaches the left edge of its box.
 	const inkGap = link.querySelector("svg") ? 0 : -metrics.actualBoundingBoxLeft * scale;
 
-	link.style.setProperty("--gutter", `${gutter}px`);
-	link.style.setProperty("--cap-gap", `${capGap}px`);
-	link.style.setProperty("--ink-gap", `${inkGap}px`);
-	link.style.setProperty("--text-height", `${height}px`);
+	root.style.setProperty("--gutter", `${gutter}px`);
+	root.style.setProperty("--cap-gap", `${capGap}px`);
+	root.style.setProperty("--ink-gap", `${inkGap}px`);
+	root.style.setProperty("--text-height", `${height}px`);
 
 	const chevron = link.querySelector("svg");
 
 	// The chevron top is the top of the letters, so its rendered position gives the exact gap above them.
 	if (chevron) {
-		link.style.setProperty("--cap-gap", `${chevron.getBoundingClientRect().top - link.getBoundingClientRect().top}px`);
+		root.style.setProperty("--cap-gap", `${chevron.getBoundingClientRect().top - link.getBoundingClientRect().top}px`);
 	}
 }
 
@@ -464,6 +466,65 @@ document.addEventListener("DOMContentLoaded", () => {
 	document.fonts.ready.then(placeHomeLink);
 	window.addEventListener("resize", placeHomeLink);
 });
+
+// Pixels the scroll must travel after a change of direction before the bar hides or shows.
+const BAR_TURN = 8;
+
+/**
+ * Drive the bar of the home link with the scroll.
+ *
+ * Scrolling down hides the bar and scrolling up shows it again. Once the page
+ * title has scrolled under the bar, the body gets `bar-past`, which shows a
+ * halo behind the bar and a small copy of the title at its center; both go
+ * away when the title is back in view.
+ *
+ * @returns {void}
+ */
+function bindScrollBar() {
+	const heading = document.querySelector(".ledger h1");
+
+	if (!heading || !document.querySelector(".home-link")) {
+		return;
+	}
+
+	const halo = element("div", "bar-halo");
+	const title = element("div", "bar-title", heading.textContent);
+
+	title.setAttribute("aria-hidden", "true");
+	halo.setAttribute("aria-hidden", "true");
+	document.body.append(halo, title);
+
+	const classes = document.body.classList;
+	let anchor = window.scrollY;
+
+	const update = () => {
+		const y = Math.max(0, window.scrollY);
+
+		// Offsets, not the bounding box: they ignore the transform that moves the bar away.
+		classes.toggle("bar-past", heading.getBoundingClientRect().bottom < title.offsetTop + title.offsetHeight);
+
+		if (y <= 0) {
+			classes.remove("bar-hidden");
+			anchor = 0;
+			return;
+		}
+
+		// The anchor follows the scroll while it keeps its direction, so a turn is measured from where it happened.
+		const hidden = classes.contains("bar-hidden");
+
+		anchor = hidden ? Math.max(anchor, y) : Math.min(anchor, y);
+
+		if (Math.abs(y - anchor) > BAR_TURN) {
+			classes.toggle("bar-hidden", !hidden);
+			anchor = y;
+		}
+	};
+
+	window.addEventListener("scroll", update, {passive: true});
+	update();
+}
+
+document.addEventListener("DOMContentLoaded", bindScrollBar);
 
 document.addEventListener("DOMContentLoaded", showUpdated);
 
@@ -615,7 +676,7 @@ function bindPullToRefresh() {
 		start = blocked ? null : event.touches[0].clientY;
 
 		if (link) {
-			ring.style.setProperty("--size", link.style.getPropertyValue("--text-height") || "0.9rem");
+			ring.style.setProperty("--size", document.documentElement.style.getPropertyValue("--text-height") || "0.9rem");
 		}
 
 		document.body.classList.add("pull-dragging");
