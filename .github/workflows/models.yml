@@ -52,6 +52,10 @@ jobs:
       - name: Build conferences
         run: python -m conferences.build --out _site
 
+      # The raw news files are built here, not published by the Raspberry: article texts can hold strings that GitHub push protection refuses.
+      - name: Build news
+        run: python -m news.build --out _site
+
       - name: Add landing page, section pages and 404 redirect
         run: |
           cp -r site/. _site/
