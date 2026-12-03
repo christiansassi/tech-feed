@@ -85,9 +85,11 @@ function rowElement(url) {
 /**
  * Number the month headers and rows of a list for the cascade entrance.
  *
- * Each month gets its position (`--g`) and each element its position inside
- * its month (`--j`); `section.css` turns them into animation delays, so the
- * months open one after the other and their rows follow.
+ * The elements on screen get their position in reading order (`--k`), which
+ * `section.css` turns into animation delays, so they enter one after the other
+ * from the top. The ones below the window, and the rows added later, take the
+ * last position (`--last` on the container) and enter with the last element on
+ * screen, since their order cannot be seen.
  *
  * @param {HTMLElement} container List container.
  * @returns {void}
@@ -95,21 +97,24 @@ function rowElement(url) {
 function cascade(container) {
 	requireInstance("container", container, HTMLElement);
 
-	let group = -1;
 	let position = 0;
 
 	for (const node of container.querySelectorAll(".month, .row")) {
 
-		if (node.classList.contains("month")) {
-			group += 1;
-			position = 0;
+		// Rows hidden by a filter take no position, so the shown ones follow each other without pauses.
+		if (!node.getClientRects().length) {
+			continue;
 		}
 
-		node.style.setProperty("--g", group);
-		node.style.setProperty("--j", position);
+		if (node.getBoundingClientRect().top > window.innerHeight) {
+			break;
+		}
+
+		node.style.setProperty("--k", position);
 		position += 1;
 	}
 
+	container.style.setProperty("--last", position);
 	container.classList.add("cascade");
 }
 

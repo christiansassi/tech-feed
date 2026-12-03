@@ -316,18 +316,18 @@ body {
 	}
 }
 
-/* Cascade entrance: months open one after the other, each drawing its line, and their rows follow (delays from cascade() in section.js, capped so long lists finish within about 1.6 s). */
+/* Cascade entrance: the months and rows on screen enter one after the other from the top, each month drawing its line; the rest enter with the last one on screen (--k and --last from cascade() in section.js). */
 .months.cascade .month,
 .months.cascade .row {
 	animation: cascade-in 0.45s ease backwards;
-	animation-delay: calc(min(var(--g), 6) * 180ms + min(var(--j), 15) * 35ms);
+	animation-delay: calc(var(--k, var(--last, 0)) * 35ms);
 }
 
 .months.cascade .month::after {
 	transform-origin: left center;
 	transform: scaleX(0);
 	animation: cascade-line 0.6s ease forwards;
-	animation-delay: calc(min(var(--g), 6) * 180ms);
+	animation-delay: calc(var(--k, var(--last, 0)) * 35ms);
 }
 
 /* Fill backwards only: a forwards fill would hold opacity 1 after the entrance and block the hover dimming. */
