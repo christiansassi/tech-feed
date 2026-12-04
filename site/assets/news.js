@@ -23,6 +23,41 @@ const HIDDEN_KEY = "tech-feed:hidden-sources";
 // Names of the hidden sources, read once when the page opens.
 const HIDDEN_SOURCES = loadHidden(HIDDEN_KEY);
 
+// Browser storage key of the links of the news listed at the last visit; it holds only the news on the page, so it never grows.
+const SEEN_KEY = "tech-feed:seen-news";
+
+/**
+ * Return the links of the items this browser has not listed before, and save the links of every item as seen.
+ *
+ * On the first visit, or when storage is blocked, no item is new.
+ *
+ * @param {Array<object>} items Items from `loadNews`.
+ * @returns {Set<string>} Links of the new items.
+ */
+function takeNewLinks(items) {
+	if (!Array.isArray(items)) {
+		throw new TypeError("items must be an array");
+	}
+
+	let saved = null;
+
+	try {
+		saved = localStorage.getItem(SEEN_KEY);
+	} catch {
+		return new Set();
+	}
+
+	const seen = loadHidden(SEEN_KEY);
+	const links = items.map((item) => item.url);
+
+	// An empty list means the news could not be read; keeping the old links avoids showing every news as new next time.
+	if (links.length) {
+		saveHidden(SEEN_KEY, new Set(links));
+	}
+
+	return saved === null ? new Set() : new Set(links.filter((link) => !seen.has(link)));
+}
+
 /**
  * Return the date and time of a Unix timestamp in the visitor's time zone, such as "Nov 26, 09:50".
  *
@@ -98,7 +133,8 @@ function newsCard(item, position) {
 	}
 
 	const hot = item.hot ? " is-hot" : "";
-	const card = element("div", `flip-card${hot}`);
+	const fresh = item.fresh ? " is-new" : "";
+	const card = element("div", `flip-card${hot}${fresh}`);
 	const inner = element("div", "inner");
 	const front = element("div", `face front card${hot}`);
 	const back = element("div", "face back");
@@ -443,7 +479,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 	bindFollowing();
 
 	if (grid) {
-		const items = await loadNews(index);
+		const listed = await loadNews(index);
+		const fresh = takeNewLinks(listed);
+		const items = listed.map((item) => (fresh.has(item.url) ? {...item, fresh: true} : item));
 
 		const filter = bindNewsFilter(items);
 

@@ -755,6 +755,14 @@ a.chip {
 	white-space: nowrap;
 }
 
+/* News this browser had not listed before (news.js): the word New in green before the time. */
+.flip-card.is-new .foot .when::before {
+	content: "New";
+	margin-right: 0.5em;
+	font-weight: 600;
+	color: #4ade80;
+}
+
 /* One line only: a long source name is cut with an ellipsis, and the full name shows on hover. */
 .card .foot .source {
 	min-width: 0;
