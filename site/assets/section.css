@@ -158,6 +158,12 @@ body {
 	font-size: 0.95rem;
 	text-align: right;
 	white-space: nowrap;
+	transition: opacity 0.3s ease;
+}
+
+/* Models: until models.js knows whether the lab names fit (.fitting), they stay invisible instead of showing and then going. */
+.months.fitting .row .lab {
+	opacity: 0;
 }
 
 .row .dots {

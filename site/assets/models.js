@@ -131,6 +131,9 @@ function renderModels(container, entries) {
 
 	container.replaceChildren();
 
+	// The lab names stay invisible until fitLabNames has measured every row, so they never show and then go.
+	container.classList.add("fitting");
+
 	if (!entries.length) {
 		container.append(emptyState());
 		return Promise.resolve();
@@ -235,6 +238,7 @@ function fitLabNames(container) {
 	});
 
 	container.classList.toggle("icons-only", overflows);
+	container.classList.remove("fitting");
 }
 
 /**

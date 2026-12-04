@@ -23,18 +23,22 @@ const HIDDEN_KEY = "tech-feed:hidden-sources";
 // Names of the hidden sources, read once when the page opens.
 const HIDDEN_SOURCES = loadHidden(HIDDEN_KEY);
 
-// Browser storage key of the links of the news listed at the last visit; it holds only the news on the page, so it never grows.
+// Browser storage key of the links of the news on the page the last time the visitor looked at it; it holds only those news, so it never grows.
 const SEEN_KEY = "tech-feed:seen-news";
 
+// How long the page must stay in view and focused before its news count as seen, in milliseconds.
+const SEEN_AFTER_MS = 2000;
+
 /**
- * Return the links of the items this browser has not listed before, and save the links of every item as seen.
+ * Return the links of the items the visitor has not looked at before.
  *
- * On the first visit, or when storage is blocked, no item is new.
+ * On the first visit nothing is new, and the links are saved at once. When
+ * storage is blocked nothing is new.
  *
  * @param {Array<object>} items Items from `loadNews`.
  * @returns {Set<string>} Links of the new items.
  */
-function takeNewLinks(items) {
+function newLinks(items) {
 	if (!Array.isArray(items)) {
 		throw new TypeError("items must be an array");
 	}
@@ -47,15 +51,62 @@ function takeNewLinks(items) {
 		return new Set();
 	}
 
-	const seen = loadHidden(SEEN_KEY);
 	const links = items.map((item) => item.url);
 
-	// An empty list means the news could not be read; keeping the old links avoids showing every news as new next time.
-	if (links.length) {
+	if (saved === null) {
 		saveHidden(SEEN_KEY, new Set(links));
+		return new Set();
 	}
 
-	return saved === null ? new Set() : new Set(links.filter((link) => !seen.has(link)));
+	const seen = loadHidden(SEEN_KEY);
+
+	return new Set(links.filter((link) => !seen.has(link)));
+}
+
+/**
+ * Save the links of the items as seen once the page has stayed in view and focused for SEEN_AFTER_MS.
+ *
+ * A page that refreshes in a background tab or behind another window saves
+ * nothing, so its new items stay new until the visitor looks at them.
+ *
+ * @param {Array<object>} items Items from `loadNews`.
+ * @returns {void}
+ */
+function saveSeenWhenViewed(items) {
+	if (!Array.isArray(items)) {
+		throw new TypeError("items must be an array");
+	}
+
+	// An empty list means the news could not be read; keeping the old links avoids showing every news as new next time.
+	if (!items.length) {
+		return;
+	}
+
+	const viewed = () => document.visibilityState === "visible" && document.hasFocus();
+	const events = ["visibilitychange", "focus", "blur"];
+	let timer = 0;
+
+	const save = () => {
+
+		if (!viewed()) {
+			return;
+		}
+
+		saveHidden(SEEN_KEY, new Set(items.map((item) => item.url)));
+		events.forEach((name) => window.removeEventListener(name, update));
+	};
+
+	// The count starts again each time the page comes into view.
+	const update = () => {
+		clearTimeout(timer);
+
+		if (viewed()) {
+			timer = setTimeout(save, SEEN_AFTER_MS);
+		}
+	};
+
+	events.forEach((name) => window.addEventListener(name, update));
+	update();
 }
 
 /**
@@ -480,8 +531,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 	if (grid) {
 		const listed = await loadNews(index);
-		const fresh = takeNewLinks(listed);
+		const fresh = newLinks(listed);
 		const items = listed.map((item) => (fresh.has(item.url) ? {...item, fresh: true} : item));
+
+		saveSeenWhenViewed(listed);
 
 		const filter = bindNewsFilter(items);
 
