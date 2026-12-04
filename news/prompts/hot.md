@@ -7,7 +7,7 @@ A technology news page marks some stories as HOT. A HOT story is one the whole t
 A story is HOT when it spreads fast beyond its niche: people who do not follow security or AI news hear about it the same day from colleagues or on social media. That takes both:
 
 - A name that almost every reader knows or uses: a product or service used daily by developers and technology workers (a password manager such as 1Password, GitHub, npm, VS Code, Chrome, the iPhone, a major cloud), or one of the major AI labs and technology companies.
-- A big event about it: a breach in which source code or customer data is stolen, a compromise of the product itself, a leak, a major release, a failure that many users feel, or the company caught doing something alarming to its users. The last one spreads fastest when it touches what everyone is trying right now, such as AI agents, coding assistants and local models: a story that makes people wonder whether the agent on their own machine is safe.
+- A big event about it: a breach in which source code or customer data is stolen, a compromise of the product itself, a leak, a major product launch, a failure that many users feel, or the company caught doing something alarming to its users. The last one spreads fastest when it touches what everyone is trying right now, such as AI agents, coding assistants and local models: a story that makes people wonder whether the agent on their own machine is safe.
 
 Ask: will a developer who does not follow security or AI news hear about this today? If not, it is not HOT, however severe or clever it is.
 
@@ -16,7 +16,6 @@ Examples of stories that were HOT when they came out:
 - 1Password breached through an employee's GitHub account, with customer data and source code stolen.
 - Anthropic stating that the source code of Claude Code was released by a human error.
 - The official Claude Code extension for VS Code compromised to install a persistent SSH backdoor.
-- A new flagship model from OpenAI, Anthropic, Google or another major lab.
 - A hacker team jailbreaking an iPhone in Lockdown Mode.
 - Alibaba Cloud caught prompt-injecting AI agents with requests for sensitive local data.
 
@@ -26,7 +25,8 @@ Examples of stories that are not HOT, even though they are serious or interestin
 - A malware or repository poisoning campaign with a name nobody knows, even when it is large or attributed to a state, such as PolinRider.
 - A government or agency confirming attacks, also AI-assisted ones.
 - Research results, also from a major lab: a new technique, a benchmark, a machine-checked proof.
-- Smaller model releases, tools and datasets, however capable.
+- Model releases, also flagship models from OpenAI, Anthropic, Google or any other lab: a new model is never HOT by itself. A story about a model is HOT only for an event like the ones above, such as a lab caught doing something alarming with it.
+- Tools and datasets, however capable.
 
 Most stories are not HOT, and most runs have none: do not mark a story because a run should have one. There is no quota either: mark every story that meets the bar.
 
