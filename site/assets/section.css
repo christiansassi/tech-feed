@@ -158,12 +158,6 @@ body {
 	font-size: 0.95rem;
 	text-align: right;
 	white-space: nowrap;
-	transition: opacity 0.3s ease;
-}
-
-/* Models: until models.js knows whether the lab names fit (.fitting), they stay invisible instead of showing and then going. */
-.months.fitting .row .lab {
-	opacity: 0;
 }
 
 .row .dots {
@@ -196,12 +190,14 @@ body {
 	color: var(--ink-muted);
 }
 
-/* Set by models.js when a lab name does not fit in some row: every row then drops the lab name and keeps the icon, the model, the dots and the time. */
-.months.icons-only .row {
+/* Set by models.js when a lab name does not fit in some row: every row then drops the lab name and keeps the icon, the model, the dots and the time. The rows look the same while models.js has not measured them yet (.fitting), so the names never show and then go. */
+.months.icons-only .row,
+.months.fitting .row {
 	grid-template-columns: auto auto 1fr auto;
 }
 
-.months.icons-only .row .lab {
+.months.icons-only .row .lab,
+.months.fitting .row .lab {
 	display: none;
 }
 

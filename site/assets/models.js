@@ -131,7 +131,7 @@ function renderModels(container, entries) {
 
 	container.replaceChildren();
 
-	// The lab names stay invisible until fitLabNames has measured every row, so they never show and then go.
+	// The rows have no lab names until fitLabNames has measured every row, so the names never show and then go.
 	container.classList.add("fitting");
 
 	if (!entries.length) {
@@ -225,7 +225,8 @@ function labEntries(index) {
 function fitLabNames(container) {
 	requireInstance("container", container, HTMLElement);
 
-	container.classList.remove("icons-only");
+	// Both classes hide the names; they come off before measuring, and the page is not drawn in between.
+	container.classList.remove("icons-only", "fitting");
 
 	const width = (node) => node.getBoundingClientRect().width;
 
@@ -238,7 +239,6 @@ function fitLabNames(container) {
 	});
 
 	container.classList.toggle("icons-only", overflows);
-	container.classList.remove("fitting");
 }
 
 /**
