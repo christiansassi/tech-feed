@@ -1,0 +1,205 @@
+{
+	"slug": "nousresearch",
+	"label": "Nous Research",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "arete-27b",
+			"label": "Arete-27B",
+			"date": 1793923200,
+			"url": "https://huggingface.co/NousResearch/Arete-27B"
+		},
+		{
+			"slug": "moe-10b-a1b-8k-wsd-lr3e4-1t",
+			"label": "moe-10b-a1b-8k-wsd-lr3e4-1t",
+			"date": 1772831744,
+			"url": "https://huggingface.co/NousResearch/moe-10b-a1b-8k-wsd-lr3e4-1t"
+		},
+		{
+			"slug": "nouscoder-14b",
+			"label": "NousCoder-14B",
+			"date": 1767657600,
+			"url": "https://huggingface.co/NousResearch/NousCoder-14B"
+		},
+		{
+			"slug": "nomos-1",
+			"label": "Nomos 1",
+			"date": 1765238400,
+			"url": "https://huggingface.co/NousResearch/nomos-1"
+		},
+		{
+			"slug": "hermes-4-3-seed-36b",
+			"label": "Hermes-4.3-Seed-36B",
+			"date": 1764720000,
+			"url": "https://huggingface.co/NousResearch/Hermes-4.3-36B"
+		},
+		{
+			"slug": "hermes-4",
+			"label": "Hermes 4",
+			"date": 1756166400,
+			"url": "https://huggingface.co/collections/NousResearch/hermes-4-collection-68a731bfd452e20816725728"
+		},
+		{
+			"slug": "deephermes-financial-fundamentals-prediction-specialist-atropos",
+			"label": "DeepHermes-Financial-Fundamentals-Prediction-Specialist-Atropos",
+			"date": 1745823028,
+			"url": "https://huggingface.co/NousResearch/DeepHermes-Financial-Fundamentals-Prediction-Specialist-Atropos"
+		},
+		{
+			"slug": "minos-v1",
+			"label": "Minos-v1",
+			"date": 1745469503,
+			"url": "https://huggingface.co/NousResearch/Minos-v1"
+		},
+		{
+			"slug": "deephermes-toolcalling-specialist-atropos",
+			"label": "DeepHermes-ToolCalling-Specialist-Atropos",
+			"date": 1744355801,
+			"url": "https://huggingface.co/NousResearch/DeepHermes-ToolCalling-Specialist-Atropos"
+		},
+		{
+			"slug": "deephermes-ascensionmaze-rlaif-8b-atropos",
+			"label": "DeepHermes-AscensionMaze-RLAIF-8b-Atropos",
+			"date": 1743570298,
+			"url": "https://huggingface.co/NousResearch/DeepHermes-AscensionMaze-RLAIF-8b-Atropos"
+		},
+		{
+			"slug": "deephermes-egregore-v2-rlaif-8b-atropos",
+			"label": "DeepHermes-Egregore-v2-RLAIF-8b-Atropos",
+			"date": 1743570289,
+			"url": "https://huggingface.co/NousResearch/DeepHermes-Egregore-v2-RLAIF-8b-Atropos"
+		},
+		{
+			"slug": "deephermes-egregore-v1-rlaif-8b-atropos",
+			"label": "DeepHermes-Egregore-v1-RLAIF-8b-Atropos",
+			"date": 1743570280,
+			"url": "https://huggingface.co/NousResearch/DeepHermes-Egregore-v1-RLAIF-8b-Atropos"
+		},
+		{
+			"slug": "deephermes-3-llama-3-8b-preview",
+			"label": "DeepHermes-3-Llama-3-8B-Preview",
+			"date": 1739491200,
+			"url": "https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-8B-Preview"
+		},
+		{
+			"slug": "hermes-3-llama-3-2-3b",
+			"label": "Hermes-3-Llama-3.2-3B",
+			"date": 1733875200,
+			"url": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.2-3B"
+		},
+		{
+			"slug": "hermes-3-405b",
+			"label": "Hermes 3 405B",
+			"date": 1724457600,
+			"url": "https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-405B"
+		},
+		{
+			"slug": "hermes-2-pro-70b",
+			"label": "Hermes 2 Pro 70B",
+			"date": 1719446400,
+			"url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-70B"
+		},
+		{
+			"slug": "hermes-2-theta",
+			"label": "Hermes 2 Theta",
+			"date": 1718841600,
+			"url": "https://huggingface.co/NousResearch/Hermes-2-Theta-Llama-3-70B-GGUF"
+		},
+		{
+			"slug": "hermes-2-pro-mistral-7b",
+			"label": "Hermes-2-Pro-Mistral-7B",
+			"date": 1710115200,
+			"url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B"
+		},
+		{
+			"slug": "genstruct-7b",
+			"label": "Genstruct-7B",
+			"date": 1709769600,
+			"url": "https://huggingface.co/NousResearch/Genstruct-7B"
+		},
+		{
+			"slug": "nous-hermes-2-mistral-7b-dpo",
+			"label": "Nous-Hermes-2-Mistral-7B-DPO",
+			"date": 1708387200,
+			"url": "https://huggingface.co/NousResearch/Nous-Hermes-2-Mistral-7B-DPO"
+		},
+		{
+			"slug": "nous-hermes-2-mixtral-8x7b",
+			"label": "Nous-Hermes-2-Mixtral-8x7B",
+			"date": 1705276800,
+			"url": "https://huggingface.co/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO"
+		},
+		{
+			"slug": "nous-hermes-2-yi-34b",
+			"label": "Nous-Hermes-2-Yi-34B",
+			"date": 1703462400,
+			"url": "https://huggingface.co/NousResearch/Nous-Hermes-2-Yi-34B"
+		},
+		{
+			"slug": "nous-hermes-2-vision-alpha",
+			"label": "Nous-Hermes-2-Vision-Alpha",
+			"date": 1701213535,
+			"url": "https://huggingface.co/NousResearch/Nous-Hermes-2-Vision-Alpha"
+		},
+		{
+			"slug": "nous-capybara-34b",
+			"label": "Nous-Capybara-34B",
+			"date": 1699920000,
+			"url": "https://huggingface.co/NousResearch/Nous-Capybara-34B"
+		},
+		{
+			"slug": "yarn-mistral-7b-128k",
+			"label": "Yarn-Mistral-7b-128k",
+			"date": 1698883200,
+			"url": "https://huggingface.co/NousResearch/Yarn-Mistral-7b-128k"
+		},
+		{
+			"slug": "obsidian-3b-v0-5",
+			"label": "Obsidian-3B-V0.5",
+			"date": 1698624000,
+			"url": "https://huggingface.co/NousResearch/Obsidian-3B-V0.5"
+		},
+		{
+			"slug": "nous-capybara-v1-9",
+			"label": "Nous-Capybara-V1.9",
+			"date": 1696943271,
+			"url": "https://huggingface.co/NousResearch/Nous-Capybara-7B-V1.9"
+		},
+		{
+			"slug": "nous-capybara-7b-v1",
+			"label": "Nous-Capybara-7B-V1",
+			"date": 1695172107,
+			"url": "https://huggingface.co/NousResearch/Nous-Capybara-7B-V1"
+		},
+		{
+			"slug": "nous-puffin-70b",
+			"label": "Nous-Puffin-70B",
+			"date": 1690734385,
+			"url": "https://huggingface.co/NousResearch/Nous-Puffin-70B"
+		},
+		{
+			"slug": "nous-hermes-llama2-13b",
+			"label": "Nous-Hermes-Llama2-13b",
+			"date": 1689897600,
+			"url": "https://huggingface.co/NousResearch/Nous-Hermes-Llama2-13b"
+		},
+		{
+			"slug": "redmond-puffin-13b",
+			"label": "Redmond-Puffin-13B",
+			"date": 1689772139,
+			"url": "https://huggingface.co/NousResearch/Redmond-Puffin-13B"
+		},
+		{
+			"slug": "redmond-hermes-coder",
+			"label": "Redmond-Hermes-Coder",
+			"date": 1687937689,
+			"url": "https://huggingface.co/NousResearch/Redmond-Hermes-Coder"
+		},
+		{
+			"slug": "nous-hermes-13b",
+			"label": "Nous-Hermes-13b",
+			"date": 1685762510,
+			"url": "https://huggingface.co/NousResearch/Nous-Hermes-13b"
+		}
+	]
+}

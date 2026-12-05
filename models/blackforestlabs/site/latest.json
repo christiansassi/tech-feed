@@ -1,0 +1,103 @@
+{
+	"slug": "blackforestlabs",
+	"label": "Black Forest Labs",
+	"updated_at": 1796389225,
+	"models": [
+		{
+			"slug": "flung-8b",
+			"label": "flung-8b",
+			"date": 1796375870,
+			"url": "https://huggingface.co/black-forest-labs/flung-8b"
+		},
+		{
+			"slug": "flux-3-1-image",
+			"label": "FLUX 3.1 Image",
+			"date": 1796256000,
+			"url": "https://bfl.ai/blog/flux-3-1"
+		},
+		{
+			"slug": "textur-1",
+			"label": "TEXTUR 1",
+			"date": 1796209200,
+			"url": "https://bfl.ai/blog/textur1-graswald"
+		},
+		{
+			"slug": "flux-3-image-klein",
+			"label": "FLUX 3 Image Klein",
+			"date": 1792076400,
+			"url": "https://bfl.ai/blog/flux-3-image-klein"
+		},
+		{
+			"slug": "flux-3-action",
+			"label": "FLUX 3 Action",
+			"date": 1790187060,
+			"url": "https://bfl.ai/blog/flux-3-action"
+		},
+		{
+			"slug": "flux-3-video",
+			"label": "FLUX 3 Video",
+			"date": 1785855600,
+			"url": "https://bfl.ai/blog/flux-3-video"
+		},
+		{
+			"slug": "flux-2-small-decoder",
+			"label": "FLUX.2-small-decoder",
+			"date": 1775491738,
+			"url": "https://huggingface.co/black-forest-labs/FLUX.2-small-decoder"
+		},
+		{
+			"slug": "flux-2-klein-9b-kv",
+			"label": "FLUX.2-klein-9b-kv",
+			"date": 1773077945,
+			"url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9b-kv"
+		},
+		{
+			"slug": "flux-2-klein",
+			"label": "FLUX.2-klein",
+			"date": 1768397066,
+			"url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B"
+		},
+		{
+			"slug": "flux-2-dev",
+			"label": "FLUX.2-dev",
+			"date": 1763824028,
+			"url": "https://huggingface.co/black-forest-labs/FLUX.2-dev"
+		},
+		{
+			"slug": "flux-1-krea-dev",
+			"label": "FLUX.1-Krea-dev",
+			"date": 1751884751,
+			"url": "https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev"
+		},
+		{
+			"slug": "flux-1-kontext-dev",
+			"label": "FLUX.1-Kontext-dev",
+			"date": 1748471023,
+			"url": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev"
+		},
+		{
+			"slug": "flux-1-depth-dev",
+			"label": "FLUX.1-Depth-dev",
+			"date": 1732132033,
+			"url": "https://huggingface.co/black-forest-labs/FLUX.1-Depth-dev"
+		},
+		{
+			"slug": "flux-1-canny-dev",
+			"label": "FLUX.1-Canny-dev",
+			"date": 1732132018,
+			"url": "https://huggingface.co/black-forest-labs/FLUX.1-Canny-dev"
+		},
+		{
+			"slug": "flux-1-fill-dev",
+			"label": "FLUX.1-Fill-dev",
+			"date": 1732131933,
+			"url": "https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev"
+		},
+		{
+			"slug": "flux-1",
+			"label": "FLUX.1",
+			"date": 1722455885,
+			"url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
+		}
+	]
+}

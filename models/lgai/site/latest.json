@@ -1,0 +1,109 @@
+{
+	"slug": "lgai",
+	"label": "LG AI Research",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "k-exaone-2-5",
+			"label": "K-EXAONE 2.5",
+			"date": 1794182400,
+			"url": "https://www.lgresearch.ai/news/view?seq=755"
+		},
+		{
+			"slug": "k-exaone-2-0-750b-a37b",
+			"label": "K-EXAONE-2.0-750B-A37B",
+			"date": 1785293569,
+			"url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B"
+		},
+		{
+			"slug": "exaone-4-5-33b",
+			"label": "EXAONE-4.5-33B",
+			"date": 1775291663,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B"
+		},
+		{
+			"slug": "exaone-path-2-0-rev-egfr",
+			"label": "EXAONE-Path-2.0-rev-EGFR",
+			"date": 1772624520,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONE-Path-2.0-rev-EGFR"
+		},
+		{
+			"slug": "k-exaone-236b-a23b",
+			"label": "K-EXAONE-236B-A23B",
+			"date": 1766750104,
+			"url": "https://huggingface.co/LGAI-EXAONE/K-EXAONE-236B-A23B"
+		},
+		{
+			"slug": "exaone-path-2-5",
+			"label": "EXAONE-Path-2.5",
+			"date": 1765816494,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONE-Path-2.5"
+		},
+		{
+			"slug": "exaone-4-0-1-32b",
+			"label": "EXAONE-4.0.1-32B",
+			"date": 1753774349,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.0.1-32B"
+		},
+		{
+			"slug": "exaone-4-0",
+			"label": "EXAONE-4.0",
+			"date": 1752217301,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-32B"
+		},
+		{
+			"slug": "exaone-path-egfr",
+			"label": "EXAONE-Path-EGFR",
+			"date": 1751927872,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONE-Path-EGFR"
+		},
+		{
+			"slug": "exaone-path-2-0",
+			"label": "EXAONE-Path-2.0",
+			"date": 1751884742,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONE-Path-2.0"
+		},
+		{
+			"slug": "exaone-path-msi",
+			"label": "EXAONE-Path-MSI",
+			"date": 1751882902,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONE-Path-MSI"
+		},
+		{
+			"slug": "exaone-path-1-5",
+			"label": "EXAONE-Path-1.5",
+			"date": 1748398898,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONE-Path-1.5"
+		},
+		{
+			"slug": "exaone-deep",
+			"label": "EXAONE-Deep",
+			"date": 1741754507,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONE-Deep-2.4B"
+		},
+		{
+			"slug": "exaonepath-crc-msi-predictor",
+			"label": "EXAONEPath-CRC-MSI-Predictor",
+			"date": 1739774082,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONEPath-CRC-MSI-Predictor"
+		},
+		{
+			"slug": "exaone-3-5",
+			"label": "EXAONE-3.5",
+			"date": 1733051828,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct"
+		},
+		{
+			"slug": "exaonepath",
+			"label": "EXAONEPath",
+			"date": 1724131376,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONEPath"
+		},
+		{
+			"slug": "exaone-3-0-7-8b-instruct",
+			"label": "EXAONE-3.0-7.8B-Instruct",
+			"date": 1722402120,
+			"url": "https://huggingface.co/LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct"
+		}
+	]
+}

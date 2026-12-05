@@ -1,0 +1,241 @@
+{
+	"slug": "bytedance",
+	"label": "ByteDance",
+	"updated_at": 1796047214,
+	"models": [
+		{
+			"slug": "seed-audio-1-5",
+			"label": "Seed Audio 1.5",
+			"date": 1795968000,
+			"url": "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+		},
+		{
+			"slug": "seedream-5-5",
+			"label": "Seedream 5.5",
+			"date": 1794153600,
+			"url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5"
+		},
+		{
+			"slug": "cola2",
+			"label": "Cola2",
+			"date": 1793948376,
+			"url": "https://huggingface.co/ByteDance-Seed/Cola2"
+		},
+		{
+			"slug": "qwen3-30b-a3b-moe-sae",
+			"label": "Qwen3-30B-A3B-MoE-SAE",
+			"date": 1793885936,
+			"url": "https://huggingface.co/ByteDance-Seed/Qwen3-30B-A3B-MoE-SAE"
+		},
+		{
+			"slug": "cross-layer-topk-clt",
+			"label": "Cross-Layer-TopK-CLT",
+			"date": 1793861776,
+			"url": "https://huggingface.co/ByteDance-Seed/Cross-Layer-TopK-CLT"
+		},
+		{
+			"slug": "genfirst",
+			"label": "GenFirst",
+			"date": 1793244369,
+			"url": "https://huggingface.co/ByteDance-Seed/GenFirst"
+		},
+		{
+			"slug": "seedrealtime",
+			"label": "SeedRealtime",
+			"date": 1785859200,
+			"url": "https://seed.bytedance.com/en/blog/seedrealtime-audio-visual-full-duplex-llm-released-toward-omni-modal-natural-interaction"
+		},
+		{
+			"slug": "seedance-2-5",
+			"label": "Seedance 2.5",
+			"date": 1785427200,
+			"url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+		},
+		{
+			"slug": "seed-audio-1-0",
+			"label": "Seed Audio 1.0",
+			"date": 1784476800,
+			"url": "https://seed.bytedance.com/en/blog/from-speech-to-audio-creation-introducing-the-seed-audio-1-0-audio-creation-model"
+		},
+		{
+			"slug": "seedream-5-0-pro",
+			"label": "Seedream 5.0 Pro",
+			"date": 1783440000,
+			"url": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro"
+		},
+		{
+			"slug": "par",
+			"label": "PAR",
+			"date": 1783037275,
+			"url": "https://huggingface.co/ByteDance-Seed/PAR"
+		},
+		{
+			"slug": "taskmem",
+			"label": "TaskMem",
+			"date": 1780369824,
+			"url": "https://huggingface.co/ByteDance-Seed/TaskMem"
+		},
+		{
+			"slug": "simart",
+			"label": "SimArt",
+			"date": 1779180939,
+			"url": "https://huggingface.co/ByteDance-Seed/SimArt"
+		},
+		{
+			"slug": "cola-dlm",
+			"label": "Cola-DLM",
+			"date": 1778831726,
+			"url": "https://huggingface.co/ByteDance-Seed/Cola-DLM"
+		},
+		{
+			"slug": "stable-diffcoder-8b",
+			"label": "Stable-DiffCoder-8B",
+			"date": 1768463290,
+			"url": "https://huggingface.co/ByteDance-Seed/Stable-DiffCoder-8B-Base"
+		},
+		{
+			"slug": "vincie-7b",
+			"label": "VINCIE-7B",
+			"date": 1767679182,
+			"url": "https://huggingface.co/ByteDance-Seed/VINCIE-7B"
+		},
+		{
+			"slug": "cryofm-v2",
+			"label": "cryofm-v2",
+			"date": 1766546372,
+			"url": "https://huggingface.co/ByteDance-Seed/cryofm-v2"
+		},
+		{
+			"slug": "cryofm-v1",
+			"label": "cryofm-v1",
+			"date": 1766504512,
+			"url": "https://huggingface.co/ByteDance-Seed/cryofm-v1"
+		},
+		{
+			"slug": "adversarial-flow-models",
+			"label": "Adversarial-Flow-Models",
+			"date": 1764655403,
+			"url": "https://huggingface.co/ByteDance-Seed/Adversarial-Flow-Models"
+		},
+		{
+			"slug": "confrover-20m-v1-0",
+			"label": "ConfRover-20M-v1.0",
+			"date": 1764589277,
+			"url": "https://huggingface.co/ByteDance-Seed/ConfRover-base-20M-v1.0"
+		},
+		{
+			"slug": "bfs-prover-v2",
+			"label": "BFS-Prover-V2",
+			"date": 1759190739,
+			"url": "https://huggingface.co/ByteDance-Seed/BFS-Prover-V2-32B"
+		},
+		{
+			"slug": "byteff2",
+			"label": "byteff2",
+			"date": 1756175396,
+			"url": "https://huggingface.co/ByteDance-Seed/byteff2"
+		},
+		{
+			"slug": "bamboo-mixer",
+			"label": "bamboo_mixer",
+			"date": 1756169042,
+			"url": "https://huggingface.co/ByteDance-Seed/bamboo_mixer"
+		},
+		{
+			"slug": "seed-oss-36b",
+			"label": "Seed-OSS-36B",
+			"date": 1755698264,
+			"url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Base"
+		},
+		{
+			"slug": "m3-agent",
+			"label": "M3-Agent",
+			"date": 1754996707,
+			"url": "https://huggingface.co/ByteDance-Seed/M3-Agent-Control"
+		},
+		{
+			"slug": "cudallm-8b",
+			"label": "cudaLLM-8B",
+			"date": 1754181602,
+			"url": "https://huggingface.co/ByteDance-Seed/cudaLLM-8B"
+		},
+		{
+			"slug": "seed-x-7b",
+			"label": "Seed-X-7B",
+			"date": 1752669299,
+			"url": "https://huggingface.co/ByteDance-Seed/Seed-X-PPO-7B"
+		},
+		{
+			"slug": "vincie-3b",
+			"label": "VINCIE-3B",
+			"date": 1751436542,
+			"url": "https://huggingface.co/ByteDance-Seed/VINCIE-3B"
+		},
+		{
+			"slug": "tar",
+			"label": "Tar",
+			"date": 1751435155,
+			"url": "https://huggingface.co/ByteDance-Seed/Tar-7B"
+		},
+		{
+			"slug": "seedvr",
+			"label": "SeedVR",
+			"date": 1749645533,
+			"url": "https://huggingface.co/ByteDance-Seed/SeedVR-7B"
+		},
+		{
+			"slug": "seedvr2",
+			"label": "SeedVR2",
+			"date": 1749571192,
+			"url": "https://huggingface.co/ByteDance-Seed/SeedVR2-3B"
+		},
+		{
+			"slug": "bm-model",
+			"label": "BM-Model",
+			"date": 1748327920,
+			"url": "https://huggingface.co/ByteDance-Seed/BM-Model"
+		},
+		{
+			"slug": "bagel-7b-mot",
+			"label": "BAGEL-7B-MoT",
+			"date": 1747697270,
+			"url": "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT"
+		},
+		{
+			"slug": "sail-7b",
+			"label": "SAIL-7B",
+			"date": 1746600151,
+			"url": "https://huggingface.co/ByteDance-Seed/SAIL-7B"
+		},
+		{
+			"slug": "seed-coder-8b",
+			"label": "Seed-Coder-8B",
+			"date": 1745726018,
+			"url": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base"
+		},
+		{
+			"slug": "ui-tars-1-5-7b",
+			"label": "UI-TARS-1.5-7B",
+			"date": 1744796450,
+			"url": "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B"
+		},
+		{
+			"slug": "academic-ds-9b",
+			"label": "academic-ds-9B",
+			"date": 1744203771,
+			"url": "https://huggingface.co/ByteDance-Seed/academic-ds-9B"
+		},
+		{
+			"slug": "bfs-prover-v1-7b",
+			"label": "BFS-Prover-V1-7B",
+			"date": 1740352273,
+			"url": "https://huggingface.co/ByteDance-Seed/BFS-Prover-V1-7B"
+		},
+		{
+			"slug": "ui-tars",
+			"label": "UI-TARS",
+			"date": 1737339815,
+			"url": "https://huggingface.co/ByteDance-Seed/UI-TARS-2B-SFT"
+		}
+	]
+}

@@ -1,0 +1,16 @@
+{
+	"slug": "hacktivity",
+	"label": "Hacktivity",
+	"updated_at": 1796252600,
+	"edition": {
+		"start": 1824163200,
+		"end": 1824163200,
+		"place": "Budapest, Hungary",
+		"url": "https://hacktivity.com/",
+		"tickets": {
+			"status": "unknown",
+			"url": null
+		}
+	},
+	"icon": "icon.png"
+}

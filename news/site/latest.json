@@ -1,0 +1,192 @@
+{
+	"updated_at": 1796504409,
+	"items": [
+		{
+			"id": "adfec11ac3ac",
+			"title": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
+			"source": "The Hacker News",
+			"url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+			"date": 1796491733,
+			"added_at": 1796497231,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"The Hacker News"
+			],
+			"summary": "Hackers are using autonomous artificial intelligence (AI) frameworks to attack government, law enforcement, and critical infrastructure organizations around the world, the U.S. Federal Bureau of Investigation (FBI) warned today. The campaigns have been running since at least October. The tools automate intrusion steps from reconnaissance to data theft, but human attackers still direct them.",
+			"target": null
+		},
+		{
+			"id": "7202763f5cca",
+			"title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
+			"source": "Hacker News",
+			"url": "https://news.ycombinator.com/item?id=50772977",
+			"date": 1796475067,
+			"added_at": 1796493645,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Hacker News"
+			],
+			"summary": null,
+			"target": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+			"intro_from": "none"
+		},
+		{
+			"id": "bf16613f416b",
+			"title": "MiniMax Research: Finance Last Exam — Can Frontier AI Survive an MD’s Final Sign-Off?",
+			"source": "MiniMax",
+			"url": "https://www.minimax.io/blog/finance-last-exam",
+			"date": 1796472000,
+			"added_at": 1796468408,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"MiniMax"
+			],
+			"summary": "MiniMax has introduced Finance Last Exam v1.0, a benchmark evaluating AI agents across 28 institutional finance workflows. Under brief task instructions, enforcing 89 mandatory sign-off criteria cut the eight frontier models' mean score from 49.8 to 27.6, with none reaching 40 out of 100.",
+			"target": null,
+			"intro_from": "page"
+		},
+		{
+			"id": "d4d78b40951e",
+			"title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+			"source": "The Hacker News",
+			"url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+			"date": 1796468699,
+			"added_at": 1796472017,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"The Hacker News"
+			],
+			"summary": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVSS score: 9.0) - A vulnerability allowing arbitrary file write on the management server, which",
+			"target": null
+		},
+		{
+			"id": "861090cc0b1e",
+			"title": "Fantastic ML Discoveries and Where to Find Them",
+			"source": "BAIR",
+			"url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+			"date": 1796461200,
+			"added_at": 1796457605,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"BAIR"
+			],
+			"summary": "Large language models now make superhuman progress in fields where progress can be verified reliably, settling open problems in mathematics and theoretical computer science. In empirical machine learning, they have made no comparable breakthrough. The gap does not come from a lack of interest, since frontier labs track whether their models can automate AI research. Nor does it come mainly from a lack of capability. It comes from the lack of trustworthy verification of progress in ML. We built FantasticML to supply that verification: an expert-verified benchmark of 48 tasks at the active...",
+			"target": null
+		},
+		{
+			"id": "bf5b1116b5d1",
+			"title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
+			"source": "The Hacker News",
+			"url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+			"date": 1796450122,
+			"added_at": 1796454022,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"The Hacker News"
+			],
+			"summary": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on the app marketplace under the name MySupport and targeted iPhone users in Italy. Statistics",
+			"target": null
+		},
+		{
+			"id": "a1ce6eda0fee",
+			"title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+			"source": "The Hacker News",
+			"url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+			"date": 1796449869,
+			"added_at": 1796450413,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"The Hacker News"
+			],
+			"summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3)",
+			"target": null
+		},
+		{
+			"id": "11d14a48af47",
+			"title": "Anti-AI tricks, Part 4",
+			"source": "Hexacorn",
+			"url": "https://www.hexacorn.com/blog/2026/12/05/anti-ai-tricks-part-4/",
+			"date": 1796431556,
+			"added_at": 1796432422,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Hexacorn"
+			],
+			"summary": "Today I tried another trick. I wrote a program that takes the name of its own executable and uses that name as a key to decrypt the hidden message. Pretty trivial. The proper name of the executable that guarantees a … Continue reading →",
+			"target": null
+		},
+		{
+			"id": "ab6efc768724",
+			"title": "CoRe: Jointly Learning Contextual Representations for Understanding and Generation",
+			"source": "Apple Machine Learning Research",
+			"url": "https://machinelearning.apple.com/research/core-contextual-representations",
+			"date": 1796428800,
+			"added_at": 1796482805,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Apple Machine Learning Research"
+			],
+			"summary": "We introduce CoRe, in which understanding and generation jointly shape one contextual representation for images and one for text, trained from scratch. Each representation is read for understanding, conditions the other modality, and is the space in which that modality is generated by a continuous flow from Gaussian noise. With 383M parameters trained on CC12M and no pretrained language model, text encoder, or VAE at inference, CoRe matches a same-data contrastive-only baseline in global understanding and reaches COCO-30K FID 10.10, comparable to much larger generators built on pretrained…",
+			"target": null
+		},
+		{
+			"id": "ff3ecb3d5e2b",
+			"title": "I just heard from a reliable source that ECC P-256 was broken",
+			"source": "Hacker News",
+			"url": "https://news.ycombinator.com/item?id=50767100",
+			"date": 1796419529,
+			"added_at": 1796439607,
+			"hot": true,
+			"coverage": 5,
+			"sources": [
+				"Hacker News",
+				"Anthropic",
+				"OpenAI",
+				"The Hacker News"
+			],
+			"summary": null,
+			"target": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+			"intro_from": "none"
+		},
+		{
+			"id": "6d5d8f5e7aee",
+			"title": "Claude still falls for old jailbreak exploits",
+			"source": "Hacker News",
+			"url": "https://news.ycombinator.com/item?id=50764475",
+			"date": 1796407399,
+			"added_at": 1796436019,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Hacker News"
+			],
+			"summary": "AI security researcher David Kuszmar has found that Anthropic’s Claude remained vulnerable to one of two previously disclosed jailbreaks days before the company’s November IPO, despite both being marked as resolved. Kuszmar said Anthropic did not respond to his follow-up disclosure.",
+			"target": "https://spectrum.ieee.org/anthropic-ipo-security",
+			"intro_from": "page"
+		},
+		{
+			"id": "d3eed8938e78",
+			"title": "GreyNoise Releases AI Threats Tracker",
+			"source": "GreyNoise",
+			"url": "https://www.greynoise.io/blog/ai-threats-tracker",
+			"date": 1796342400,
+			"added_at": 1796421607,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"GreyNoise"
+			],
+			"summary": "GreyNoise is tracking Internet attack activity that carries detectable signs of AI: named AI offensive frameworks such as ARTEX and its forks and CyberStrikeAI, and habits common in AI-written attack tooling.",
+			"target": null
+		}
+	]
+}

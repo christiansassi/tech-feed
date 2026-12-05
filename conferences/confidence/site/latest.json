@@ -1,0 +1,16 @@
+{
+	"slug": "confidence",
+	"label": "CONFidence",
+	"updated_at": 1796079787,
+	"edition": {
+		"start": 1811116800,
+		"end": 1811203200,
+		"place": "Kraków, Poland",
+		"url": "https://confidence-conference.org/",
+		"tickets": {
+			"status": "available",
+			"url": "https://eventory.cc/event/confidence-2027/tickets"
+		}
+	},
+	"icon": "icon.png"
+}

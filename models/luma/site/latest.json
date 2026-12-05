@@ -1,0 +1,37 @@
+{
+	"slug": "luma",
+	"label": "Luma AI",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "ray3-2",
+			"label": "Ray3.2",
+			"date": 1780963200,
+			"url": "https://lumalabs.ai/news/introducing-ray-3-2"
+		},
+		{
+			"slug": "uni-1-1",
+			"label": "Uni-1.1",
+			"date": 1777939200,
+			"url": "https://lumalabs.ai/news/uni-1-1-api"
+		},
+		{
+			"slug": "ray3-14",
+			"label": "Ray3.14",
+			"date": 1769385600,
+			"url": "https://lumalabs.ai/news/ray3_14"
+		},
+		{
+			"slug": "ray3-modify",
+			"label": "Ray3 Modify",
+			"date": 1766016000,
+			"url": "https://lumalabs.ai/news/ray3-modify"
+		},
+		{
+			"slug": "ray3",
+			"label": "Ray3",
+			"date": 1758153600,
+			"url": "https://lumalabs.ai/news/ray3"
+		}
+	]
+}

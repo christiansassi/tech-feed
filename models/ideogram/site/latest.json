@@ -1,0 +1,13 @@
+{
+	"slug": "ideogram",
+	"label": "Ideogram",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "ideogram-4-0",
+			"label": "Ideogram 4.0",
+			"date": 1780444800,
+			"url": "https://ideogram.ai/blog/ideogram-4.0/"
+		}
+	]
+}

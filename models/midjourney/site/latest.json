@@ -1,0 +1,13 @@
+{
+	"slug": "midjourney",
+	"label": "Midjourney",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "edit-model",
+			"label": "Edit Model",
+			"date": 1790280178,
+			"url": "https://docs.midjourney.com/hc/en-us/articles/48495453462797-Edit-Model"
+		}
+	]
+}

@@ -1,0 +1,259 @@
+{
+	"slug": "cohere",
+	"label": "Cohere",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "rerank-5",
+			"label": "Rerank 5",
+			"date": 1792540800,
+			"url": "https://docs.cohere.com/changelog/rerank-v5"
+		},
+		{
+			"slug": "embed-5",
+			"label": "Embed 5",
+			"date": 1790726400,
+			"url": "https://docs.cohere.com/changelog/embed-v5"
+		},
+		{
+			"slug": "north-small-translate",
+			"label": "North Small Translate",
+			"date": 1788912000,
+			"url": "https://docs.cohere.com/changelog/north-small-translate-1-0"
+		},
+		{
+			"slug": "tiny-aya-base-32k",
+			"label": "tiny-aya-base-32K",
+			"date": 1788880312,
+			"url": "https://huggingface.co/CohereLabs/tiny-aya-base-32K"
+		},
+		{
+			"slug": "tiny-aya-thinker",
+			"label": "Tiny Aya Thinker",
+			"date": 1788362532,
+			"url": "https://huggingface.co/CohereLabs/tiny-aya-l2-thinker"
+		},
+		{
+			"slug": "cohere-parse",
+			"label": "Cohere Parse",
+			"date": 1787788800,
+			"url": "https://docs.cohere.com/changelog/parse"
+		},
+		{
+			"slug": "north-micro-vision-instruct",
+			"label": "North-Micro-Vision-Instruct",
+			"date": 1786368037,
+			"url": "https://huggingface.co/CohereLabs/North-Micro-Vision-Instruct"
+		},
+		{
+			"slug": "cohere-transcribe-arabic",
+			"label": "Cohere Transcribe Arabic",
+			"date": 1783382400,
+			"url": "https://docs.cohere.com/changelog/transcribe-arabic"
+		},
+		{
+			"slug": "north-mini-code",
+			"label": "North Mini Code",
+			"date": 1780963200,
+			"url": "https://docs.cohere.com/changelog/north-mini-code-1-0"
+		},
+		{
+			"slug": "cohere-transcribe",
+			"label": "Cohere Transcribe",
+			"date": 1774483200,
+			"url": "https://docs.cohere.com/changelog/cohere-transcribe-03-2026"
+		},
+		{
+			"slug": "tiny-aya",
+			"label": "Tiny Aya",
+			"date": 1770950862,
+			"url": "https://huggingface.co/CohereLabs/tiny-aya-base"
+		},
+		{
+			"slug": "rerank-4-0",
+			"label": "Rerank 4.0",
+			"date": 1765411200,
+			"url": "https://docs.cohere.com/changelog/rerank-v4.0"
+		},
+		{
+			"slug": "command-a-translate",
+			"label": "Command A Translate",
+			"date": 1756339200,
+			"url": "https://docs.cohere.com/changelog/2025-08-28-command-a-translate"
+		},
+		{
+			"slug": "command-a-reasoning",
+			"label": "Command A Reasoning",
+			"date": 1755734400,
+			"url": "https://docs.cohere.com/changelog/2025-08-21-command-a-reasoning"
+		},
+		{
+			"slug": "command-a-vision",
+			"label": "Command A Vision",
+			"date": 1753920000,
+			"url": "https://docs.cohere.com/changelog/2025-07-31-command-a-vision"
+		},
+		{
+			"slug": "embed-multimodal-v4",
+			"label": "Embed Multimodal v4",
+			"date": 1744675200,
+			"url": "https://docs.cohere.com/changelog/embed-multimodal-v4"
+		},
+		{
+			"slug": "command-a",
+			"label": "Command A",
+			"date": 1741824000,
+			"url": "https://docs.cohere.com/changelog/command-a"
+		},
+		{
+			"slug": "aya-vision",
+			"label": "Aya Vision",
+			"date": 1741046400,
+			"url": "https://docs.cohere.com/changelog/aya-vision-announcement"
+		},
+		{
+			"slug": "command-r7b-arabic",
+			"label": "Command R7B Arabic",
+			"date": 1740614400,
+			"url": "https://docs.cohere.com/changelog/command-r7b-arabic"
+		},
+		{
+			"slug": "command-r-7b",
+			"label": "Command R 7B",
+			"date": 1734048000,
+			"url": "https://docs.cohere.com/changelog/command-r-7b"
+		},
+		{
+			"slug": "rerank-3-5",
+			"label": "Rerank 3.5",
+			"date": 1733097600,
+			"url": "https://docs.cohere.com/changelog/rerank-v3.5"
+		},
+		{
+			"slug": "aya-expanse",
+			"label": "Aya Expanse",
+			"date": 1729665253,
+			"url": "https://huggingface.co/CohereLabs/aya-expanse-8b"
+		},
+		{
+			"slug": "embed-v3-0-multimodal",
+			"label": "Embed v3.0 multimodal",
+			"date": 1729555200,
+			"url": "https://docs.cohere.com/changelog/embed-v3-is-multimodal"
+		},
+		{
+			"slug": "command-r-08-2024",
+			"label": "Command R+ 08-2024",
+			"date": 1724976000,
+			"url": "https://docs.cohere.com/changelog/command-gets-refreshed"
+		},
+		{
+			"slug": "aya-23",
+			"label": "Aya 23",
+			"date": 1716148867,
+			"url": "https://huggingface.co/CohereLabs/aya-23-8B"
+		},
+		{
+			"slug": "rerank-3",
+			"label": "Rerank 3",
+			"date": 1712620800,
+			"url": "https://docs.cohere.com/changelog/advanced-retrieval-launch"
+		},
+		{
+			"slug": "command-r",
+			"label": "Command R",
+			"date": 1711238400,
+			"url": "https://docs.cohere.com/changelog/command-r-retrieval-augmented-generation-at-production-scale"
+		},
+		{
+			"slug": "aya-101",
+			"label": "Aya 101",
+			"date": 1707415705,
+			"url": "https://huggingface.co/CohereLabs/aya-101"
+		},
+		{
+			"slug": "embed-v3-0",
+			"label": "Embed v3.0",
+			"date": 1698872094,
+			"url": "https://huggingface.co/CohereLabs/Cohere-embed-multilingual-light-v3.0"
+		},
+		{
+			"slug": "rerank-v2-0",
+			"label": "Rerank v2.0",
+			"date": 1696492001,
+			"url": "https://huggingface.co/CohereLabs/rerank-english-v2.0"
+		},
+		{
+			"slug": "command",
+			"label": "Command",
+			"date": 1687910400,
+			"url": "https://docs.cohere.com/changelog/release-notes-june-28th-2023"
+		},
+		{
+			"slug": "command-nightly",
+			"label": "Command-nightly",
+			"date": 1673913600,
+			"url": "https://docs.cohere.com/changelog/command-model-nightly-available"
+		},
+		{
+			"slug": "multilingual-22-12",
+			"label": "multilingual-22-12",
+			"date": 1670803200,
+			"url": "https://docs.cohere.com/changelog/multilingual-text-understanding-model-language-detection"
+		},
+		{
+			"slug": "medium-and-x-large",
+			"label": "Medium and X-Large",
+			"date": 1669939200,
+			"url": "https://docs.cohere.com/changelog/model-sizing-update-improvements"
+		},
+		{
+			"slug": "command-beta",
+			"label": "Command Beta",
+			"date": 1667865600,
+			"url": "https://docs.cohere.com/changelog/improvements-to-current-models-new-beta-model-command"
+		},
+		{
+			"slug": "medium-and-xlarge",
+			"label": "Medium and XLarge",
+			"date": 1667865600,
+			"url": "https://docs.cohere.com/changelog/improvements-to-current-models-new-beta-model-command"
+		},
+		{
+			"slug": "generation-models",
+			"label": "Generation Models",
+			"date": 1653782400,
+			"url": "https://docs.cohere.com/changelog/new-improved-generation-and-representation-models"
+		},
+		{
+			"slug": "representation-models",
+			"label": "Representation Models",
+			"date": 1653782400,
+			"url": "https://docs.cohere.com/changelog/new-improved-generation-and-representation-models"
+		},
+		{
+			"slug": "extremely-large",
+			"label": "Extremely Large",
+			"date": 1650844800,
+			"url": "https://docs.cohere.com/changelog/new-extremely-large-model"
+		},
+		{
+			"slug": "small-medium-and-large-generation-models",
+			"label": "Small, Medium, and Large Generation Models",
+			"date": 1646697600,
+			"url": "https://docs.cohere.com/changelog/new-improved-generation-models"
+		},
+		{
+			"slug": "extremely-large-beta",
+			"label": "Extremely Large (Beta)",
+			"date": 1646092800,
+			"url": "https://docs.cohere.com/changelog/extremely-large-beta-release"
+		},
+		{
+			"slug": "cohere-representation-models",
+			"label": "Cohere Representation Models",
+			"date": 1645488000,
+			"url": "https://docs.cohere.com/changelog/larger-representation-models"
+		}
+	]
+}
