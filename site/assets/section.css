@@ -1634,6 +1634,16 @@ body.refreshing .home-link {
 	background: rgba(243, 239, 230, 0.12);
 }
 
+/* A model hovered in the list: the row of its lab stays clear and the cell of its period stands out, at full strength and ringed. */
+.release-chart .plot.lane .cell.on .heat {
+	opacity: 1;
+}
+
+.release-chart .plot.lane .cell.on {
+	outline: 1px solid var(--heat);
+	outline-offset: 1px;
+}
+
 /* While the pointer is on a column or a cell, only the labs that released something there keep their name lit. */
 .release-chart .plot.hovering .name:not(.on) {
 	opacity: 0.3;

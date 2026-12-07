@@ -435,8 +435,8 @@ function buildReleaseChart(entries) {
 			place(shown);
 		};
 
-		// Light one period: the whole column from the line, or one cell when row is set.
-		moveTo = (position, row) => {
+		// Light one period: the whole column from the line, or one cell when row is set; with lane, the whole row of the lab stays clear around that cell (a model hovered in the list).
+		moveTo = (position, row, lane = false) => {
 
 			// The cells of the period (or the one cell), and the names of the labs that released something there.
 			const rows = position === null ? [] : row === null ? grid.map((_, index) => index) : [row];
@@ -448,8 +448,14 @@ function buildReleaseChart(entries) {
 			const origin = box ? heatmap.getBoundingClientRect() : null;
 			const hole = box ? [box.left - origin.left, row === null ? 0 : box.top - origin.top, box.width, box.height] : null;
 
+			// The lane leaves room above and below the row for the ring of the cell.
+			if (hole && lane && row !== null) {
+				hole.splice(0, 4, 0, hole[1] - 3, origin.width, hole[3] + 6);
+			}
+
 			plot.classList.toggle("hovering", position !== null);
 			plot.classList.toggle("single", position !== null && row !== null);
+			plot.classList.toggle("lane", position !== null && row !== null && lane);
 			lit.forEach((node) => node.classList.remove("on"));
 			lit = [];
 
@@ -518,7 +524,7 @@ function buildReleaseChart(entries) {
 		plot.classList.add("swapping");
 
 		setTimeout(() => {
-			plot.classList.remove("swapping", "ready", "settled", "hovering", "single");
+			plot.classList.remove("swapping", "ready", "settled", "hovering", "single", "lane");
 			fillPlot();
 		}, 180);
 	};
@@ -627,7 +633,7 @@ function buildReleaseChart(entries) {
 			return;
 		}
 
-		moveTo(position, lab);
+		moveTo(position, lab, true);
 		reveal(lab);
 	};
 
