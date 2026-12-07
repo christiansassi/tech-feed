@@ -123,7 +123,7 @@ function renderConferences(container, entries) {
 			row.append(element("span", `tag tag-${status}`, TICKET_TAGS[status]));
 		}
 
-		rows.append(row);
+		appendRow(rows, row);
 	}
 }
 

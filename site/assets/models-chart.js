@@ -1,16 +1,15 @@
 /**
  * Release chart of the Models page.
  *
- * A section between the header and the list, closed by default, that the
- * visitor opens and closes from its heading; the browser remembers the choice
- * and the range. Inside: a matrix of every followed lab over a range (1M, 3M,
- * 1Y, All), most active first, that scrolls past eight rows; the number of models
- * they released and a line of their releases together, on the same columns as
- * the matrix. Hovering a row of the list lights its cell. models.js builds it
- * once the models are loaded and refreshes it when the followed labs change.
+ * A section always in view: beside the list on wide pages, where it follows the
+ * scroll, and above it otherwise; the browser remembers the range. Inside: a
+ * matrix of every followed lab over a range (1M, 3M, 1Y, All), most active first,
+ * that scrolls past eight rows; the number of models they released and a line of
+ * their releases together, on the same columns as the matrix. Hovering a row of
+ * the list lights its cell. models.js builds it once the models are loaded and
+ * refreshes it when the followed labs change.
  */
 
-const CHART_KEY = "tech-feed:release-chart";
 const RANGE_KEY = "tech-feed:release-range";
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const RANGES = [{id: "1m", label: "1M"}, {id: "3m", label: "3M"}, {id: "1y", label: "1Y"}, {id: "all", label: "All"}];
@@ -211,7 +210,7 @@ function smoothPath(points) {
 }
 
 /**
- * Build the release chart, insert it under the page header and keep it in step with the toggle, the range and the pointer.
+ * Build the release chart, insert it under the page header and keep it in step with the range, the pointer and the list.
  *
  * @param {Array<{lab: {slug: string, label: string}, model: object}>} entries Models from `loadModels`.
  * @returns {?{refresh: function(): void}} Handle that draws the chart again after the followed labs change, or null when no model has a date.
@@ -232,7 +231,6 @@ function buildReleaseChart(entries) {
 
 	const section = element("section", "release-chart");
 	const heading = element("div", "heading");
-	const toggle = element("button", "toggle", "Show");
 	const body = element("div", "body");
 	const top = element("div", "top");
 	const headline = element("div", "headline");
@@ -240,8 +238,6 @@ function buildReleaseChart(entries) {
 	const ranges = element("div", "ranges segmented");
 	const plot = element("div", "plot");
 
-	toggle.type = "button";
-	toggle.setAttribute("aria-expanded", "false");
 	section.setAttribute("aria-label", "Model releases over time");
 	ranges.setAttribute("role", "group");
 	ranges.setAttribute("aria-label", "Range");
@@ -249,7 +245,7 @@ function buildReleaseChart(entries) {
 	headline.append(count, element("span", "unit", "models released"));
 	ranges.append(element("span", "thumb"));
 	top.append(headline, ranges);
-	heading.append(element("span", "", "Releases"), element("span", "rule"), toggle);
+	heading.append(element("span", "", "Releases"), element("span", "rule"));
 	body.append(top, plot);
 	section.append(heading, body);
 	document.querySelector(".ledger > header").after(section);
@@ -262,6 +258,8 @@ function buildReleaseChart(entries) {
 	let matrix = null;
 	let rowOf = new Map();
 	let pointer = null;
+	let rowStep = 0;
+	let rowGap = 0;
 
 	const rangeTotal = () => counts.reduce((sum, entry) => sum + entry.total, 0);
 
@@ -306,11 +304,13 @@ function buildReleaseChart(entries) {
 		const idle = [...labels.keys()].filter((slug) => !HIDDEN_LABS.has(slug) && !ranked.includes(slug)).sort((a, b) => labels.get(a).localeCompare(labels.get(b)));
 		const order = [...ranked, ...idle];
 		const cellMax = Math.max(1, ...counts.flatMap((entry) => [...entry.labs.values()]));
-		const columns = periods.map(() => []);
 		const grid = [];
 		const names = [];
+		const labs = element("div", "labs");
+		const heatmap = element("div", "heatmap");
 
 		matrix = element("div", "matrix");
+		matrix.append(labs, heatmap);
 		rowOf = new Map(order.map((slug, row) => [slug, row]));
 
 		order.forEach((slug, row) => {
@@ -333,11 +333,11 @@ function buildReleaseChart(entries) {
 				cell.dataset.value = String(value);
 				cell.append(heat);
 				cells.append(cell);
-				columns[column].push(cell);
 				grid[row].push(cell);
 			});
 
-			matrix.append(name, cells);
+			labs.append(name);
+			heatmap.append(cells);
 		});
 
 		const axis = element("div", "axis");
@@ -352,6 +352,10 @@ function buildReleaseChart(entries) {
 
 		axis.append(tip);
 		plot.append(matrix, element("span", ""), axis);
+
+		// Height of a row plus the gap to the next, so the pointer finds its row without measuring every row.
+		rowGap = Number.parseFloat(getComputedStyle(heatmap).rowGap) || 0;
+		rowStep = heatmap.firstElementChild ? heatmap.firstElementChild.offsetHeight + rowGap : 0;
 
 		// Fade the edge of the matrix where more rows wait past it.
 		const edges = () => {
@@ -405,6 +409,17 @@ function buildReleaseChart(entries) {
 
 		// Light one period: the whole column from the line, or one cell when row is set.
 		moveTo = (position, row) => {
+
+			// The cells of the period (or the one cell), and the names of the labs that released something there.
+			const rows = position === null ? [] : row === null ? grid.map((_, index) => index) : [row];
+			const cells = rows.map((index) => grid[index][position]);
+			const released = rows.filter((index) => grid[index][position].dataset.value !== "0").map((index) => names[index]);
+
+			// The heatmap dims under one mask, with a window left clear over the column or the cell: one layer to paint instead of a transition per cell. Measure before any write, so the page is not laid out twice.
+			const box = cells.length ? cells[0].getBoundingClientRect() : null;
+			const origin = box ? heatmap.getBoundingClientRect() : null;
+			const hole = box ? [box.left - origin.left, row === null ? 0 : box.top - origin.top, box.width, box.height] : null;
+
 			plot.classList.toggle("hovering", position !== null);
 			plot.classList.toggle("single", position !== null && row !== null);
 			lit.forEach((node) => node.classList.remove("on"));
@@ -421,9 +436,12 @@ function buildReleaseChart(entries) {
 				return;
 			}
 
-			// The cells of the period (or the one cell), and the names of the labs that released something there.
-			const cells = row === null ? columns[position] : [grid[row][position]];
-			const released = cells.filter((cell) => cell.dataset.value !== "0").map((cell) => names[grid.findIndex((labCells) => labCells.includes(cell))]);
+			if (hole) {
+				heatmap.style.setProperty("--hole-x", `${hole[0]}px`);
+				heatmap.style.setProperty("--hole-y", `${hole[1]}px`);
+				heatmap.style.setProperty("--hole-w", `${hole[2]}px`);
+				heatmap.style.setProperty("--hole-h", row === null ? "100%" : `${hole[3]}px`);
+			}
 
 			lit = [...cells, ...released];
 			lit.forEach((node) => node.classList.add("on"));
@@ -490,8 +508,9 @@ function buildReleaseChart(entries) {
 		const position = Math.floor(((event.clientX - box.left) / box.width) * periods.length);
 		const at = position >= 0 && position < periods.length ? position : null;
 		const inside = event.clientY >= view.top && event.clientY < view.bottom;
-		const rows = [...matrix.querySelectorAll(".cells")].map((node) => node.getBoundingClientRect());
-		const row = at === null || !inside ? -1 : rows.findIndex((rect) => event.clientY >= rect.top - 3 && event.clientY < rect.bottom + 3);
+		const offset = event.clientY - view.top + matrix.scrollTop;
+		const slot = rowStep ? Math.floor((offset + rowGap / 2) / rowStep) : -1;
+		const row = at === null || !inside || slot >= rowOf.size ? -1 : slot;
 		const key = `${at}:${row}`;
 
 		if (key !== plot.dataset.at) {
@@ -513,7 +532,7 @@ function buildReleaseChart(entries) {
 
 	// Bring a row of the matrix into view by scrolling the matrix only, never the page.
 	const reveal = (row) => {
-		const cells = matrix.querySelectorAll(".cells")[row];
+		const cells = matrix.querySelector(".heatmap").children[row];
 		const top = cells.offsetTop;
 
 		if (top >= matrix.scrollTop && top + cells.offsetHeight <= matrix.scrollTop + matrix.clientHeight) {
@@ -528,7 +547,7 @@ function buildReleaseChart(entries) {
 	// A row of the list under the pointer or the focus lights its cell, as a hover on the cell would; the pointer on the plot comes first.
 	const showRow = (row) => {
 
-		if (!section.classList.contains("open") || !matrix || plot.classList.contains("swapping") || pointer) {
+		if (!matrix || plot.classList.contains("swapping") || pointer) {
 			return;
 		}
 
@@ -554,16 +573,30 @@ function buildReleaseChart(entries) {
 	};
 
 	const months = document.querySelector(".months");
+	let queued = null;
+	let queuedFrame = 0;
+
+	// The pointer can cross many rows in one frame, above all while the page scrolls under it: only the last one is shown.
+	const queueRow = (row) => {
+		queued = row;
+
+		if (!queuedFrame) {
+			queuedFrame = requestAnimationFrame(() => {
+				queuedFrame = 0;
+				showRow(queued);
+			});
+		}
+	};
 
 	for (const type of ["pointerover", "focusin"]) {
-		months.addEventListener(type, (event) => showRow(event.target.closest(".row")));
+		months.addEventListener(type, (event) => queueRow(event.target.closest(".row")));
 	}
 
 	for (const type of ["pointerout", "focusout"]) {
 		months.addEventListener(type, (event) => {
 
 			if (!event.relatedTarget?.closest?.(".months .row")) {
-				showRow(null);
+				queueRow(null);
 			}
 		});
 	}
@@ -589,76 +622,10 @@ function buildReleaseChart(entries) {
 		});
 	}
 
-	let moving = false;
-
-	// Open or close with transforms only: the list slides by the height of the body while the body is uncovered from the top, both on the same curve.
-	const setOpen = (open, animate) => {
-		const months = document.querySelector(".months");
-		const timing = {duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards"};
-		const still = !animate || matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-		toggle.textContent = open ? "Hide" : "Show";
-		toggle.setAttribute("aria-expanded", String(open));
-		localStorage.setItem(CHART_KEY, open ? "open" : "closed");
-
-		if (open) {
-			section.classList.add("open");
-			render(false);
-			placeThumb(ranges, ranges.querySelector('[aria-pressed="true"]'), false);
-
-			if (still) {
-				return;
-			}
-
-			const height = body.offsetHeight;
-			const slides = [months.animate([{transform: `translateY(${-height}px)`}, {transform: "none"}], timing), body.animate([{clipPath: "inset(0 0 100% 0)", opacity: 0}, {clipPath: "inset(0 0 0 0)", opacity: 1}], timing)];
-
-			moving = true;
-
-			slides[0].finished.then(() => {
-				slides.forEach((slide) => slide.cancel());
-				moving = false;
-			});
-
-			return;
-		}
-
-		if (still) {
-			section.classList.remove("open");
-
-			return;
-		}
-
-		const height = body.offsetHeight;
-		const slides = [months.animate([{transform: "none"}, {transform: `translateY(${-height}px)`}], timing), body.animate([{clipPath: "inset(0 0 0 0)", opacity: 1}, {clipPath: "inset(0 0 100% 0)", opacity: 0}], timing)];
-
-		moving = true;
-
-		// The list ends where it stands once the body is gone, so dropping the animations does not move it.
-		slides[0].finished.then(() => {
-			section.classList.remove("open");
-			slides.forEach((slide) => slide.cancel());
-			moving = false;
-		});
-	};
-
-	toggle.addEventListener("click", () => {
-
-		if (!moving) {
-			setOpen(!section.classList.contains("open"), true);
-		}
-	});
-
-	if (localStorage.getItem(CHART_KEY) === "open") {
-		setOpen(true, false);
-	}
+	render(false);
+	placeThumb(ranges, ranges.querySelector('[aria-pressed="true"]'), false);
 
 	return {
-		refresh: () => {
-
-			if (section.classList.contains("open")) {
-				render(true);
-			}
-		},
+		refresh: () => render(true),
 	};
 }

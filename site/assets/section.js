@@ -61,6 +61,24 @@ async function getJson(url) {
 }
 
 /**
+ * Append a row to a month group and record how many rows the group holds.
+ *
+ * Month groups off screen are not drawn (`content-visibility` in section.css);
+ * until a group is drawn once, its height is estimated from this count.
+ *
+ * @param {HTMLElement} rows The `.rows` element of a month.
+ * @param {HTMLElement} row Row to append, from `rowElement`.
+ * @returns {void}
+ */
+function appendRow(rows, row) {
+	requireInstance("rows", rows, HTMLElement);
+	requireInstance("row", row, HTMLElement);
+
+	rows.append(row);
+	rows.style.setProperty("--count", String(rows.childElementCount));
+}
+
+/**
  * Create a list row: a link that opens in a new tab when there is a URL, a plain block otherwise.
  *
  * @param {?string} url Target of the row, or null.

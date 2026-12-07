@@ -163,7 +163,7 @@ function renderModels(container, entries) {
 
 		row.classList.toggle("filtered", HIDDEN_LABS.has(lab.slug));
 		row.append(labIcon(lab.slug), element("span", "model", model.label), element("span", "dots"), element("span", "lab", lab.label), element("span", "day", when));
-		rows.append(row);
+		appendRow(rows, row);
 	};
 
 	entries.slice(0, FIRST_ROWS).forEach(add);

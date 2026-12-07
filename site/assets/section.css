@@ -107,6 +107,12 @@ body {
 	display: grid;
 }
 
+/* Month groups off screen are not styled or laid out until they come near, so a hover or a scroll never touches the whole list. Until it is drawn once, a group is as tall as its rows (--count, set by appendRow in section.js). */
+.months .rows {
+	content-visibility: auto;
+	contain-intrinsic-size: auto calc(var(--count, 10) * 2.07rem);
+}
+
 .row {
 	display: grid;
 	grid-template-columns: auto auto 1fr auto auto;
@@ -1346,7 +1352,7 @@ body.refreshing .home-link {
 	--heat: #f3efe6;
 }
 
-/* Heading: the same mono label and rule as a month, with the toggle at the end of the rule. */
+/* Heading: the same mono label and rule as a month. */
 .release-chart .heading {
 	display: flex;
 	gap: 0.8rem;
@@ -1363,63 +1369,23 @@ body.refreshing .home-link {
 	border-top: 1px solid var(--ink-faint);
 }
 
-.release-chart .toggle {
-	all: unset;
-	display: inline-flex;
-	gap: 0.5em;
-	align-items: center;
-	cursor: pointer;
-	transition: color 0.25s ease;
-}
-
-.release-chart .toggle::after {
-	content: "";
-	width: 0.42em;
-	height: 0.42em;
-	border-right: 1px solid currentColor;
-	border-bottom: 1px solid currentColor;
-	transform: translateY(-0.15em) rotate(45deg);
-	transition: transform 0.45s var(--ease);
-}
-
-.release-chart.open .toggle::after {
-	transform: translateY(0.1em) rotate(-135deg);
-}
-
-.release-chart .toggle:focus-visible {
-	color: var(--ink);
-	outline: 1px solid var(--ink-faint);
-	outline-offset: 4px;
-}
-
-@media (hover: hover) {
-	.release-chart .toggle:hover {
-		color: var(--ink);
-	}
-}
-
-/* Closed, the body takes no room; models-chart.js animates the opening with transforms only, so the list never runs layout while it moves. */
-.release-chart .body {
-	display: none;
-}
-
-.release-chart.open .body {
-	display: block;
-}
-
+/* The number with its unit under it on the left, the range at the top right: they never wrap, so the range stays in place whatever the number. */
 .release-chart .top {
 	display: flex;
-	flex-wrap: wrap;
 	gap: 1rem;
-	align-items: flex-end;
+	align-items: flex-start;
 	justify-content: space-between;
 	padding-top: 1.6rem;
 }
 
 .release-chart .headline {
-	display: flex;
-	gap: 0.5rem;
-	align-items: baseline;
+	display: grid;
+	gap: 0.35rem;
+	min-width: 0;
+}
+
+.release-chart .ranges {
+	flex: none;
 }
 
 .release-chart .count {
@@ -1432,7 +1398,8 @@ body.refreshing .home-link {
 
 .release-chart .unit {
 	font-family: var(--font-body);
-	font-size: 0.95rem;
+	font-size: 0.85rem;
+	white-space: nowrap;
 	color: var(--ink-muted);
 }
 
@@ -1525,11 +1492,37 @@ body.refreshing .home-link {
 	grid-column: 1 / -1;
 	display: grid;
 	grid-template-columns: var(--names) minmax(0, 1fr);
-	grid-auto-rows: 1rem;
-	row-gap: 5px;
+	align-items: start;
 	max-height: calc(8 * 1rem + 7 * 5px);
 	overflow-y: auto;
 	scrollbar-width: none;
+}
+
+/* Names and cells are two columns with the same rows, so the cells can be dimmed together by one mask. */
+.release-chart .labs,
+.release-chart .heatmap {
+	display: grid;
+	grid-auto-rows: 1rem;
+	row-gap: 5px;
+}
+
+/* While the pointer is on the chart, the heatmap fades to --dim except a window over the hovered column or cell (models-chart.js sets the --hole values). */
+@property --dim {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 1;
+}
+
+.release-chart .heatmap {
+	mask-image: linear-gradient(#000, #000), linear-gradient(rgb(0 0 0 / var(--dim)), rgb(0 0 0 / var(--dim)));
+	mask-size: var(--hole-w, 0px) var(--hole-h, 0px), 100% 100%;
+	mask-position: var(--hole-x, 0px) var(--hole-y, 0px), 0 0;
+	mask-repeat: no-repeat;
+	transition: --dim 0.15s ease;
+}
+
+.release-chart .plot.hovering .heatmap {
+	--dim: 0.12;
 }
 
 .release-chart .matrix::-webkit-scrollbar {
@@ -1608,7 +1601,7 @@ body.refreshing .home-link {
 
 /* After the entrance, and always while the pointer is on the plot, changes are quick and without the entrance delays. */
 .release-chart .plot.settled .heat,
-.release-chart .plot.hovering .heat {
+.release-chart .cell.on .heat {
 	transition-duration: 0.15s;
 	transition-delay: 0s;
 }
@@ -1627,16 +1620,12 @@ body.refreshing .home-link {
 	opacity: 0.15;
 }
 
-.release-chart .plot.hovering .heat {
-	opacity: calc(var(--v, 0) * 0.12);
-}
-
 /* A lit cell with at least one model is always clearly visible, also when its lab released one model against many in other periods; an empty lit cell shows its brighter track. */
-.release-chart .plot.hovering .cell.on:not([data-value="0"]) .heat {
+.release-chart .cell.on:not([data-value="0"]) .heat {
 	opacity: max(var(--v, 0), 0.6);
 }
 
-.release-chart .plot.hovering .cell.on[data-value="0"] {
+.release-chart .cell.on[data-value="0"] {
 	background: rgba(243, 239, 230, 0.12);
 }
 
@@ -1677,6 +1666,48 @@ body.refreshing .home-link {
 
 .release-chart .plot.hovering .axis .tip {
 	opacity: 1;
+}
+
+/* Wide pages: the chart is a rail beside the list that follows the scroll, its heading level with the first month. */
+@media (min-width: 72rem) {
+	.ledger:has(> .release-chart) {
+		display: grid;
+		grid-template-columns: minmax(0, 40rem) 23rem;
+		column-gap: 3.5rem;
+		align-items: start;
+		justify-items: stretch;
+		width: min(66.5rem, calc(100vw - 4rem));
+	}
+
+	.ledger:has(> .release-chart) > header,
+	.ledger:has(> .release-chart) > .months {
+		grid-column: 1;
+	}
+
+	.release-chart {
+		grid-column: 2;
+		grid-row: 2;
+		position: sticky;
+		top: 2.2rem;
+		margin-top: 2.25rem;
+		--names: 6.5rem;
+	}
+
+	.release-chart .top {
+		padding-top: 1.3rem;
+	}
+
+	.release-chart .count {
+		font-size: 2.1rem;
+	}
+
+	.release-chart .plot {
+		margin-top: 1.4rem;
+	}
+
+	.release-chart .line {
+		height: 5rem;
+	}
 }
 
 @media (max-width: 34rem) {
