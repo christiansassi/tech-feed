@@ -291,6 +291,8 @@ function buildReleaseChart(entries, onFocus) {
 		const fill = document.createElementNS(ns, "path");
 		const stroke = document.createElementNS(ns, "path");
 		const band = element("span", "band");
+		const glow = document.createElementNS(ns, "svg");
+		const slot = document.createElementNS(ns, "rect");
 		const dot = element("span", "dot");
 		const points = counts.map((entry, position) => [x(position), y(entry.total)]);
 		const curve = smoothPath(points);
@@ -306,7 +308,18 @@ function buildReleaseChart(entries, onFocus) {
 		stroke.setAttribute("vector-effect", "non-scaling-stroke");
 		svg.append(fill, stroke);
 		draw.append(svg);
-		line.append(draw, dot);
+
+		// On the line the lit period is cut by the area under the curve, flat past the first and the last point, so its top follows the line; the band carries it on over the matrix.
+		glow.setAttribute("class", "glow");
+		glow.setAttribute("viewBox", "0 0 1000 100");
+		glow.setAttribute("preserveAspectRatio", "none");
+		glow.innerHTML = `<defs><clipPath id="release-glow"><path d="M0,${points[0][1]}L${curve.slice(1)}L1000,${points.at(-1)[1]}L1000,100L0,100Z"/></clipPath></defs>`;
+		slot.setAttribute("y", "0");
+		slot.setAttribute("height", "100");
+		slot.setAttribute("width", String(1000 / periods.length));
+		slot.setAttribute("clip-path", "url(#release-glow)");
+		glow.append(slot);
+		line.append(glow, draw, dot);
 		plot.replaceChildren(band, element("span", ""), line);
 
 		// Every followed lab: most releases in the range at the top, then the labs without any, by name.
@@ -421,6 +434,7 @@ function buildReleaseChart(entries, onFocus) {
 
 		const place = ([left, top]) => {
 			band.style.transform = `translateX(${left - line.clientWidth / periods.length / 2}px)`;
+			slot.setAttribute("x", String((left / line.clientWidth) * 1000 - 500 / periods.length));
 			dot.style.transform = `translate(${left}px, ${top}px)`;
 			tip.style.transform = `translateX(${left}px) translateX(-50%)`;
 		};

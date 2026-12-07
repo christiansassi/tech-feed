@@ -1431,14 +1431,14 @@ body.refreshing .home-link {
 	opacity: 0;
 }
 
-/* Band behind the hovered period, over the line and the matrix; models-chart.js moves it with a transform. */
+/* Band behind the hovered period, from the bottom of the line over the matrix; on the line the glow carries it up to the curve. models-chart.js moves both. */
 .release-chart .band {
 	position: absolute;
-	top: -0.4rem;
+	top: var(--line-height, 6.5rem);
 	bottom: 1.3rem;
 	left: var(--names);
 	width: calc((100% - var(--names)) / var(--n, 1));
-	border-radius: 5px;
+	border-radius: 0 0 5px 5px;
 	background: rgba(243, 239, 230, 0.06);
 	opacity: 0;
 	pointer-events: none;
@@ -1447,8 +1447,19 @@ body.refreshing .home-link {
 
 .release-chart .line {
 	position: relative;
-	height: 6.5rem;
+	height: var(--line-height, 6.5rem);
 	margin-bottom: 1rem;
+}
+
+.release-chart .line .glow {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	fill: rgba(243, 239, 230, 0.06);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
 }
 
 .release-chart .line .draw {
@@ -1622,6 +1633,7 @@ body.refreshing .home-link {
 
 /* Hover on the line: the column of the period stays lit, everything else fades. Hover on a cell (.single): only that cell stays lit, the line and the other cells fade. */
 .release-chart .plot.hovering:not(.single) .band,
+.release-chart .plot.hovering:not(.single) .glow,
 .release-chart .plot.hovering:not(.single) .dot {
 	opacity: 1;
 }
@@ -1737,11 +1749,7 @@ body.refreshing .home-link {
 		margin-top: 1.4rem;
 	}
 
-	/* The line and the matrix grow with the height of the window: the rail fills it, with room above and below, between 8 and 20 rows of labs (a row is 1rem and a 5px gap). */
-	.release-chart .line {
-		height: var(--line-height);
-	}
-
+	/* The line (through --line-height) and the matrix grow with the height of the window: the rail fills it, with room above and below, between 8 and 20 rows of labs (a row is 1rem and a 5px gap). */
 	.release-chart .matrix {
 		max-height: clamp(calc(8rem + 7 * 5px), calc(100vh - 15rem - var(--line-height)), calc(20rem + 19 * 5px));
 	}
