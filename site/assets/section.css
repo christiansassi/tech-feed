@@ -133,8 +133,10 @@ body {
 	transition: opacity 0.25s ease;
 }
 
+/* A hover on the release chart of Models dims the rows outside what a click there would keep (.lit, set by models-chart.js). */
 @media (hover: hover) {
-	.months:has(.row:hover) .row:not(:hover) {
+	.months:has(.row:hover) .row:not(:hover),
+	.months.lit .row:not(.lit) {
 		opacity: 0.3;
 	}
 }

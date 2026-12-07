@@ -265,11 +265,14 @@ function buildReleaseChart(entries, onFocus) {
 	// Filter of the list picked by a click: the releases of one lab (or of every lab when null) between start and end, Unix seconds. whole marks a lab picked by its name, over the whole range.
 	let focus = null;
 
-	const keep = (row) => {
+	// Whether a row of the list is among the releases of a filter.
+	const within = (row, filter) => {
 		const date = Number(row.dataset.date);
 
-		return !focus || ((focus.lab === null || row.dataset.key === focus.lab) && date >= focus.start && date < focus.end);
+		return (filter.lab === null || row.dataset.key === filter.lab) && date >= filter.start && date < filter.end;
 	};
+
+	const keep = (row) => !focus || within(row, focus);
 
 	const rangeTotal = () => counts.reduce((sum, entry) => sum + entry.total, 0);
 
@@ -595,13 +598,25 @@ function buildReleaseChart(entries, onFocus) {
 		return {key: onName ? `name:${row}` : `${at}:${row}`, at: onName ? null : at, row: row < 0 ? null : row};
 	};
 
-	// Light what the pointer is on, unless a filter picked by a click holds the light.
+	// Dim the rows of the list outside a filter, as a hover on a row does, or undim them all with null.
+	const light = (filter) => {
+		const list = document.querySelector(".months");
+
+		list.classList.toggle("lit", filter !== null);
+
+		for (const row of list.querySelectorAll(".row")) {
+			row.classList.toggle("lit", filter !== null && within(row, filter));
+		}
+	};
+
+	// Light what the pointer is on, and in the list the rows a click there would keep, unless a filter picked by a click holds the light.
 	const pick = (event) => {
 		const spot = focus ? null : locate(event);
 
 		if (spot && spot.key !== plot.dataset.at) {
 			plot.dataset.at = spot.key;
 			moveTo(spot.at, spot.row);
+			light(filterOf(spot));
 		}
 	};
 
@@ -623,6 +638,7 @@ function buildReleaseChart(entries, onFocus) {
 
 		plot.dataset.at = "null";
 		moveTo(null, null);
+		light(null);
 	};
 
 	// Whether the last press was a finger, since a click does not tell in every browser.
@@ -640,6 +656,7 @@ function buildReleaseChart(entries, onFocus) {
 		}
 
 		choose(spot);
+		light(null);
 
 		if (focus) {
 			showFocus();
@@ -755,15 +772,25 @@ function buildReleaseChart(entries, onFocus) {
 		onFocus();
 	};
 
-	// Filter the list to a spot from locate: the releases of a lab in the range, of a lab in a period, or of every lab in a period. The same pick again clears the filter.
-	const choose = ({key, at, row}) => {
+	// The filter of a spot from locate, or null on a spot that has none, such as the name column outside the rows.
+	const filterOf = ({key, at, row}) => {
 		const whole = key.startsWith("name:");
 
 		if (whole ? row === null : at === null) {
+			return null;
+		}
+
+		return {lab: row === null ? null : [...rowOf.keys()][row], whole, at, start: periods[whole ? 0 : at].start, end: periods[whole ? periods.length - 1 : at].end};
+	};
+
+	// Filter the list to a spot from locate: the releases of a lab in the range, of a lab in a period, or of every lab in a period. The same pick again clears the filter.
+	const choose = (spot) => {
+		const next = filterOf(spot);
+
+		if (next === null) {
 			return;
 		}
 
-		const next = {lab: row === null ? null : [...rowOf.keys()][row], whole, at, start: periods[whole ? 0 : at].start, end: periods[whole ? periods.length - 1 : at].end};
 		const same = focus && focus.lab === next.lab && focus.start === next.start && focus.end === next.end;
 
 		focus = same ? null : next;
