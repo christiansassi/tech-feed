@@ -9,8 +9,6 @@
  * `landing.js` (background and argument checks) and `section.js` (shared helpers).
  */
 
-const ICONS = new Map();
-
 // Browser storage key of the labs the visitor hid; hidden ones are saved, so a lab added later shows by default.
 const HIDDEN_KEY = "tech-feed:hidden-labs";
 
@@ -36,31 +34,6 @@ function formatWhen(seconds) {
 	}
 
 	return `${day} ${when.toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit", timeZone: "UTC"})}`;
-}
-
-/**
- * Create the icon of a lab. The SVG is inserted inline, so color icons keep their
- * colors and the parts drawn with `currentColor` follow the text color.
- *
- * @param {string} slug Lab slug, which is also the icon file name.
- * @returns {HTMLSpanElement} Icon element, filled once the SVG has loaded.
- */
-function labIcon(slug) {
-	requireText("slug", slug);
-
-	const icon = element("span", "icon");
-
-	icon.setAttribute("aria-hidden", "true");
-
-	if (!ICONS.has(slug)) {
-		ICONS.set(slug, fetch(`../assets/icons/${slug}.svg`).then((response) => (response.ok ? response.text() : "")).catch(() => ""));
-	}
-
-	ICONS.get(slug).then((svg) => {
-		icon.innerHTML = svg;
-	});
-
-	return icon;
 }
 
 /**

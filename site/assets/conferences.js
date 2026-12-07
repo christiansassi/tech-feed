@@ -18,39 +18,6 @@ const HIDDEN_KEY = "tech-feed:hidden-conferences";
 // Names of the hidden conferences, read once when the page opens.
 const HIDDEN_CONFERENCES = loadHidden(HIDDEN_KEY);
 
-const TICKET_TAGS = {
-	available: "Tickets",
-	sold_out: "Sold out",
-};
-
-/**
- * Format the days of an edition, such as "Feb 01-05" or "Feb 27-Mar 02".
- *
- * @param {number} start Unix timestamp of the first day, at midnight UTC.
- * @param {number} end Unix timestamp of the last day, at midnight UTC.
- * @returns {string} Short UTC date range, or one day when both are equal.
- */
-function formatDays(start, end) {
-	if (!Number.isInteger(start) || !Number.isInteger(end)) {
-		throw new TypeError("start and end must be integers");
-	}
-
-	const first = new Date(start * 1000);
-	const last = new Date(end * 1000);
-	const day = (date) => date.toLocaleDateString("en-US", {day: "2-digit", timeZone: "UTC"});
-	const month = (date) => date.toLocaleDateString("en-US", {month: "short", timeZone: "UTC"});
-
-	if (start === end) {
-		return `${month(first)} ${day(first)}`;
-	}
-
-	if (month(first) === month(last)) {
-		return `${month(first)} ${day(first)}-${day(last)}`;
-	}
-
-	return `${month(first)} ${day(first)}-${month(last)} ${day(last)}`;
-}
-
 /**
  * Load the upcoming editions of every conference that has a site file.
  *

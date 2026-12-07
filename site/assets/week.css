@@ -1,0 +1,34 @@
+/* This week page: the HOT stories, models and ticket changes of the last seven days, side by side. */
+
+/* The page is wider than the other lists, so three columns fit side by side. */
+.ledger:has(> .week) {
+	width: min(76.5rem, calc(100% - 4rem));
+}
+
+/* Three columns on wide pages, one under the other otherwise; each column holds the rows of its own page. */
+.week {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+	column-gap: 3rem;
+	align-items: start;
+	justify-self: stretch;
+	margin-top: 1.4rem;
+}
+
+.week .month {
+	margin-top: 1.4rem;
+}
+
+/* The day column of the Models list is sized for a time; here it holds only the date. */
+.week .row .day {
+	width: auto;
+}
+
+/* A column is as narrow as a phone: the conference rows drop the place, as the Conferences page does on phones. */
+.week .months.events {
+	grid-template-columns: 1fr auto auto;
+}
+
+.week .row.event .lab {
+	display: none;
+}

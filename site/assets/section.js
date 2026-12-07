@@ -1,5 +1,5 @@
 /**
- * Helpers shared by the section pages (Models, Conferences): dates, elements,
+ * Helpers shared by the section pages (Models, Conferences, This week): dates, elements,
  * JSON downloads and list rows. Load after `landing.js`, which provides the
  * argument checks, and before the script of the page.
  */
@@ -588,6 +588,68 @@ function bindScrollBar() {
 document.addEventListener("DOMContentLoaded", bindScrollBar);
 
 document.addEventListener("DOMContentLoaded", showUpdated);
+
+// SVG text of each lab icon, by slug, loaded once.
+const ICONS = new Map();
+
+/**
+ * Create the icon of a lab. The SVG is inserted inline, so color icons keep their
+ * colors and the parts drawn with `currentColor` follow the text color.
+ *
+ * @param {string} slug Lab slug, which is also the icon file name.
+ * @returns {HTMLSpanElement} Icon element, filled once the SVG has loaded.
+ */
+function labIcon(slug) {
+	requireText("slug", slug);
+
+	const icon = element("span", "icon");
+
+	icon.setAttribute("aria-hidden", "true");
+
+	if (!ICONS.has(slug)) {
+		ICONS.set(slug, fetch(`../assets/icons/${slug}.svg`).then((response) => (response.ok ? response.text() : "")).catch(() => ""));
+	}
+
+	ICONS.get(slug).then((svg) => {
+		icon.innerHTML = svg;
+	});
+
+	return icon;
+}
+
+// Tag of each ticket status worth showing.
+const TICKET_TAGS = {
+	available: "Tickets",
+	sold_out: "Sold out",
+};
+
+/**
+ * Format the days of an edition, such as "Feb 01-05" or "Feb 27-Mar 02".
+ *
+ * @param {number} start Unix timestamp of the first day, at midnight UTC.
+ * @param {number} end Unix timestamp of the last day, at midnight UTC.
+ * @returns {string} Short UTC date range, or one day when both are equal.
+ */
+function formatDays(start, end) {
+	if (!Number.isInteger(start) || !Number.isInteger(end)) {
+		throw new TypeError("start and end must be integers");
+	}
+
+	const first = new Date(start * 1000);
+	const last = new Date(end * 1000);
+	const day = (date) => date.toLocaleDateString("en-US", {day: "2-digit", timeZone: "UTC"});
+	const month = (date) => date.toLocaleDateString("en-US", {month: "short", timeZone: "UTC"});
+
+	if (start === end) {
+		return `${month(first)} ${day(first)}`;
+	}
+
+	if (month(first) === month(last)) {
+		return `${month(first)} ${day(first)}-${day(last)}`;
+	}
+
+	return `${month(first)} ${day(first)}-${month(last)} ${day(last)}`;
+}
 
 /**
  * Create the icon slot of a row, chip or card from a downloaded favicon: the same square as the lab icons on Models, empty when there is no icon.
