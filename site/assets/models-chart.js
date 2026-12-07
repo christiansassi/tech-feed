@@ -6,9 +6,9 @@
  * matrix of every followed lab over a range (1M, 3M, 6M, 9M, 1Y, All), most active first,
  * that scrolls past eight rows; the number of models they released and a line of
  * their releases together, on the same columns as the matrix. Hovering a row of
- * the list lights its cell; on a touch screen a tap holds a cell or a period
- * until a tap or the focus lands elsewhere. A click on the name of a lab, a cell
- * or a period filters the list to those releases until the same click again.
+ * the list lights its cell. A click or a tap on the name of a lab, a cell or a
+ * period filters the list to those releases and keeps them lit until the same
+ * click again; meanwhile hovers light nothing else.
  * models.js builds it once the models are loaded and refreshes it when the
  * followed labs change.
  */
@@ -537,6 +537,7 @@ function buildReleaseChart(entries, onFocus) {
 			focus = focus.whole && !HIDDEN_LABS.has(focus.lab) ? {...focus, start: periods[0].start, end: periods.at(-1).end} : null;
 			applyFocus();
 		}
+
 		countTo(count, rangeTotal());
 
 		if (!fade) {
@@ -550,15 +551,19 @@ function buildReleaseChart(entries, onFocus) {
 		setTimeout(() => {
 			plot.classList.remove("swapping", "ready", "settled", "hovering", "single", "lane", "whole");
 			fillPlot();
+
+			if (focus) {
+				showFocus();
+			}
 		}, 180);
 	};
 
-	// The pointer picks the period under it; on a visible row of the matrix it also picks the lab, so one cell lights up, and on the name of a lab it lights the whole row. The gaps between rows belong to the nearest row, so moving down a column never flickers.
-	const pick = (event) => {
+	// The key of what the pointer is on: the period under it; on a visible row of the matrix also the lab, for one cell, and on the name of a lab the whole row. The gaps between rows belong to the nearest row, so moving down a column never flickers.
+	const locate = (event) => {
 		const line = plot.querySelector(".line");
 
 		if (!line || plot.classList.contains("swapping")) {
-			return;
+			return null;
 		}
 
 		const box = line.getBoundingClientRect();
@@ -570,52 +575,70 @@ function buildReleaseChart(entries, onFocus) {
 		const slot = rowStep ? Math.floor((offset + rowGap / 2) / rowStep) : -1;
 		const onName = event.clientX < box.left;
 		const row = (at === null && !onName) || !inside || slot < 0 || slot >= rowOf.size ? -1 : slot;
-		const key = onName ? `name:${row}` : `${at}:${row}`;
+		return {key: onName ? `name:${row}` : `${at}:${row}`, at: onName ? null : at, row: row < 0 ? null : row};
+	};
 
-		if (key !== plot.dataset.at) {
-			plot.dataset.at = key;
-			moveTo(onName ? null : at, row < 0 ? null : row);
+	// Light what the pointer is on, unless a filter picked by a click holds the light.
+	const pick = (event) => {
+		const spot = focus ? null : locate(event);
+
+		if (spot && spot.key !== plot.dataset.at) {
+			plot.dataset.at = spot.key;
+			moveTo(spot.at, spot.row);
 		}
 	};
 
-	// A finger has no hover: a tap picks what is under it and holds it until a tap or the focus lands elsewhere.
-	let tapped = false;
-	let held = false;
+	// Light what the filter of the list shows: the row of a lab, one cell, or the column of a period.
+	const showFocus = () => {
+		const row = focus.lab === null ? null : rowOf.get(focus.lab) ?? null;
 
+		plot.dataset.at = focus.whole ? `name:${row}` : `${focus.at}:${row ?? -1}`;
+		moveTo(focus.whole ? null : focus.at, row);
+	};
+
+	// The pointer left: the light goes back to the filter, or off without one.
 	const release = () => {
 		pointer = null;
-		held = false;
+
+		if (focus) {
+			return;
+		}
+
 		plot.dataset.at = "null";
 		moveTo(null, null);
 	};
+
+	// Whether the last press was a finger, since a click does not tell in every browser.
+	let tapped = false;
 
 	plot.addEventListener("pointerdown", (event) => {
 		tapped = event.pointerType === "touch";
 	});
 
 	plot.addEventListener("click", (event) => {
+		const spot = locate(event);
+
+		if (!spot) {
+			return;
+		}
+
+		choose(spot);
+
+		if (focus) {
+			showFocus();
+
+			return;
+		}
+
+		// The filter is off: a mouse lights what it is on again, a finger lets go.
+		plot.dataset.at = "null";
 
 		if (tapped) {
-			held = true;
+			release();
+		} else {
 			pick(event);
 		}
-
-		choose(plot.dataset.at);
-
-		// A second tap on the same spot lets go of the light as well as of the filter.
-		if (tapped && !focus) {
-			release();
-		}
 	});
-
-	for (const type of ["click", "focusin"]) {
-		document.addEventListener(type, (event) => {
-
-			if (held && !plot.contains(event.target)) {
-				release();
-			}
-		});
-	}
 
 	plot.addEventListener("pointermove", (event) => {
 
@@ -679,10 +702,10 @@ function buildReleaseChart(entries, onFocus) {
 		matrix.scrollTo({top: target, behavior: still ? "auto" : "smooth"});
 	};
 
-	// A row of the list under the pointer or the focus lights its cell, as a hover on the cell would; the pointer on the plot and a tapped cell come first.
+	// A row of the list under the pointer or the focus lights its cell, as a hover on the cell would; the pointer on the plot and a filter picked on it come first.
 	const showRow = (row) => {
 
-		if (!matrix || plot.classList.contains("swapping") || pointer || held) {
+		if (!matrix || plot.classList.contains("swapping") || pointer || focus) {
 			return;
 		}
 
@@ -715,18 +738,15 @@ function buildReleaseChart(entries, onFocus) {
 		onFocus();
 	};
 
-	// Filter the list to what the pointer is on (a key of plot.dataset.at): the releases of a lab in the range, of a lab in a period, or of every lab in a period. The same pick again clears the filter.
-	const choose = (key) => {
-		const [head, tail] = key.split(":");
-		const row = Number(tail);
-		const whole = head === "name";
-		const at = Number(head);
+	// Filter the list to a spot from locate: the releases of a lab in the range, of a lab in a period, or of every lab in a period. The same pick again clears the filter.
+	const choose = ({key, at, row}) => {
+		const whole = key.startsWith("name:");
 
-		if (whole ? !(row >= 0) : !Number.isInteger(at)) {
+		if (whole ? row === null : at === null) {
 			return;
 		}
 
-		const next = {lab: row >= 0 ? [...rowOf.keys()][row] : null, whole, start: periods[whole ? 0 : at].start, end: periods[whole ? periods.length - 1 : at].end};
+		const next = {lab: row === null ? null : [...rowOf.keys()][row], whole, at, start: periods[whole ? 0 : at].start, end: periods[whole ? periods.length - 1 : at].end};
 		const same = focus && focus.lab === next.lab && focus.start === next.start && focus.end === next.end;
 
 		focus = same ? null : next;
