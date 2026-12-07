@@ -165,6 +165,7 @@ SOURCES = [
 	feed("cloudflare-security", "Cloudflare", "https://blog.cloudflare.com/tag/security/rss/"),
 	feed("crowdstrike", "CrowdStrike", "https://www.crowdstrike.com/en-us/blog/feed/"),
 	feed("csa-singapore", "CSA Singapore", "https://www.csa.gov.sg/alerts-and-advisories/rss.xml"),
+	feed("cyberpress", "Cyberpress", "https://cyberpress.org/feed/"),
 	feed("datadog-security-labs", "Datadog Security Labs", "https://securitylabs.datadoghq.com/rss/feed.xml"),
 	lab("deepseek", "deepseek", "https://api-docs.deepseek.com/sitemap.xml"),
 	feed("didier-stevens", "Didier Stevens", "https://blog.didierstevens.com/feed/"),
