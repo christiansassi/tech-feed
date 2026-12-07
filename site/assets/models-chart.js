@@ -767,9 +767,26 @@ function buildReleaseChart(entries, onFocus) {
 	const months = document.querySelector(".months");
 
 	// The months of a filtered list hold few of their rows, so their height is no longer guessed from the row count while they are off screen.
+	// A shorter list makes the page shorter, which pulls the page and with it the chart down under the pointer, so a second click would land on another spot: the page scrolls back by what the chart moved. Then, while the chart stays where it is, the page scrolls up until the first month of the list is level with the chart heading, as before any scroll.
 	const applyFocus = () => {
+		const page = document.scrollingElement;
+		const before = section.getBoundingClientRect().top;
+
 		months.classList.toggle("focused", focus !== null);
 		onFocus();
+
+		const moved = section.getBoundingClientRect().top - before;
+
+		if (moved) {
+			page.scrollTop += moved;
+		}
+
+		const first = months.querySelector(".month:not(.filtered), .empty:not([hidden])");
+		const above = first ? heading.getBoundingClientRect().top - first.getBoundingClientRect().top : 0;
+
+		if (focus && above > 0) {
+			page.scrollTop -= above;
+		}
 	};
 
 	// The filter of a spot from locate, or null on a spot that has none, such as the name column outside the rows.

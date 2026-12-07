@@ -112,6 +112,11 @@ body {
 	content-visibility: visible;
 }
 
+/* A list filtered on the release chart is at least as tall as the window, so the page keeps room to scroll the chart back to where it was. */
+.months.focused {
+	min-height: 100vh;
+}
+
 .months .rows {
 	content-visibility: auto;
 	contain-intrinsic-block-size: auto calc(var(--count, 10) * 2.07rem);
