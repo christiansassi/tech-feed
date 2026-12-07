@@ -374,6 +374,20 @@ function buildReleaseChart(entries) {
 			}, {passive: true});
 		}
 
+		// At its top or bottom the matrix hands the wheel to the page at once; the browser would keep the rest of the gesture on the matrix.
+		matrix.addEventListener("wheel", (event) => {
+			const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+			const atTop = matrix.scrollTop <= 0;
+			const atBottom = matrix.scrollTop + matrix.clientHeight >= matrix.scrollHeight - 1;
+
+			if (!delta || event.ctrlKey || (delta < 0 && !atTop) || (delta > 0 && !atBottom)) {
+				return;
+			}
+
+			event.preventDefault();
+			scrollPage(delta);
+		}, {passive: false});
+
 		matrix.addEventListener("scroll", () => {
 			edges();
 
@@ -546,6 +560,31 @@ function buildReleaseChart(entries) {
 
 	// Where a smooth scroll of the matrix is going, or null when none is running.
 	let aim = null;
+	let pageAim = null;
+	let lastWheel = 0;
+
+	// Scroll the page by a wheel step taken from the matrix: small steps (a touchpad) at once, wheel notches smoothly, adding up while one is still running.
+	const scrollPage = (delta) => {
+		const page = document.scrollingElement;
+		const now = performance.now();
+		const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+		if (now - lastWheel > 300) {
+			pageAim = null;
+		}
+
+		lastWheel = now;
+
+		if (Math.abs(delta) < 50 || still) {
+			pageAim = null;
+			page.scrollTop += delta;
+
+			return;
+		}
+
+		pageAim = Math.max(0, Math.min(page.scrollHeight - page.clientHeight, (pageAim === null ? page.scrollTop : pageAim) + delta));
+		page.scrollTo({top: pageAim, behavior: "smooth"});
+	};
 
 	// Bring a row of the matrix into view by scrolling the matrix only, never the page. A row counts as in view where a running scroll will stop, not where it is now, or the running scroll would carry it out again.
 	const reveal = (row) => {
