@@ -3,7 +3,7 @@
  *
  * A section always in view: beside the list on wide pages, where it follows the
  * scroll, and above it otherwise; the browser remembers the range. Inside: a
- * matrix of every followed lab over a range (1M, 3M, 1Y, All), most active first,
+ * matrix of every followed lab over a range (1M, 3M, 6M, 9M, 1Y, All), most active first,
  * that scrolls past eight rows; the number of models they released and a line of
  * their releases together, on the same columns as the matrix. Hovering a row of
  * the list lights its cell. models.js builds it once the models are loaded and
@@ -12,7 +12,7 @@
 
 const RANGE_KEY = "tech-feed:release-range";
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const RANGES = [{id: "1m", label: "1M"}, {id: "3m", label: "3M"}, {id: "1y", label: "1Y"}, {id: "all", label: "All"}];
+const RANGES = [{id: "1m", label: "1M"}, {id: "3m", label: "3M"}, {id: "6m", label: "6M"}, {id: "9m", label: "9M"}, {id: "1y", label: "1Y"}, {id: "all", label: "All"}];
 
 // Length of the entrance in seconds, the same for the line and the matrix, and of the fade of one cell.
 const ENTER_SECONDS = 1.1;
@@ -59,9 +59,12 @@ function rangePeriods(range, firstYear) {
 		}
 	}
 
-	if (range === "1y") {
+	// The ranges counted by month, with their length in months.
+	const months = {"6m": 6, "9m": 9, "1y": 12}[range];
 
-		for (let back = 11; back >= 0; back--) {
+	if (months) {
+
+		for (let back = months - 1; back >= 0; back--) {
 			const first = new Date(now.getFullYear(), now.getMonth() - back, 1);
 
 			list.push({start: seconds(first), end: seconds(new Date(first.getFullYear(), first.getMonth() + 1, 1)), short: MONTH_NAMES[first.getMonth()], long: `${MONTH_NAMES[first.getMonth()]} ${first.getFullYear()}`});

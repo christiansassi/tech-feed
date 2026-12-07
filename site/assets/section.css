@@ -1393,6 +1393,11 @@ body.refreshing .home-link {
 	flex: none;
 }
 
+/* Six ranges: a narrower padding keeps the bar beside a four digit count on a phone and on the narrowest rail. */
+.release-chart .ranges button {
+	padding-inline: 0.5rem;
+}
+
 .release-chart .count {
 	font-family: var(--font-title);
 	font-size: 2.6rem;
