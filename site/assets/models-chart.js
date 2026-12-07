@@ -6,8 +6,9 @@
  * matrix of every followed lab over a range (1M, 3M, 6M, 9M, 1Y, All), most active first,
  * that scrolls past eight rows; the number of models they released and a line of
  * their releases together, on the same columns as the matrix. Hovering a row of
- * the list lights its cell. models.js builds it once the models are loaded and
- * refreshes it when the followed labs change.
+ * the list lights its cell; on a touch screen a tap holds a cell or a period
+ * until a tap or the focus lands elsewhere. models.js builds it once the models
+ * are loaded and refreshes it when the followed labs change.
  */
 
 const RANGE_KEY = "tech-feed:release-range";
@@ -49,18 +50,8 @@ function rangePeriods(range, firstYear) {
 		}
 	}
 
-	if (range === "3m") {
-		const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
-
-		for (let back = 12; back >= 0; back--) {
-			const first = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() - back * 7);
-
-			list.push({start: seconds(first), end: seconds(new Date(first.getFullYear(), first.getMonth(), first.getDate() + 7)), short: day(first), long: `Week of ${day(first)}`});
-		}
-	}
-
 	// The ranges counted by month, with their length in months.
-	const months = {"6m": 6, "9m": 9, "1y": 12}[range];
+	const months = {"3m": 3, "6m": 6, "9m": 9, "1y": 12}[range];
 
 	if (months) {
 
@@ -490,7 +481,7 @@ function buildReleaseChart(entries) {
 				return;
 			}
 
-			tip.textContent = range === "3m" ? periods[position].short : periods[position].long;
+			tip.textContent = periods[position].long;
 			setCount(row === null ? counts[position].total : Number(grid[row][position].dataset.value));
 
 			if (position === column) {
@@ -565,15 +556,53 @@ function buildReleaseChart(entries) {
 		}
 	};
 
+	// A finger has no hover: a tap picks what is under it and holds it until a tap or the focus lands elsewhere.
+	let tapped = false;
+	let held = false;
+
+	const release = () => {
+		pointer = null;
+		held = false;
+		plot.dataset.at = "null";
+		moveTo(null, null);
+	};
+
+	plot.addEventListener("pointerdown", (event) => {
+		tapped = event.pointerType === "touch";
+	});
+
+	plot.addEventListener("click", (event) => {
+
+		if (tapped) {
+			held = true;
+			pick(event);
+		}
+	});
+
+	for (const type of ["click", "focusin"]) {
+		document.addEventListener(type, (event) => {
+
+			if (held && !plot.contains(event.target)) {
+				release();
+			}
+		});
+	}
+
 	plot.addEventListener("pointermove", (event) => {
+
+		if (event.pointerType === "touch") {
+			return;
+		}
+
 		pointer = event;
 		pick(event);
 	});
 
-	plot.addEventListener("pointerleave", () => {
-		pointer = null;
-		plot.dataset.at = "null";
-		moveTo(null, null);
+	plot.addEventListener("pointerleave", (event) => {
+
+		if (event.pointerType !== "touch") {
+			release();
+		}
 	});
 
 	// Where a smooth scroll of the matrix is going, or null when none is running.
@@ -621,10 +650,10 @@ function buildReleaseChart(entries) {
 		matrix.scrollTo({top: target, behavior: still ? "auto" : "smooth"});
 	};
 
-	// A row of the list under the pointer or the focus lights its cell, as a hover on the cell would; the pointer on the plot comes first.
+	// A row of the list under the pointer or the focus lights its cell, as a hover on the cell would; the pointer on the plot and a tapped cell come first.
 	const showRow = (row) => {
 
-		if (!matrix || plot.classList.contains("swapping") || pointer) {
+		if (!matrix || plot.classList.contains("swapping") || pointer || held) {
 			return;
 		}
 
