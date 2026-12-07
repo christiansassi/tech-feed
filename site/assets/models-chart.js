@@ -435,27 +435,24 @@ function buildReleaseChart(entries) {
 			place(shown);
 		};
 
-		// Light one period: the whole column from the line, or one cell when row is set; with lane, the whole row of the lab stays clear around that cell (a model hovered in the list).
+		// Light what the pointer is on: the column of a period (row null), one cell (both set), or the whole row of a lab (position null). With lane, the row of the lab stays half clear around its cell: a model hovered in the list.
 		moveTo = (position, row, lane = false) => {
+			const whole = position === null && row !== null;
 
-			// The cells of the period (or the one cell), and the names of the labs that released something there.
+			// The cells lit, and the names of the labs that released something there.
 			const rows = position === null ? [] : row === null ? grid.map((_, index) => index) : [row];
 			const cells = rows.map((index) => grid[index][position]);
-			const released = rows.filter((index) => grid[index][position].dataset.value !== "0").map((index) => names[index]);
+			const released = whole ? [names[row]] : rows.filter((index) => grid[index][position].dataset.value !== "0").map((index) => names[index]);
 
-			// The heatmap dims under one mask, with a window left clear over the column or the cell: one layer to paint instead of a transition per cell. Measure before any write, so the page is not laid out twice.
+			// The heatmap dims under one mask, with a window left clear over the column or the cell and a lane over the row of the lab: one layer to paint instead of a transition per cell. Measure before any write, so the page is not laid out twice.
+			const origin = heatmap.getBoundingClientRect();
 			const box = cells.length ? cells[0].getBoundingClientRect() : null;
-			const origin = box ? heatmap.getBoundingClientRect() : null;
-			const hole = box ? [box.left - origin.left, row === null ? 0 : box.top - origin.top, box.width, box.height] : null;
+			const band = row !== null && (whole || lane) ? heatmap.children[row].getBoundingClientRect() : null;
 
-			// The lane leaves room above and below the row for the ring of the cell.
-			if (hole && lane && row !== null) {
-				hole.splice(0, 4, 0, hole[1] - 3, origin.width, hole[3] + 6);
-			}
-
-			plot.classList.toggle("hovering", position !== null);
-			plot.classList.toggle("single", position !== null && row !== null);
-			plot.classList.toggle("lane", position !== null && row !== null && lane);
+			plot.classList.toggle("hovering", position !== null || whole);
+			plot.classList.toggle("single", row !== null);
+			plot.classList.toggle("lane", band !== null && !whole);
+			plot.classList.toggle("whole", whole);
 			lit.forEach((node) => node.classList.remove("on"));
 			lit = [];
 
@@ -465,20 +462,31 @@ function buildReleaseChart(entries) {
 				last = 0;
 				shown = null;
 				column = null;
+			}
+
+			heatmap.style.setProperty("--hole-x", box ? `${box.left - origin.left}px` : "0px");
+			heatmap.style.setProperty("--hole-y", box && row !== null ? `${box.top - origin.top}px` : "0px");
+			heatmap.style.setProperty("--hole-w", box ? `${box.width}px` : "0px");
+			heatmap.style.setProperty("--hole-h", !box ? "0px" : row === null ? "100%" : `${box.height}px`);
+			heatmap.style.setProperty("--lane-y", band ? `${band.top - origin.top}px` : "0px");
+			heatmap.style.setProperty("--lane-h", band ? `${band.height}px` : "0px");
+			heatmap.style.setProperty("--lane-alpha", whole ? "1" : "0.45");
+
+			if (position === null && !whole) {
 				setCount(rangeTotal());
 
 				return;
 			}
 
-			if (hole) {
-				heatmap.style.setProperty("--hole-x", `${hole[0]}px`);
-				heatmap.style.setProperty("--hole-y", `${hole[1]}px`);
-				heatmap.style.setProperty("--hole-w", `${hole[2]}px`);
-				heatmap.style.setProperty("--hole-h", row === null ? "100%" : `${hole[3]}px`);
-			}
-
 			lit = [...cells, ...released];
 			lit.forEach((node) => node.classList.add("on"));
+
+			if (whole) {
+				setCount(grid[row].reduce((sum, cell) => sum + Number(cell.dataset.value), 0));
+
+				return;
+			}
+
 			tip.textContent = range === "3m" ? periods[position].short : periods[position].long;
 			setCount(row === null ? counts[position].total : Number(grid[row][position].dataset.value));
 
@@ -524,12 +532,12 @@ function buildReleaseChart(entries) {
 		plot.classList.add("swapping");
 
 		setTimeout(() => {
-			plot.classList.remove("swapping", "ready", "settled", "hovering", "single", "lane");
+			plot.classList.remove("swapping", "ready", "settled", "hovering", "single", "lane", "whole");
 			fillPlot();
 		}, 180);
 	};
 
-	// The pointer picks the period under it; on a visible row of the matrix it also picks the lab, so one cell lights up. The gaps between rows belong to the nearest row, so moving down a column never flickers.
+	// The pointer picks the period under it; on a visible row of the matrix it also picks the lab, so one cell lights up, and on the name of a lab it lights the whole row. The gaps between rows belong to the nearest row, so moving down a column never flickers.
 	const pick = (event) => {
 		const line = plot.querySelector(".line");
 
@@ -544,12 +552,13 @@ function buildReleaseChart(entries) {
 		const inside = event.clientY >= view.top && event.clientY < view.bottom;
 		const offset = event.clientY - view.top + matrix.scrollTop;
 		const slot = rowStep ? Math.floor((offset + rowGap / 2) / rowStep) : -1;
-		const row = at === null || !inside || slot >= rowOf.size ? -1 : slot;
-		const key = `${at}:${row}`;
+		const onName = event.clientX < box.left;
+		const row = (at === null && !onName) || !inside || slot < 0 || slot >= rowOf.size ? -1 : slot;
+		const key = onName ? `name:${row}` : `${at}:${row}`;
 
 		if (key !== plot.dataset.at) {
 			plot.dataset.at = key;
-			moveTo(at, row < 0 ? null : row);
+			moveTo(onName ? null : at, row < 0 ? null : row);
 		}
 	};
 

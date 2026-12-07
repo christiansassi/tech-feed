@@ -1511,7 +1511,7 @@ body.refreshing .home-link {
 	row-gap: 5px;
 }
 
-/* While the pointer is on the chart, the heatmap fades to --dim except a window over the hovered column or cell (models-chart.js sets the --hole values). */
+/* While the pointer is on the chart, the heatmap fades to --dim except a window over the hovered column or cell and a lane over the row of a lab (models-chart.js sets the --hole and --lane values). */
 @property --dim {
 	syntax: "<number>";
 	inherits: false;
@@ -1519,9 +1519,9 @@ body.refreshing .home-link {
 }
 
 .release-chart .heatmap {
-	mask-image: linear-gradient(#000, #000), linear-gradient(rgb(0 0 0 / var(--dim)), rgb(0 0 0 / var(--dim)));
-	mask-size: var(--hole-w, 0px) var(--hole-h, 0px), 100% 100%;
-	mask-position: var(--hole-x, 0px) var(--hole-y, 0px), 0 0;
+	mask-image: linear-gradient(#000, #000), linear-gradient(rgb(0 0 0 / var(--lane-alpha, 0.45)), rgb(0 0 0 / var(--lane-alpha, 0.45))), linear-gradient(rgb(0 0 0 / var(--dim)), rgb(0 0 0 / var(--dim)));
+	mask-size: var(--hole-w, 0px) var(--hole-h, 0px), 100% var(--lane-h, 0px), 100% 100%;
+	mask-position: var(--hole-x, 0px) var(--hole-y, 0px), 0 var(--lane-y, 0px), 0 0;
 	mask-repeat: no-repeat;
 	transition: --dim 0.15s ease;
 }
@@ -1634,14 +1634,18 @@ body.refreshing .home-link {
 	background: rgba(243, 239, 230, 0.12);
 }
 
-/* A model hovered in the list: the row of its lab stays clear and the cell of its period stands out, at full strength and ringed. */
+/* A model hovered in the list: the row of its lab stays half clear and the cell of its period stands out at full strength. */
 .release-chart .plot.lane .cell.on .heat {
 	opacity: 1;
 }
 
-.release-chart .plot.lane .cell.on {
-	outline: 1px solid var(--heat);
-	outline-offset: 1px;
+/* On the name of a lab the axis keeps its labels, since no period is picked. */
+.release-chart .plot.hovering.whole .axis span {
+	opacity: 1;
+}
+
+.release-chart .plot.hovering.whole .axis .tip {
+	opacity: 0;
 }
 
 /* While the pointer is on a column or a cell, only the labs that released something there keep their name lit. */
