@@ -1708,9 +1708,9 @@ body.refreshing .home-link {
 	opacity: 1;
 }
 
-/* Wide pages: the chart is a rail beside the list that follows the scroll, its heading level with the first month. The rail takes the width the page has to spare, up to 32rem; the header stays centered on the page. */
+/* Wide pages: the chart, when shown, is a rail beside the list that follows the scroll, its heading level with the first month. The rail takes the width the page has to spare, up to 32rem; the header stays centered on the page. */
 @media (min-width: 72rem) {
-	.ledger:has(> .release-chart) {
+	.ledger:has(> .release-chart:not([hidden])) {
 		display: grid;
 		grid-template-columns: 40rem minmax(21rem, 32rem);
 		column-gap: 4.5rem;
@@ -1719,11 +1719,11 @@ body.refreshing .home-link {
 		width: min(76.5rem, calc(100% - 4rem));
 	}
 
-	.ledger:has(> .release-chart) > header {
+	.ledger:has(> .release-chart:not([hidden])) > header {
 		grid-column: 1 / -1;
 	}
 
-	.ledger:has(> .release-chart) > .months {
+	.ledger:has(> .release-chart:not([hidden])) > .months {
 		grid-column: 1;
 	}
 

@@ -542,6 +542,9 @@ function buildReleaseChart(entries, onFocus) {
 	const render = (fade) => {
 		const followed = HIDDEN_LABS.size ? dated.filter((entry) => !HIDDEN_LABS.has(entry.lab.slug)) : dated;
 
+		// Without a dated model from a followed lab there is nothing to plot, and the list shows its empty state alone.
+		section.hidden = !followed.length;
+
 		periods = rangePeriods(range, firstYear);
 		counts = countReleases(followed, periods);
 		plot.dataset.at = "null";
