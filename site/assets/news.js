@@ -7,8 +7,8 @@
  * card: a generated cover from `covers.js`, the title (amber and bold for HOT
  * items), the time in the visitor's time zone and the source with its icon
  * (`icons/index.json`). A click flips the card to its back, with the intro of
- * the article and the link to it. The All / Hot
- * filter above the cards hides the items that are not HOT, and the chips of the
+ * the article and the link to it. The All / Hot / New
+ * filter above the cards shows only the HOT items or only the new ones, and the chips of the
  * Sources layer choose which sources the page shows; the choice is kept in the
  * browser. Load after
  * `landing.js`, `section.js`, `cover-styles.js` and `covers.js`.
@@ -385,7 +385,7 @@ function sourceEntries(index) {
 }
 
 /**
- * Hide the cards of the hidden sources, and show the empty state when there are cards but none is left in view, the All / Hot filter included.
+ * Hide the cards of the hidden sources, and show the empty state when there are cards but none is left in view, the All / Hot / New filter included.
  *
  * @param {HTMLElement} grid Element that holds the cards.
  * @returns {void}
@@ -407,10 +407,12 @@ function applySourceFilter(grid) {
 }
 
 /**
- * Reserve the place of the All / Hot filter when some item is HOT and attach its listeners; it stays invisible until `revealFilter`.
+ * Reserve the place of the All / Hot / New filter when some item is HOT or new and attach its listeners; it stays invisible until `revealFilter`.
  *
- * @param {Array<object>} items Items from `loadNews`.
- * @returns {?HTMLElement} The filter, or null when no item is HOT.
+ * Hot and New are left out when no item is HOT or new.
+ *
+ * @param {Array<object>} items Items from `loadNews`, new ones marked `fresh`.
+ * @returns {?HTMLElement} The filter, or null when no item is HOT or new.
  */
 function bindNewsFilter(items) {
 	if (!Array.isArray(items)) {
@@ -419,7 +421,15 @@ function bindNewsFilter(items) {
 
 	const filter = document.querySelector(".news-filter");
 
-	if (!filter || !items.some((item) => item.hot)) {
+	if (!filter) {
+		return null;
+	}
+
+	const present = {hot: items.some((item) => item.hot), new: items.some((item) => item.fresh)};
+
+	filter.querySelectorAll("button[data-filter]").forEach((button) => button.dataset.filter in present && !present[button.dataset.filter] && button.remove());
+
+	if (!present.hot && !present.new) {
 		return null;
 	}
 
@@ -439,7 +449,7 @@ function bindNewsFilter(items) {
 			return;
 		}
 
-		document.body.classList.toggle("hot-only", button.dataset.filter === "hot");
+		document.body.dataset.show = button.dataset.filter;
 		filter.querySelectorAll("button").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
 		placeThumb(filter, button, true);
 		applySourceFilter(document.querySelector(".cards"));

@@ -828,8 +828,9 @@ a.chip {
 	animation-delay: calc(min(var(--j), 15) * 35ms);
 }
 
-/* The Hot filter hides the other cards. */
-body.hot-only .flip-card:not(.is-hot) {
+/* The Hot and New filters hide the other cards. */
+body[data-show="hot"] .flip-card:not(.is-hot),
+body[data-show="new"] .flip-card:not(.is-new) {
 	display: none;
 }
 
