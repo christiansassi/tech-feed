@@ -25,9 +25,13 @@ const easeOut = (k) => 1 - Math.pow(1 - k, 3);
 /**
  * Return the periods of a range, oldest first, each with its bounds in Unix seconds and its labels.
  *
+ * Every range ends with the current calendar period: 1M is the days of the
+ * current month, up to its last day; 3M to 1Y are the current month and the
+ * ones before it; All is every year since the first model.
+ *
  * @param {string} range One of the ids in RANGES.
  * @param {number} firstYear Year of the oldest dated model, where the "all" range starts.
- * @returns {Array<{start: number, end: number, short: string, long: string}>} Periods of the range.
+ * @returns {Array<{start: number, end: number, short: string, long: string, future: boolean}>} Periods of the range; future marks the days of 1M after today.
  */
 function rangePeriods(range, firstYear) {
 	if (!RANGES.some((entry) => entry.id === range)) {
@@ -44,11 +48,12 @@ function rangePeriods(range, firstYear) {
 	const list = [];
 
 	if (range === "1m") {
+		const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
 
-		for (let back = 29; back >= 0; back--) {
-			const first = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
+		for (let date = 1; date <= days; date++) {
+			const first = new Date(now.getFullYear(), now.getMonth(), date);
 
-			list.push({start: seconds(first), end: seconds(new Date(first.getFullYear(), first.getMonth(), first.getDate() + 1)), short: day(first), long: `${day(first)}, ${first.getFullYear()}`});
+			list.push({start: seconds(first), end: seconds(new Date(first.getFullYear(), first.getMonth(), date + 1)), short: day(first), long: `${day(first)}, ${first.getFullYear()}`, future: date > now.getDate()});
 		}
 	}
 
@@ -60,14 +65,14 @@ function rangePeriods(range, firstYear) {
 		for (let back = months - 1; back >= 0; back--) {
 			const first = new Date(now.getFullYear(), now.getMonth() - back, 1);
 
-			list.push({start: seconds(first), end: seconds(new Date(first.getFullYear(), first.getMonth() + 1, 1)), short: MONTH_NAMES[first.getMonth()], long: `${MONTH_NAMES[first.getMonth()]} ${first.getFullYear()}`});
+			list.push({start: seconds(first), end: seconds(new Date(first.getFullYear(), first.getMonth() + 1, 1)), short: MONTH_NAMES[first.getMonth()], long: `${MONTH_NAMES[first.getMonth()]} ${first.getFullYear()}`, future: false});
 		}
 	}
 
 	if (range === "all") {
 
 		for (let year = firstYear; year <= now.getFullYear(); year++) {
-			list.push({start: seconds(new Date(year, 0, 1)), end: seconds(new Date(year + 1, 0, 1)), short: String(year), long: String(year)});
+			list.push({start: seconds(new Date(year, 0, 1)), end: seconds(new Date(year + 1, 0, 1)), short: String(year), long: String(year), future: false});
 		}
 	}
 
@@ -254,6 +259,8 @@ function buildReleaseChart(entries, onFocus) {
 	// The range of the last visit, or All.
 	let range = RANGES.some((entry) => entry.id === localStorage.getItem(RANGE_KEY)) ? localStorage.getItem(RANGE_KEY) : "all";
 	let periods = [];
+	// Number of periods up to today; the ones after it are the days of 1M still to come.
+	let live = 0;
 	let counts = [];
 	let moveTo = () => {};
 	let matrix = null;
@@ -297,7 +304,8 @@ function buildReleaseChart(entries, onFocus) {
 		const glow = document.createElementNS(ns, "svg");
 		const slot = document.createElementNS(ns, "rect");
 		const dot = element("span", "dot");
-		const points = counts.map((entry, position) => [x(position), y(entry.total)]);
+		// The days still to come keep their columns, but the line stops at today.
+		const points = counts.slice(0, live).map((entry, position) => [x(position), y(entry.total)]);
 		const curve = smoothPath(points);
 
 		plot.style.setProperty("--n", String(periods.length));
@@ -549,6 +557,7 @@ function buildReleaseChart(entries, onFocus) {
 		section.hidden = !followed.length;
 
 		periods = rangePeriods(range, firstYear);
+		live = periods.filter((period) => !period.future).length;
 		counts = countReleases(followed, periods);
 		plot.dataset.at = "null";
 
@@ -589,7 +598,7 @@ function buildReleaseChart(entries, onFocus) {
 		const box = line.getBoundingClientRect();
 		const view = matrix.getBoundingClientRect();
 		const position = Math.floor(((event.clientX - box.left) / box.width) * periods.length);
-		const at = position >= 0 && position < periods.length ? position : null;
+		const at = position >= 0 && position < live ? position : null;
 		const inside = event.clientY >= view.top && event.clientY < view.bottom;
 		const offset = event.clientY - view.top + matrix.scrollTop;
 		const slot = rowStep ? Math.floor((offset + rowGap / 2) / rowStep) : -1;
