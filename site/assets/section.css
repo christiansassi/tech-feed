@@ -1519,6 +1519,35 @@ body.refreshing .home-link {
 	transition: opacity 0.2s ease;
 }
 
+/* Matrix of every followed lab: eight rows show, the rest scroll. The scrollbar is hidden, since it would narrow the cells against the line above; the edges fade where more rows wait. */
+.release-chart .matrix {
+	position: relative;
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: var(--names) minmax(0, 1fr);
+	grid-auto-rows: 1rem;
+	row-gap: 5px;
+	max-height: calc(8 * 1rem + 7 * 5px);
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+
+.release-chart .matrix::-webkit-scrollbar {
+	display: none;
+}
+
+.release-chart .matrix.more-below {
+	mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5rem), transparent);
+}
+
+.release-chart .matrix.more-above {
+	mask-image: linear-gradient(to top, #000 calc(100% - 1.5rem), transparent);
+}
+
+.release-chart .matrix.more-above.more-below {
+	mask-image: linear-gradient(to bottom, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+}
+
 .release-chart .name {
 	display: flex;
 	gap: 0.5em;

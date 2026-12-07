@@ -155,6 +155,12 @@ function renderModels(container, entries) {
 		const when = Number.isInteger(model.date) ? formatWhen(model.date) : "";
 
 		row.dataset.key = lab.slug;
+
+		// The release chart lights the cell of the hovered row from its lab and date.
+		if (Number.isInteger(model.date)) {
+			row.dataset.date = String(model.date);
+		}
+
 		row.classList.toggle("filtered", HIDDEN_LABS.has(lab.slug));
 		row.append(labIcon(lab.slug), element("span", "model", model.label), element("span", "dots"), element("span", "lab", lab.label), element("span", "day", when));
 		rows.append(row);

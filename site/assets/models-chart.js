@@ -3,17 +3,17 @@
  *
  * A section between the header and the list, closed by default, that the
  * visitor opens and closes from its heading; the browser remembers the choice
- * and the range. Inside: a matrix of the most active followed labs over a range
- * (1M, 3M, 1Y, All), the number of models they released and a line of their
- * releases together, on the same columns as the matrix. models.js builds it once
- * the models are loaded and refreshes it when the followed labs change.
+ * and the range. Inside: a matrix of every followed lab over a range (1M, 3M,
+ * 1Y, All), most active first, that scrolls past eight rows; the number of models
+ * they released and a line of their releases together, on the same columns as
+ * the matrix. Hovering a row of the list lights its cell. models.js builds it
+ * once the models are loaded and refreshes it when the followed labs change.
  */
 
 const CHART_KEY = "tech-feed:release-chart";
 const RANGE_KEY = "tech-feed:release-range";
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const RANGES = [{id: "1m", label: "1M"}, {id: "3m", label: "3M"}, {id: "1y", label: "1Y"}, {id: "all", label: "All"}];
-const MATRIX_ROWS = 8;
 
 // Length of the entrance in seconds, the same for the line and the matrix, and of the fade of one cell.
 const ENTER_SECONDS = 1.1;
@@ -259,6 +259,9 @@ function buildReleaseChart(entries) {
 	let periods = [];
 	let counts = [];
 	let moveTo = () => {};
+	let matrix = null;
+	let rowOf = new Map();
+	let pointer = null;
 
 	const rangeTotal = () => counts.reduce((sum, entry) => sum + entry.total, 0);
 
@@ -298,14 +301,19 @@ function buildReleaseChart(entries) {
 		line.append(draw, dot);
 		plot.replaceChildren(band, element("span", ""), line);
 
-		const ranked = rankLabs(counts).slice(0, MATRIX_ROWS);
-		const cellMax = Math.max(1, ...ranked.flatMap(([slug]) => counts.map((entry) => entry.labs.get(slug) || 0)));
+		// Every followed lab: most releases in the range at the top, then the labs without any, by name.
+		const ranked = rankLabs(counts).map(([slug]) => slug);
+		const idle = [...labels.keys()].filter((slug) => !HIDDEN_LABS.has(slug) && !ranked.includes(slug)).sort((a, b) => labels.get(a).localeCompare(labels.get(b)));
+		const order = [...ranked, ...idle];
+		const cellMax = Math.max(1, ...counts.flatMap((entry) => [...entry.labs.values()]));
 		const columns = periods.map(() => []);
 		const grid = [];
 		const names = [];
 
-		// Most releases in the range at the top.
-		ranked.forEach(([slug], row) => {
+		matrix = element("div", "matrix");
+		rowOf = new Map(order.map((slug, row) => [slug, row]));
+
+		order.forEach((slug, row) => {
 			const name = element("span", "name");
 			const cells = element("div", "cells");
 
@@ -329,7 +337,7 @@ function buildReleaseChart(entries) {
 				grid[row].push(cell);
 			});
 
-			plot.append(name, cells);
+			matrix.append(name, cells);
 		});
 
 		const axis = element("div", "axis");
@@ -343,7 +351,24 @@ function buildReleaseChart(entries) {
 		}
 
 		axis.append(tip);
-		plot.append(element("span", ""), axis);
+		plot.append(matrix, element("span", ""), axis);
+
+		// Fade the edge of the matrix where more rows wait past it.
+		const edges = () => {
+			matrix.classList.toggle("more-above", matrix.scrollTop > 1);
+			matrix.classList.toggle("more-below", matrix.scrollTop + matrix.clientHeight < matrix.scrollHeight - 1);
+		};
+
+		edges();
+
+		matrix.addEventListener("scroll", () => {
+			edges();
+
+			// The rows move under a still pointer, so pick the cell under it again.
+			if (pointer) {
+				pick(pointer);
+			}
+		}, {passive: true});
 
 		let lit = [];
 		let column = null;
@@ -434,11 +459,7 @@ function buildReleaseChart(entries) {
 		const followed = HIDDEN_LABS.size ? dated.filter((entry) => !HIDDEN_LABS.has(entry.lab.slug)) : dated;
 
 		periods = rangePeriods(range, firstYear);
-
-		// Count only the labs the matrix shows, so the number and the line match its rows.
-		const shown = new Set(rankLabs(countReleases(followed, periods)).slice(0, MATRIX_ROWS).map(([slug]) => slug));
-
-		counts = countReleases(followed.filter((entry) => shown.has(entry.lab.slug)), periods);
+		counts = countReleases(followed, periods);
 		plot.dataset.at = "null";
 		countTo(count, rangeTotal());
 
@@ -456,8 +477,8 @@ function buildReleaseChart(entries) {
 		}, 180);
 	};
 
-	// The pointer picks the period under it; on a row of the matrix it also picks the lab, so one cell lights up. The gaps between rows belong to the nearest row, so moving down a column never flickers.
-	plot.addEventListener("pointermove", (event) => {
+	// The pointer picks the period under it; on a visible row of the matrix it also picks the lab, so one cell lights up. The gaps between rows belong to the nearest row, so moving down a column never flickers.
+	const pick = (event) => {
 		const line = plot.querySelector(".line");
 
 		if (!line || plot.classList.contains("swapping")) {
@@ -465,22 +486,87 @@ function buildReleaseChart(entries) {
 		}
 
 		const box = line.getBoundingClientRect();
+		const view = matrix.getBoundingClientRect();
 		const position = Math.floor(((event.clientX - box.left) / box.width) * periods.length);
 		const at = position >= 0 && position < periods.length ? position : null;
-		const rows = [...plot.querySelectorAll(".cells")].map((node) => node.getBoundingClientRect());
-		const row = at === null ? -1 : rows.findIndex((rect) => event.clientY >= rect.top - 3 && event.clientY < rect.bottom + 3);
+		const inside = event.clientY >= view.top && event.clientY < view.bottom;
+		const rows = [...matrix.querySelectorAll(".cells")].map((node) => node.getBoundingClientRect());
+		const row = at === null || !inside ? -1 : rows.findIndex((rect) => event.clientY >= rect.top - 3 && event.clientY < rect.bottom + 3);
 		const key = `${at}:${row}`;
 
 		if (key !== plot.dataset.at) {
 			plot.dataset.at = key;
 			moveTo(at, row < 0 ? null : row);
 		}
+	};
+
+	plot.addEventListener("pointermove", (event) => {
+		pointer = event;
+		pick(event);
 	});
 
 	plot.addEventListener("pointerleave", () => {
+		pointer = null;
 		plot.dataset.at = "null";
 		moveTo(null, null);
 	});
+
+	// Bring a row of the matrix into view by scrolling the matrix only, never the page.
+	const reveal = (row) => {
+		const cells = matrix.querySelectorAll(".cells")[row];
+		const top = cells.offsetTop;
+
+		if (top >= matrix.scrollTop && top + cells.offsetHeight <= matrix.scrollTop + matrix.clientHeight) {
+			return;
+		}
+
+		const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+		matrix.scrollTo({top: top - (matrix.clientHeight - cells.offsetHeight) / 2, behavior: still ? "auto" : "smooth"});
+	};
+
+	// A row of the list under the pointer or the focus lights its cell, as a hover on the cell would; the pointer on the plot comes first.
+	const showRow = (row) => {
+
+		if (!section.classList.contains("open") || !matrix || plot.classList.contains("swapping") || pointer) {
+			return;
+		}
+
+		const lab = row ? rowOf.get(row.dataset.key) : undefined;
+		const date = row ? Number(row.dataset.date) : NaN;
+		const position = lab === undefined ? -1 : periods.findIndex((period) => date >= period.start && date < period.end);
+		const key = position < 0 ? "null" : `${position}:${lab}`;
+
+		if (key === plot.dataset.at) {
+			return;
+		}
+
+		plot.dataset.at = key;
+
+		if (position < 0) {
+			moveTo(null, null);
+
+			return;
+		}
+
+		moveTo(position, lab);
+		reveal(lab);
+	};
+
+	const months = document.querySelector(".months");
+
+	for (const type of ["pointerover", "focusin"]) {
+		months.addEventListener(type, (event) => showRow(event.target.closest(".row")));
+	}
+
+	for (const type of ["pointerout", "focusout"]) {
+		months.addEventListener(type, (event) => {
+
+			if (!event.relatedTarget?.closest?.(".months .row")) {
+				showRow(null);
+			}
+		});
+	}
 
 	for (const entry of RANGES) {
 		const button = element("button", "", entry.label);
