@@ -271,9 +271,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 	bindFollowing();
 
 	if (container) {
-		const rest = renderModels(container, await loadModels(index));
+		const entries = await loadModels(index);
+		const chart = buildReleaseChart(entries);
+		const rest = renderModels(container, entries);
 
-		renderFilterChips(labEntries(index), "labs", HIDDEN_LABS, HIDDEN_KEY, () => applyLabFilter(container));
+		renderFilterChips(labEntries(index), "labs", HIDDEN_LABS, HIDDEN_KEY, () => {
+			applyLabFilter(container);
+			chart?.refresh();
+		});
 
 		// The first lines are in: they start their entrance and the loading blob goes; the lab names are fitted once every line is there.
 		cascade(container);

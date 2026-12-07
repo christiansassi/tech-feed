@@ -407,39 +407,6 @@ function applySourceFilter(grid) {
 }
 
 /**
- * Move the thumb of the All / Hot filter under one option.
- *
- * @param {HTMLElement} filter The `.news-filter` element.
- * @param {HTMLButtonElement} button Option the thumb moves to.
- * @param {boolean} animate Whether the move is animated; false places it at once.
- * @returns {void}
- */
-function placeThumb(filter, button, animate) {
-	requireInstance("filter", filter, HTMLElement);
-	requireInstance("button", button, HTMLButtonElement);
-
-	if (typeof animate !== "boolean") {
-		throw new TypeError("animate must be a boolean");
-	}
-
-	const left = button.offsetLeft;
-	const forward = left > Number.parseFloat(filter.style.getPropertyValue("--left") || "0");
-
-	filter.classList.toggle("still", !animate);
-
-	// The edge on the side of the move leaves first and the other follows.
-	filter.style.setProperty("--left-delay", forward ? "0.08s" : "0s");
-	filter.style.setProperty("--right-delay", forward ? "0s" : "0.08s");
-	filter.style.setProperty("--left", `${left}px`);
-	filter.style.setProperty("--right", `${filter.clientWidth - left - button.offsetWidth}px`);
-
-	if (!animate) {
-		void filter.offsetWidth;
-		filter.classList.remove("still");
-	}
-}
-
-/**
  * Reserve the place of the All / Hot filter when some item is HOT and attach its listeners; it stays invisible until `revealFilter`.
  *
  * @param {Array<object>} items Items from `loadNews`.

@@ -600,16 +600,63 @@ a.chip {
 	margin-top: 2.6rem;
 }
 
-/* All / Hot filter above the cards, a small segmented control like the one on anthropic.com/news. Concentric corners: the inner radius plus the padding gives the outer radius (5px + 3px = 8px). It is closer to the cards than to the title, since it acts on them. */
-.news-filter {
+/* Segmented control, like the one on anthropic.com/news: the All / Hot filter of the News page and the range of the release chart on the Models page. Concentric corners: the inner radius plus the padding gives the outer radius (5px + 3px = 8px). */
+.segmented {
 	position: relative;
 	display: flex;
 	gap: 0.15rem;
 	width: max-content;
-	margin: 2.6rem 0 0 auto;
 	padding: 3px;
 	border: 1px solid rgba(243, 239, 230, 0.12);
 	border-radius: 8px;
+}
+
+.segmented button {
+	all: unset;
+	position: relative;
+	z-index: 1;
+	cursor: pointer;
+	padding: 0.3rem 0.85rem;
+	border-radius: 5px;
+	font-family: var(--font-body);
+	font-size: 0.8rem;
+	color: var(--ink-muted);
+	transition: color 0.25s ease;
+}
+
+.segmented button:focus-visible {
+	color: var(--ink);
+}
+
+@media (hover: hover) {
+	.segmented button:hover {
+		color: var(--ink);
+	}
+}
+
+.segmented button[aria-pressed="true"] {
+	color: var(--ground);
+}
+
+/* The thumb sits under the active option (placeThumb in section.js). When another one is picked, the edge on the side of the move leaves first and the other edge follows, so the thumb stretches and contracts. */
+.segmented .thumb {
+	position: absolute;
+	top: 3px;
+	bottom: 3px;
+	left: var(--left, 3px);
+	right: var(--right, 3px);
+	border-radius: 5px;
+	background: var(--ink);
+	transition: left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) var(--left-delay, 0s), right 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) var(--right-delay, 0s);
+}
+
+.segmented.still .thumb {
+	transition: none;
+}
+
+/* All / Hot filter above the cards. It is closer to the cards than to the title, since it acts on them. */
+.news-filter {
+	margin: 2.6rem 0 0 auto;
 	opacity: 0;
 	transform: translateY(-4px);
 	transition: opacity 0.35s ease, transform 0.35s ease;
@@ -634,52 +681,9 @@ a.chip {
 	margin-top: 1.5rem;
 }
 
-.news-filter button {
-	all: unset;
-	position: relative;
-	z-index: 1;
-	cursor: pointer;
-	padding: 0.3rem 0.85rem;
-	border-radius: 5px;
-	font-family: var(--font-body);
-	font-size: 0.8rem;
-	color: var(--ink-muted);
-	transition: color 0.25s ease;
-}
-
-.news-filter button:focus-visible {
-	color: var(--ink);
-}
-
-@media (hover: hover) {
-	.news-filter button:hover {
-		color: var(--ink);
-	}
-}
-
-.news-filter button[aria-pressed="true"] {
-	color: var(--ground);
-}
-
-/* The thumb sits under the active option. When the other one is picked, the edge on the side of the move leaves first and the other edge follows, so the thumb stretches and contracts. */
-.news-filter .thumb {
-	position: absolute;
-	top: 3px;
-	bottom: 3px;
-	left: var(--left, 3px);
-	right: var(--right, 3px);
-	border-radius: 5px;
-	background: var(--ink);
-	transition: left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) var(--left-delay, 0s), right 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) var(--right-delay, 0s);
-}
-
-.news-filter.still .thumb {
-	transition: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.news-filter,
-	.news-filter .thumb {
+	.segmented .thumb {
 		transition: none;
 		animation: none;
 	}
@@ -1331,3 +1335,335 @@ body.refreshing .home-link {
 	}
 }
 
+/* Release chart of the Models page (models-chart.js): a section between the header and the list, closed by default, with the most active labs as a matrix and their releases as a line on the same columns, in the page ink. */
+
+/* The main element centers its children (justify-items from landing.css): the chart takes the whole width of the list instead. */
+.release-chart {
+	justify-self: stretch;
+	--ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--names: 8.5rem;
+	--line: #f3efe6;
+	--heat: #f3efe6;
+}
+
+/* Heading: the same mono label and rule as a month, with the toggle at the end of the rule. */
+.release-chart .heading {
+	display: flex;
+	gap: 0.8rem;
+	align-items: center;
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ink-muted);
+}
+
+.release-chart .heading .rule {
+	flex: 1;
+	border-top: 1px solid var(--ink-faint);
+}
+
+.release-chart .toggle {
+	all: unset;
+	display: inline-flex;
+	gap: 0.5em;
+	align-items: center;
+	cursor: pointer;
+	transition: color 0.25s ease;
+}
+
+.release-chart .toggle::after {
+	content: "";
+	width: 0.42em;
+	height: 0.42em;
+	border-right: 1px solid currentColor;
+	border-bottom: 1px solid currentColor;
+	transform: translateY(-0.15em) rotate(45deg);
+	transition: transform 0.45s var(--ease);
+}
+
+.release-chart.open .toggle::after {
+	transform: translateY(0.1em) rotate(-135deg);
+}
+
+.release-chart .toggle:focus-visible {
+	color: var(--ink);
+	outline: 1px solid var(--ink-faint);
+	outline-offset: 4px;
+}
+
+@media (hover: hover) {
+	.release-chart .toggle:hover {
+		color: var(--ink);
+	}
+}
+
+/* Closed, the body takes no room; models-chart.js animates the opening with transforms only, so the list never runs layout while it moves. */
+.release-chart .body {
+	display: none;
+}
+
+.release-chart.open .body {
+	display: block;
+}
+
+.release-chart .top {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	align-items: flex-end;
+	justify-content: space-between;
+	padding-top: 1.6rem;
+}
+
+.release-chart .headline {
+	display: flex;
+	gap: 0.5rem;
+	align-items: baseline;
+}
+
+.release-chart .count {
+	font-family: var(--font-title);
+	font-size: 2.6rem;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	color: var(--ink);
+}
+
+.release-chart .unit {
+	font-family: var(--font-body);
+	font-size: 0.95rem;
+	color: var(--ink-muted);
+}
+
+/* Line and matrix share one grid: lab names on the left, one column per period on the right. */
+.release-chart .plot {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--names) minmax(0, 1fr);
+	row-gap: 5px;
+	margin-top: 1.8rem;
+	transition: opacity 0.18s ease;
+}
+
+.release-chart .plot.swapping {
+	opacity: 0;
+}
+
+/* Band behind the hovered period, over the line and the matrix; models-chart.js moves it with a transform. */
+.release-chart .band {
+	position: absolute;
+	top: -0.4rem;
+	bottom: 1.3rem;
+	left: var(--names);
+	width: calc((100% - var(--names)) / var(--n, 1));
+	border-radius: 5px;
+	background: rgba(243, 239, 230, 0.06);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+}
+
+.release-chart .line {
+	position: relative;
+	height: 6.5rem;
+	margin-bottom: 1rem;
+}
+
+.release-chart .line .draw {
+	position: absolute;
+	inset: 0;
+	clip-path: inset(-4px 100% -4px -4px);
+	transition: clip-path var(--enter, 1.1s) cubic-bezier(0.33, 1, 0.68, 1), opacity 0.2s ease;
+}
+
+.release-chart .line .draw.shown {
+	clip-path: inset(-4px -4px -4px -4px);
+}
+
+.release-chart .line svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.release-chart .line .stroke {
+	fill: none;
+	stroke: var(--line);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+
+.release-chart .line .area-top {
+	stop-color: var(--line);
+	stop-opacity: 0.18;
+}
+
+.release-chart .line .area-bottom {
+	stop-color: var(--line);
+	stop-opacity: 0;
+}
+
+.release-chart .line .dot {
+	position: absolute;
+	top: -5px;
+	left: -5px;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	pointer-events: none;
+	background: var(--ink);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.release-chart .name {
+	display: flex;
+	gap: 0.5em;
+	align-items: center;
+	min-width: 0;
+	font-family: var(--font-body);
+	font-size: 0.8rem;
+	color: var(--ink);
+	transition: opacity 0.15s ease;
+}
+
+.release-chart .name .icon {
+	display: inline-flex;
+	flex: none;
+	width: 0.95rem;
+	height: 0.95rem;
+}
+
+.release-chart .name .icon svg,
+.release-chart .name .icon img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.release-chart .name .text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.release-chart .cells {
+	display: grid;
+	grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+	gap: 3px;
+}
+
+.release-chart .cell {
+	height: 1rem;
+	border-radius: 3px;
+	background: rgba(243, 239, 230, 0.05);
+}
+
+.release-chart .heat {
+	display: block;
+	height: 100%;
+	border-radius: 3px;
+	background: var(--heat);
+	opacity: 0;
+	transform: scale(0.5);
+	transition: opacity 0.35s var(--ease) var(--delay, 0s), transform 0.35s var(--ease) var(--delay, 0s), background 0.15s ease;
+}
+
+.release-chart .plot.ready .heat {
+	opacity: var(--v, 0);
+	transform: none;
+}
+
+/* After the entrance, and always while the pointer is on the plot, changes are quick and without the entrance delays. */
+.release-chart .plot.settled .heat,
+.release-chart .plot.hovering .heat {
+	transition-duration: 0.15s;
+	transition-delay: 0s;
+}
+
+/* Hover on the line: the column of the period stays lit, everything else fades. Hover on a cell (.single): only that cell stays lit, the line and the other cells fade. */
+.release-chart .plot.hovering:not(.single) .band,
+.release-chart .plot.hovering:not(.single) .dot {
+	opacity: 1;
+}
+
+.release-chart .plot.hovering .draw {
+	opacity: 0.3;
+}
+
+.release-chart .plot.single .draw {
+	opacity: 0.15;
+}
+
+.release-chart .plot.hovering .heat {
+	opacity: calc(var(--v, 0) * 0.12);
+}
+
+/* A lit cell with at least one model is always clearly visible, also when its lab released one model against many in other periods; an empty lit cell shows its brighter track. */
+.release-chart .plot.hovering .cell.on:not([data-value="0"]) .heat {
+	opacity: max(var(--v, 0), 0.6);
+}
+
+.release-chart .plot.hovering .cell.on[data-value="0"] {
+	background: rgba(243, 239, 230, 0.12);
+}
+
+/* While the pointer is on a column or a cell, only the labs that released something there keep their name lit. */
+.release-chart .plot.hovering .name:not(.on) {
+	opacity: 0.3;
+}
+
+/* Axis: labels sit under the center of their column; on hover only the label of the hovered period shows. */
+.release-chart .axis {
+	position: relative;
+	height: 1rem;
+	margin-top: 0.4rem;
+	font-family: var(--font-mono);
+	font-size: 0.66rem;
+	color: var(--ink-faint);
+}
+
+.release-chart .axis span {
+	position: absolute;
+	top: 0;
+	left: calc((var(--i, 0) + 0.5) / var(--n, 1) * 100%);
+	transform: translateX(-50%);
+	white-space: nowrap;
+	transition: opacity 0.2s ease;
+}
+
+/* The hovered label: models-chart.js moves it with a transform. */
+.release-chart .axis .tip {
+	left: 0;
+	color: var(--ink);
+	opacity: 0;
+}
+
+.release-chart .plot.hovering .axis span {
+	opacity: 0;
+}
+
+.release-chart .plot.hovering .axis .tip {
+	opacity: 1;
+}
+
+@media (max-width: 34rem) {
+	.release-chart {
+		--names: 1.6rem;
+	}
+
+	.release-chart .name .text {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.release-chart *,
+	.release-chart *::after {
+		transition-duration: 0s !important;
+		transition-delay: 0s !important;
+	}
+}

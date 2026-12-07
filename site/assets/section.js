@@ -220,6 +220,39 @@ function filterMonths(container, hidden, quiet) {
 }
 
 /**
+ * Move the thumb of a segmented control (`.segmented`) under one option.
+ *
+ * @param {HTMLElement} control The `.segmented` element.
+ * @param {HTMLButtonElement} button Option the thumb moves to.
+ * @param {boolean} animate Whether the move is animated; false places it at once.
+ * @returns {void}
+ */
+function placeThumb(control, button, animate) {
+	requireInstance("control", control, HTMLElement);
+	requireInstance("button", button, HTMLButtonElement);
+
+	if (typeof animate !== "boolean") {
+		throw new TypeError("animate must be a boolean");
+	}
+
+	const left = button.offsetLeft;
+	const forward = left > Number.parseFloat(control.style.getPropertyValue("--left") || "0");
+
+	control.classList.toggle("still", !animate);
+
+	// The edge on the side of the move leaves first and the other follows.
+	control.style.setProperty("--left-delay", forward ? "0.08s" : "0s");
+	control.style.setProperty("--right-delay", forward ? "0s" : "0.08s");
+	control.style.setProperty("--left", `${left}px`);
+	control.style.setProperty("--right", `${control.clientWidth - left - button.offsetWidth}px`);
+
+	if (!animate) {
+		void control.offsetWidth;
+		control.classList.remove("still");
+	}
+}
+
+/**
  * Fill the Following layer with filter chips, in alphabetical order: a click on a chip shows or hides its entries, the arrow in the chip opens its home page, and "Show all" and "Hide all" act on every chip that is not locked.
  *
  * Locked chips (entries the feed does not follow) stay off and do not toggle.
