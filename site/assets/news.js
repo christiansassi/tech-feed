@@ -4,8 +4,8 @@
  * Read `index.json` next to the page for the update time and the list of
  * sources, then `site/latest.json` (written by the Raspberry updater after the
  * Codex filters) for the items of the last 24 hours, and show each item as a
- * card: a generated cover from `covers.js`, the title (amber and bold for HOT
- * items), the time in the visitor's time zone and the source with its icon
+ * card: a generated cover from `covers.js`, the title, the time in the
+ * visitor's time zone after a Hot and a New tag where they apply, and the source with its icon
  * (`icons/index.json`). A click flips the card to its back, with the intro of
  * the article and the link to it. The All / Hot / New
  * filter above the cards shows only the HOT items or only the new ones, and the chips of the
@@ -187,7 +187,7 @@ function newsCard(item, position) {
 	const fresh = item.fresh ? " is-new" : "";
 	const card = element("div", `flip-card${hot}${fresh}`);
 	const inner = element("div", "inner");
-	const front = element("div", `face front card${hot}`);
+	const front = element("div", "face front card");
 	const back = element("div", "face back");
 	const art = element("div", "art");
 	const image = element("img", "");
@@ -224,7 +224,19 @@ function newsCard(item, position) {
 	}
 
 	from.append(source);
-	foot.append(element("span", "when", formatMoment(item.date)), from);
+	const when = element("span", "when");
+
+	// The tags of a HOT or new item come before the time, Hot first.
+	if (item.hot) {
+		when.append(element("span", "flag hot", "Hot"));
+	}
+
+	if (item.fresh) {
+		when.append(element("span", "flag new", "New"));
+	}
+
+	when.append(formatMoment(item.date));
+	foot.append(when, from);
 	front.append(art, element("h3", "", item.title), foot);
 	back.append(element("h3", "", item.title), element("p", "intro", intro || ""), read);
 	inner.append(front, back);
