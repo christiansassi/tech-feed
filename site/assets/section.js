@@ -208,20 +208,25 @@ function saveHidden(storageKey, hidden) {
 }
 
 /**
- * Hide the rows whose `data-key` is in `hidden`, drop the months left empty, and show `quiet` when there are rows and every one of them is hidden.
+ * Hide the rows whose `data-key` is in `hidden` or that fail `keep`, drop the months left empty, and show `quiet` when there are rows and every one of them is hidden.
  *
  * @param {HTMLElement} container Element that holds the month groups of `.row` lines.
  * @param {Set<string>} hidden Keys of the hidden rows.
  * @param {HTMLElement} quiet Empty state shown when no row is left.
+ * @param {function(HTMLElement): boolean} [keep] Test that a row must also pass to stay shown; every row passes when it is left out.
  * @returns {void}
  */
-function filterMonths(container, hidden, quiet) {
+function filterMonths(container, hidden, quiet, keep = () => true) {
 	requireInstance("container", container, HTMLElement);
 	requireInstance("hidden", hidden, Set);
 	requireInstance("quiet", quiet, HTMLElement);
 
+	if (typeof keep !== "function") {
+		throw new TypeError("keep must be a function");
+	}
+
 	for (const row of container.querySelectorAll(".row")) {
-		row.classList.toggle("filtered", hidden.has(row.dataset.key));
+		row.classList.toggle("filtered", hidden.has(row.dataset.key) || !keep(row));
 	}
 
 	for (const rows of container.querySelectorAll(".rows")) {

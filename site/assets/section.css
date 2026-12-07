@@ -108,6 +108,10 @@ body {
 }
 
 /* Month groups off screen are not styled or laid out until they come near, so a hover or a scroll never touches the whole list. Until it is drawn once, a group is as tall as its rows (--count, set by appendRow in section.js). */
+.months.focused .rows {
+	content-visibility: visible;
+}
+
 .months .rows {
 	content-visibility: auto;
 	contain-intrinsic-block-size: auto calc(var(--count, 10) * 2.07rem);

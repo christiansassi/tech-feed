@@ -7,8 +7,10 @@
  * that scrolls past eight rows; the number of models they released and a line of
  * their releases together, on the same columns as the matrix. Hovering a row of
  * the list lights its cell; on a touch screen a tap holds a cell or a period
- * until a tap or the focus lands elsewhere. models.js builds it once the models
- * are loaded and refreshes it when the followed labs change.
+ * until a tap or the focus lands elsewhere. A click on the name of a lab, a cell
+ * or a period filters the list to those releases until the same click again.
+ * models.js builds it once the models are loaded and refreshes it when the
+ * followed labs change.
  */
 
 const RANGE_KEY = "tech-feed:release-range";
@@ -207,11 +209,16 @@ function smoothPath(points) {
  * Build the release chart, insert it under the page header and keep it in step with the range, the pointer and the list.
  *
  * @param {Array<{lab: {slug: string, label: string}, model: object}>} entries Models from `loadModels`.
- * @returns {?{refresh: function(): void}} Handle that draws the chart again after the followed labs change, or null when no model has a date.
+ * @param {function(): void} onFocus Called when a click on the chart sets or clears the filter of the list, so the caller can apply `keep` to the rows.
+ * @returns {?{refresh: function(): void, keep: function(HTMLElement): boolean}} Handle that draws the chart again after the followed labs change and tests a row of the list against the filter picked on the chart, or null when no model has a date.
  */
-function buildReleaseChart(entries) {
+function buildReleaseChart(entries, onFocus) {
 	if (!Array.isArray(entries)) {
 		throw new TypeError("entries must be an array");
+	}
+
+	if (typeof onFocus !== "function") {
+		throw new TypeError("onFocus must be a function");
 	}
 
 	const dated = entries.filter((entry) => Number.isInteger(entry.model.date));
@@ -254,6 +261,15 @@ function buildReleaseChart(entries) {
 	let pointer = null;
 	let rowStep = 0;
 	let rowGap = 0;
+
+	// Filter of the list picked by a click: the releases of one lab (or of every lab when null) between start and end, Unix seconds. whole marks a lab picked by its name, over the whole range.
+	let focus = null;
+
+	const keep = (row) => {
+		const date = Number(row.dataset.date);
+
+		return !focus || ((focus.lab === null || row.dataset.key === focus.lab) && date >= focus.start && date < focus.end);
+	};
 
 	const rangeTotal = () => counts.reduce((sum, entry) => sum + entry.total, 0);
 
@@ -515,6 +531,12 @@ function buildReleaseChart(entries) {
 		periods = rangePeriods(range, firstYear);
 		counts = countReleases(followed, periods);
 		plot.dataset.at = "null";
+
+		// A lab picked by its name keeps its filter over the new range; a cell or a period belonged to the old one.
+		if (focus) {
+			focus = focus.whole && !HIDDEN_LABS.has(focus.lab) ? {...focus, start: periods[0].start, end: periods.at(-1).end} : null;
+			applyFocus();
+		}
 		countTo(count, rangeTotal());
 
 		if (!fade) {
@@ -576,6 +598,13 @@ function buildReleaseChart(entries) {
 		if (tapped) {
 			held = true;
 			pick(event);
+		}
+
+		choose(plot.dataset.at);
+
+		// A second tap on the same spot lets go of the light as well as of the filter.
+		if (tapped && !focus) {
+			release();
 		}
 	});
 
@@ -679,6 +708,30 @@ function buildReleaseChart(entries) {
 	};
 
 	const months = document.querySelector(".months");
+
+	// The months of a filtered list hold few of their rows, so their height is no longer guessed from the row count while they are off screen.
+	const applyFocus = () => {
+		months.classList.toggle("focused", focus !== null);
+		onFocus();
+	};
+
+	// Filter the list to what the pointer is on (a key of plot.dataset.at): the releases of a lab in the range, of a lab in a period, or of every lab in a period. The same pick again clears the filter.
+	const choose = (key) => {
+		const [head, tail] = key.split(":");
+		const row = Number(tail);
+		const whole = head === "name";
+		const at = Number(head);
+
+		if (whole ? !(row >= 0) : !Number.isInteger(at)) {
+			return;
+		}
+
+		const next = {lab: row >= 0 ? [...rowOf.keys()][row] : null, whole, start: periods[whole ? 0 : at].start, end: periods[whole ? periods.length - 1 : at].end};
+		const same = focus && focus.lab === next.lab && focus.start === next.start && focus.end === next.end;
+
+		focus = same ? null : next;
+		applyFocus();
+	};
 	let queued = null;
 	let queuedFrame = 0;
 
@@ -733,5 +786,6 @@ function buildReleaseChart(entries) {
 
 	return {
 		refresh: () => render(true),
+		keep,
 	};
 }

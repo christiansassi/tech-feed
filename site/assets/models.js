@@ -181,12 +181,13 @@ function renderModels(container, entries) {
 const HIDDEN_LABS = loadHidden(HIDDEN_KEY);
 
 /**
- * Show only the rows of the labs that are not hidden, drop the months left empty, and show the empty state when no row is left.
+ * Show only the rows of the labs that are not hidden and that pass the filter picked on the release chart, drop the months left empty, and show the empty state when no row is left.
  *
  * @param {HTMLElement} container Element that holds the model rows.
+ * @param {function(HTMLElement): boolean} [keep] Filter of the release chart; every row passes when it is left out.
  * @returns {void}
  */
-function applyLabFilter(container) {
+function applyLabFilter(container, keep) {
 	requireInstance("container", container, HTMLElement);
 
 	let quiet = container.querySelector(".empty.no-labs");
@@ -198,7 +199,7 @@ function applyLabFilter(container) {
 		container.append(quiet);
 	}
 
-	filterMonths(container, HIDDEN_LABS, quiet);
+	filterMonths(container, HIDDEN_LABS, quiet, keep);
 }
 
 /**
@@ -278,11 +279,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 	if (container) {
 		const entries = await loadModels(index);
-		const chart = buildReleaseChart(entries);
+		const chart = buildReleaseChart(entries, () => applyLabFilter(container, chart.keep));
 		const rest = renderModels(container, entries);
 
 		renderFilterChips(labEntries(index), "labs", HIDDEN_LABS, HIDDEN_KEY, () => {
-			applyLabFilter(container);
+			applyLabFilter(container, chart?.keep);
 			chart?.refresh();
 		});
 
@@ -290,7 +291,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 		cascade(container);
 		hideLoader();
 		await rest;
-		applyLabFilter(container);
+		applyLabFilter(container, chart?.keep);
 		watchLabNames(container);
 	}
 
