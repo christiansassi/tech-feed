@@ -110,7 +110,12 @@ body {
 /* Month groups off screen are not styled or laid out until they come near, so a hover or a scroll never touches the whole list. Until it is drawn once, a group is as tall as its rows (--count, set by appendRow in section.js). */
 .months .rows {
 	content-visibility: auto;
-	contain-intrinsic-size: auto calc(var(--count, 10) * 2.07rem);
+	contain-intrinsic-block-size: auto calc(var(--count, 10) * 2.07rem);
+}
+
+/* The main element centers its children (justify-items from landing.css) at the width of their content, and groups not drawn yet have none: the list takes the whole width of the page instead. */
+.months {
+	justify-self: stretch;
 }
 
 .row {
@@ -1668,18 +1673,21 @@ body.refreshing .home-link {
 	opacity: 1;
 }
 
-/* Wide pages: the chart is a rail beside the list that follows the scroll, its heading level with the first month. */
+/* Wide pages: the chart is a rail beside the list that follows the scroll, its heading level with the first month. The rail takes the width the page has to spare, up to 32rem; the header stays centered on the page. */
 @media (min-width: 72rem) {
 	.ledger:has(> .release-chart) {
 		display: grid;
-		grid-template-columns: minmax(0, 40rem) 23rem;
-		column-gap: 3.5rem;
+		grid-template-columns: 40rem minmax(21rem, 32rem);
+		column-gap: 4.5rem;
 		align-items: start;
 		justify-items: stretch;
-		width: min(66.5rem, calc(100vw - 4rem));
+		width: min(76.5rem, calc(100% - 4rem));
 	}
 
-	.ledger:has(> .release-chart) > header,
+	.ledger:has(> .release-chart) > header {
+		grid-column: 1 / -1;
+	}
+
 	.ledger:has(> .release-chart) > .months {
 		grid-column: 1;
 	}
@@ -1690,7 +1698,8 @@ body.refreshing .home-link {
 		position: sticky;
 		top: 2.2rem;
 		margin-top: 2.25rem;
-		--names: 6.5rem;
+		--names: 7.5rem;
+		--line-height: clamp(6rem, 16vh, 9rem);
 	}
 
 	.release-chart .top {
@@ -1705,8 +1714,13 @@ body.refreshing .home-link {
 		margin-top: 1.4rem;
 	}
 
+	/* The line and the matrix grow with the height of the window: the rail fills it, with room above and below, between 8 and 20 rows of labs (a row is 1rem and a 5px gap). */
 	.release-chart .line {
-		height: 5rem;
+		height: var(--line-height);
+	}
+
+	.release-chart .matrix {
+		max-height: clamp(calc(8rem + 7 * 5px), calc(100vh - 15rem - var(--line-height)), calc(20rem + 19 * 5px));
 	}
 }
 

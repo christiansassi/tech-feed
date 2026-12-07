@@ -365,8 +365,22 @@ function buildReleaseChart(entries) {
 
 		edges();
 
+		aim = null;
+
+		// A scroll that ends, or the visitor taking over the matrix, drops the target of the smooth scroll.
+		for (const type of ["scrollend", "wheel", "touchstart"]) {
+			matrix.addEventListener(type, () => {
+				aim = null;
+			}, {passive: true});
+		}
+
 		matrix.addEventListener("scroll", () => {
 			edges();
+
+			// The smooth scroll has arrived; scrollend is not in every browser yet.
+			if (aim !== null && Math.abs(matrix.scrollTop - aim) < 1) {
+				aim = null;
+			}
 
 			// The rows move under a still pointer, so pick the cell under it again.
 			if (pointer) {
@@ -530,18 +544,24 @@ function buildReleaseChart(entries) {
 		moveTo(null, null);
 	});
 
-	// Bring a row of the matrix into view by scrolling the matrix only, never the page.
+	// Where a smooth scroll of the matrix is going, or null when none is running.
+	let aim = null;
+
+	// Bring a row of the matrix into view by scrolling the matrix only, never the page. A row counts as in view where a running scroll will stop, not where it is now, or the running scroll would carry it out again.
 	const reveal = (row) => {
 		const cells = matrix.querySelector(".heatmap").children[row];
 		const top = cells.offsetTop;
+		const from = aim === null ? matrix.scrollTop : aim;
 
-		if (top >= matrix.scrollTop && top + cells.offsetHeight <= matrix.scrollTop + matrix.clientHeight) {
+		if (top >= from && top + cells.offsetHeight <= from + matrix.clientHeight) {
 			return;
 		}
 
 		const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const target = Math.max(0, Math.min(matrix.scrollHeight - matrix.clientHeight, top - (matrix.clientHeight - cells.offsetHeight) / 2));
 
-		matrix.scrollTo({top: top - (matrix.clientHeight - cells.offsetHeight) / 2, behavior: still ? "auto" : "smooth"});
+		aim = still ? null : target;
+		matrix.scrollTo({top: target, behavior: still ? "auto" : "smooth"});
 	};
 
 	// A row of the list under the pointer or the focus lights its cell, as a hover on the cell would; the pointer on the plot comes first.
