@@ -23,11 +23,68 @@ const HIDDEN_KEY = "tech-feed:hidden-sources";
 // Names of the hidden sources, read once when the page opens.
 const HIDDEN_SOURCES = loadHidden(HIDDEN_KEY);
 
-// Browser storage key of the links of the news on the page the last time the visitor looked at it; it holds only those news, so it never grows.
+// Browser storage key of the links of the news the visitor looked at, each with the time it was last on the page in view.
 const SEEN_KEY = "tech-feed:seen-news";
+
+// How long a link stays seen after it was last on the page in view, in seconds; longer than any news stays on the page.
+const SEEN_KEEP_SECONDS = 7 * 86400;
 
 // How long the page must stay in view and focused before its news count as seen, in milliseconds.
 const SEEN_AFTER_MS = 2000;
+
+/**
+ * Return the links the visitor looked at in this browser, with the time each was last on the page in view.
+ *
+ * @returns {?Map<string, number>} Unix time in seconds by link; null when nothing is saved yet or storage is blocked.
+ */
+function loadSeen() {
+	try {
+		const saved = JSON.parse(localStorage.getItem(SEEN_KEY));
+		const now = Math.floor(Date.now() / 1000);
+
+		// Earlier versions of the page saved only the links.
+		if (Array.isArray(saved)) {
+			return new Map(saved.filter((link) => typeof link === "string").map((link) => [link, now]));
+		}
+
+		if (saved && typeof saved === "object") {
+			return new Map(Object.entries(saved).filter(([, time]) => Number.isInteger(time)));
+		}
+	} catch {
+		// Blocked storage or a damaged value counts as nothing saved.
+	}
+
+	return null;
+}
+
+/**
+ * Add links to the seen ones in this browser and drop the links not on the page in view for SEEN_KEEP_SECONDS.
+ *
+ * The links seen before are kept, so a news that leaves the list for a while
+ * and comes back, or a page that loads an older list, does not make it new
+ * again.
+ *
+ * @param {Array<string>} links Links of the news on the page.
+ * @returns {void}
+ */
+function saveSeen(links) {
+	if (!Array.isArray(links)) {
+		throw new TypeError("links must be an array");
+	}
+
+	const now = Math.floor(Date.now() / 1000);
+	const seen = loadSeen() || new Map();
+
+	links.forEach((link) => seen.set(link, now));
+
+	const kept = Object.fromEntries([...seen].filter(([, time]) => time >= now - SEEN_KEEP_SECONDS));
+
+	try {
+		localStorage.setItem(SEEN_KEY, JSON.stringify(kept));
+	} catch {
+		// Storage can be blocked (private mode); nothing is new then.
+	}
+}
 
 /**
  * Return the links of the items the visitor has not looked at before.
@@ -43,22 +100,13 @@ function newLinks(items) {
 		throw new TypeError("items must be an array");
 	}
 
-	let saved = null;
-
-	try {
-		saved = localStorage.getItem(SEEN_KEY);
-	} catch {
-		return new Set();
-	}
-
 	const links = items.map((item) => item.url);
+	const seen = loadSeen();
 
-	if (saved === null) {
-		saveHidden(SEEN_KEY, new Set(links));
+	if (seen === null) {
+		saveSeen(links);
 		return new Set();
 	}
-
-	const seen = loadHidden(SEEN_KEY);
 
 	return new Set(links.filter((link) => !seen.has(link)));
 }
@@ -92,7 +140,7 @@ function saveSeenWhenViewed(items) {
 			return;
 		}
 
-		saveHidden(SEEN_KEY, new Set(items.map((item) => item.url)));
+		saveSeen(items.map((item) => item.url));
 		events.forEach((name) => window.removeEventListener(name, update));
 	};
 
