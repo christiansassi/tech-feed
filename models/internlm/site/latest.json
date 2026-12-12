@@ -1,0 +1,271 @@
+{
+	"slug": "internlm",
+	"label": "InternLM",
+	"updated_at": 1796731258,
+	"models": [
+		{
+			"slug": "sage-evolve-35b",
+			"label": "Sage-Evolve-35B",
+			"date": 1796292604,
+			"url": "https://huggingface.co/internlm/Sage-Evolve-35B"
+		},
+		{
+			"slug": "sage-med-preview",
+			"label": "Sage-Med-Preview",
+			"date": 1795754500,
+			"url": "https://huggingface.co/internlm/Sage-Med-Preview"
+		},
+		{
+			"slug": "sage-interaction",
+			"label": "Sage-Interaction",
+			"date": 1795061026,
+			"url": "https://github.com/InternLM/Sage-Interaction"
+		},
+		{
+			"slug": "sage-s2-1-flash",
+			"label": "Sage S2.1 Flash",
+			"date": 1794800043,
+			"url": "https://github.com/InternLM/Sage-S2.1-Flash"
+		},
+		{
+			"slug": "sage-sciperception",
+			"label": "Sage-SciPerception",
+			"date": 1793950437,
+			"url": "https://github.com/InternLM/Sage-SciPerception"
+		},
+		{
+			"slug": "sage-s2-1",
+			"label": "Sage-S2.1",
+			"date": 1792725700,
+			"url": "https://huggingface.co/internlm/Sage-S2.1"
+		},
+		{
+			"slug": "advancedmathbench-autoverifier",
+			"label": "AdvancedMathBench-AutoVerifier",
+			"date": 1790664817,
+			"url": "https://huggingface.co/internlm/AdvancedMathBench-AutoVerifier"
+		},
+		{
+			"slug": "intern-decision",
+			"label": "Intern-Decision",
+			"date": 1790293064,
+			"url": "https://github.com/InternLM/Intern-Decision"
+		},
+		{
+			"slug": "intern-s2-397b",
+			"label": "Intern-S2-397B",
+			"date": 1789269635,
+			"url": "https://huggingface.co/internlm/Intern-S2-397B"
+		},
+		{
+			"slug": "atria-dawn-preview",
+			"label": "Atria-Dawn-Preview",
+			"date": 1789115225,
+			"url": "https://huggingface.co/internlm/Atria-Dawn-Preview"
+		},
+		{
+			"slug": "internlumina-u2",
+			"label": "InternLumina-U2",
+			"date": 1788235431,
+			"url": "https://github.com/InternLM/InternLumina-U2"
+		},
+		{
+			"slug": "intern-memdec-4b",
+			"label": "Intern-MemDec-4B",
+			"date": 1786004790,
+			"url": "https://huggingface.co/internlm/Intern-MemDec-4B"
+		},
+		{
+			"slug": "intern-s2-mobius",
+			"label": "Intern-S2-Mobius",
+			"date": 1785330280,
+			"url": "https://github.com/InternLM/Intern-S2-Mobius"
+		},
+		{
+			"slug": "caprl-video-4b",
+			"label": "CapRL-Video-4B",
+			"date": 1779449014,
+			"url": "https://huggingface.co/internlm/CapRL-Video-4B"
+		},
+		{
+			"slug": "intern-s2-preview",
+			"label": "Intern-S2-Preview",
+			"date": 1778816965,
+			"url": "https://huggingface.co/internlm/Intern-S2-Preview"
+		},
+		{
+			"slug": "visual-erm",
+			"label": "Visual-ERM",
+			"date": 1773035907,
+			"url": "https://github.com/InternLM/Visual-ERM"
+		},
+		{
+			"slug": "endocot",
+			"label": "EndoCoT",
+			"date": 1772797788,
+			"url": "https://github.com/InternLM/EndoCoT"
+		},
+		{
+			"slug": "intern-s1-pro",
+			"label": "Intern-S1-Pro",
+			"date": 1770044712,
+			"url": "https://huggingface.co/internlm/Intern-S1-Pro"
+		},
+		{
+			"slug": "spatial-ssrl",
+			"label": "Spatial-SSRL",
+			"date": 1761715100,
+			"url": "https://github.com/InternLM/Spatial-SSRL"
+		},
+		{
+			"slug": "januscoder",
+			"label": "JanusCoder",
+			"date": 1760969230,
+			"url": "https://github.com/InternLM/JanusCoder"
+		},
+		{
+			"slug": "spark-vl-7b",
+			"label": "Spark-VL-7B",
+			"date": 1758619406,
+			"url": "https://github.com/InternLM/Spark"
+		},
+		{
+			"slug": "caprl",
+			"label": "CapRL",
+			"date": 1758619207,
+			"url": "https://github.com/InternLM/CapRL"
+		},
+		{
+			"slug": "intern-s1-mini",
+			"label": "Intern-S1-mini",
+			"date": 1755498768,
+			"url": "https://huggingface.co/internlm/Intern-S1-mini"
+		},
+		{
+			"slug": "intern-s1",
+			"label": "Intern-S1",
+			"date": 1753337113,
+			"url": "https://huggingface.co/internlm/Intern-S1"
+		},
+		{
+			"slug": "polar",
+			"label": "POLAR",
+			"date": 1751600678,
+			"url": "https://huggingface.co/internlm/POLAR-1_8B"
+		},
+		{
+			"slug": "oreal",
+			"label": "OREAL",
+			"date": 1739193516,
+			"url": "https://huggingface.co/internlm/OREAL-7B"
+		},
+		{
+			"slug": "internlm-xcomposer2d5-7b-reward",
+			"label": "internlm-xcomposer2d5-7b-reward",
+			"date": 1737462710,
+			"url": "https://huggingface.co/internlm/internlm-xcomposer2d5-7b-reward"
+		},
+		{
+			"slug": "internlm3-8b-instruct",
+			"label": "internlm3-8b-instruct",
+			"date": 1736771143,
+			"url": "https://huggingface.co/internlm/internlm3-8b-instruct"
+		},
+		{
+			"slug": "swe-fixer",
+			"label": "SWE-Fixer",
+			"date": 1736414020,
+			"url": "https://huggingface.co/internlm/SWE-Fixer-Retriever-7B"
+		},
+		{
+			"slug": "internlm-xcomposer2d5-ol-7b",
+			"label": "internlm-xcomposer2d5-ol-7b",
+			"date": 1733907961,
+			"url": "https://huggingface.co/internlm/internlm-xcomposer2d5-ol-7b"
+		},
+		{
+			"slug": "internlm2-5-step-prover",
+			"label": "internlm2_5-step-prover",
+			"date": 1729493405,
+			"url": "https://huggingface.co/internlm/internlm2_5-step-prover"
+		},
+		{
+			"slug": "internlm2-step-prover",
+			"label": "internlm2-step-prover",
+			"date": 1721807548,
+			"url": "https://huggingface.co/internlm/internlm2-step-prover"
+		},
+		{
+			"slug": "internlm-xcomposer2d5-7b",
+			"label": "internlm-xcomposer2d5-7b",
+			"date": 1719917653,
+			"url": "https://huggingface.co/internlm/internlm-xcomposer2d5-7b"
+		},
+		{
+			"slug": "internlm2-5",
+			"label": "internlm2_5",
+			"date": 1719493318,
+			"url": "https://huggingface.co/internlm/internlm2_5-7b-chat"
+		},
+		{
+			"slug": "internlm2-reward",
+			"label": "internlm2-reward",
+			"date": 1719492573,
+			"url": "https://huggingface.co/internlm/internlm2-1_8b-reward"
+		},
+		{
+			"slug": "internlm2-wqx",
+			"label": "internlm2-wqx",
+			"date": 1717517291,
+			"url": "https://huggingface.co/internlm/internlm2-wqx-20b"
+		},
+		{
+			"slug": "internlm2-math-plus",
+			"label": "internlm2-math-plus",
+			"date": 1716519778,
+			"url": "https://huggingface.co/internlm/internlm2-math-plus-1_8b"
+		},
+		{
+			"slug": "internlm-xcomposer2-4khd-7b",
+			"label": "internlm-xcomposer2-4khd-7b",
+			"date": 1712477028,
+			"url": "https://huggingface.co/internlm/internlm-xcomposer2-4khd-7b"
+		},
+		{
+			"slug": "agent-flan-7b",
+			"label": "Agent-FLAN-7b",
+			"date": 1710754319,
+			"url": "https://huggingface.co/internlm/Agent-FLAN-7b"
+		},
+		{
+			"slug": "internlm-xcomposer2",
+			"label": "internlm-xcomposer2",
+			"date": 1706173243,
+			"url": "https://huggingface.co/internlm/internlm-xcomposer2-7b"
+		},
+		{
+			"slug": "internlm2-math",
+			"label": "internlm2-math",
+			"date": 1705927067,
+			"url": "https://huggingface.co/internlm/internlm2-math-base-7b"
+		},
+		{
+			"slug": "internlm2",
+			"label": "internlm2",
+			"date": 1704868775,
+			"url": "https://huggingface.co/internlm/internlm2-chat-7b"
+		},
+		{
+			"slug": "internlm-xcomposer-7b",
+			"label": "internlm-xcomposer-7b",
+			"date": 1695699593,
+			"url": "https://huggingface.co/internlm/internlm-xcomposer-7b"
+		},
+		{
+			"slug": "internlm",
+			"label": "internlm",
+			"date": 1688607430,
+			"url": "https://huggingface.co/internlm/internlm-7b"
+		}
+	]
+}

@@ -1,0 +1,145 @@
+{
+	"slug": "tii",
+	"label": "TII",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "falcon-ocr-arabic",
+			"label": "Falcon-OCR-Arabic",
+			"date": 1791266400,
+			"url": "https://falcon-lm.github.io/blog/falcon-ocr/"
+		},
+		{
+			"slug": "falcon-emirati",
+			"label": "Falcon-Emirati",
+			"date": 1791266400,
+			"url": "https://falcon-lm.github.io/blog/falcon-emirati/"
+		},
+		{
+			"slug": "falcon-ocr",
+			"label": "Falcon-OCR",
+			"date": 1771759073,
+			"url": "https://huggingface.co/tiiuae/Falcon-OCR"
+		},
+		{
+			"slug": "falcon-perception",
+			"label": "Falcon-Perception",
+			"date": 1771756310,
+			"url": "https://huggingface.co/tiiuae/Falcon-Perception"
+		},
+		{
+			"slug": "falcon-h1r-7b-fp8",
+			"label": "Falcon H1R 7B FP8",
+			"date": 1771228800,
+			"url": "https://falcon-lm.github.io/blog/falcon-h1r-7b-fp8/"
+		},
+		{
+			"slug": "falcon-h1-tiny",
+			"label": "Falcon-H1-Tiny",
+			"date": 1768222976,
+			"url": "https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct-Curriculum"
+		},
+		{
+			"slug": "falcon-h1r-7b",
+			"label": "Falcon H1R 7B",
+			"date": 1767600000,
+			"url": "https://falcon-lm.github.io/blog/falcon-h1r-7b/"
+		},
+		{
+			"slug": "falcon-h1-arabic",
+			"label": "Falcon-H1-Arabic",
+			"date": 1767574800,
+			"url": "https://falcon-lm.github.io/blog/falcon-h1-arabic/"
+		},
+		{
+			"slug": "siglino",
+			"label": "SigLino",
+			"date": 1766572064,
+			"url": "https://huggingface.co/tiiuae/siglino-moe-0.3-0.6B"
+		},
+		{
+			"slug": "dense-arch2",
+			"label": "dense-arch2",
+			"date": 1753198817,
+			"url": "https://huggingface.co/tiiuae/dense-1b-arch2"
+		},
+		{
+			"slug": "dense-arch1",
+			"label": "dense-arch1",
+			"date": 1750067705,
+			"url": "https://huggingface.co/tiiuae/dense-1b-arch1"
+		},
+		{
+			"slug": "falcon-arabic",
+			"label": "Falcon-Arabic",
+			"date": 1747828800,
+			"url": "https://falcon-lm.github.io/blog/falcon-arabic/"
+		},
+		{
+			"slug": "falcon-h1",
+			"label": "Falcon-H1",
+			"date": 1747742400,
+			"url": "https://falcon-lm.github.io/blog/falcon-h1/"
+		},
+		{
+			"slug": "falcon-edge",
+			"label": "Falcon-Edge",
+			"date": 1747310400,
+			"url": "https://falcon-lm.github.io/blog/falcon-edge/"
+		},
+		{
+			"slug": "falcon3",
+			"label": "Falcon3",
+			"date": 1734436800,
+			"url": "https://falcon-lm.github.io/blog/falcon-3/"
+		},
+		{
+			"slug": "falcon-mamba",
+			"label": "Falcon Mamba",
+			"date": 1723464000,
+			"url": "https://falcon-lm.github.io/blog/falcon-mamba/"
+		},
+		{
+			"slug": "viscon-contextual-captioner",
+			"label": "VisCon Contextual Captioner",
+			"date": 1718437306,
+			"url": "https://huggingface.co/tiiuae/viscon-contextual-captioner"
+		},
+		{
+			"slug": "visper",
+			"label": "VisPer",
+			"date": 1716726141,
+			"url": "https://huggingface.co/tiiuae/visper"
+		},
+		{
+			"slug": "falcon-2",
+			"label": "Falcon 2",
+			"date": 1716552000,
+			"url": "https://falcon-lm.github.io/blog/falcon2-11b/"
+		},
+		{
+			"slug": "falcon-180b",
+			"label": "Falcon 180B",
+			"date": 1694001600,
+			"url": "https://falcon-lm.github.io/blog/falcon-180b/"
+		},
+		{
+			"slug": "falcon-40b",
+			"label": "Falcon-40B",
+			"date": 1684930110,
+			"url": "https://huggingface.co/tiiuae/falcon-40b"
+		},
+		{
+			"slug": "falcon-rw",
+			"label": "Falcon-RW",
+			"date": 1682501136,
+			"url": "https://huggingface.co/tiiuae/falcon-rw-1b"
+		},
+		{
+			"slug": "falcon-7b",
+			"label": "Falcon-7B",
+			"date": 1682354184,
+			"url": "https://huggingface.co/tiiuae/falcon-7b"
+		}
+	]
+}

@@ -1,0 +1,103 @@
+{
+	"slug": "elevenlabs",
+	"label": "ElevenLabs",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "scribe-v3-live-medical",
+			"label": "Scribe v3 Live Medical",
+			"date": 1794916800,
+			"url": "https://elevenlabs.io/blog/scribe-v3-live-medical"
+		},
+		{
+			"slug": "scribe-v3",
+			"label": "Scribe v3",
+			"date": 1794312000,
+			"url": "https://elevenlabs.io/blog/scribe-v3"
+		},
+		{
+			"slug": "scribe-v3-live",
+			"label": "Scribe v3 Live",
+			"date": 1794312000,
+			"url": "https://elevenlabs.io/blog/scribe-v3"
+		},
+		{
+			"slug": "sfx-v3",
+			"label": "SFX v3",
+			"date": 1793577600,
+			"url": "https://elevenlabs.io/docs/changelog/2026/11/2"
+		},
+		{
+			"slug": "eleven-realtime-v1-mini",
+			"label": "Eleven Realtime v1 Mini",
+			"date": 1792368000,
+			"url": "https://elevenlabs.io/docs/changelog/2026/10/19"
+		},
+		{
+			"slug": "eleven-realtime-v1-max",
+			"label": "Eleven Realtime v1 Max",
+			"date": 1792368000,
+			"url": "https://elevenlabs.io/docs/changelog/2026/10/19"
+		},
+		{
+			"slug": "eleven-v4",
+			"label": "Eleven v4",
+			"date": 1790553600,
+			"url": "https://elevenlabs.io/docs/changelog/2026/9/28"
+		},
+		{
+			"slug": "eleven-v4-turbo",
+			"label": "Eleven v4 Turbo",
+			"date": 1790553600,
+			"url": "https://elevenlabs.io/docs/changelog/2026/9/28"
+		},
+		{
+			"slug": "music-v2",
+			"label": "Music v2",
+			"date": 1781481600,
+			"url": "https://elevenlabs.io/docs/changelog/2026/6/15"
+		},
+		{
+			"slug": "scribe-v2",
+			"label": "Scribe v2",
+			"date": 1768176000,
+			"url": "https://elevenlabs.io/docs/changelog/2026/1/12"
+		},
+		{
+			"slug": "scribe-v2-realtime",
+			"label": "Scribe v2 Realtime",
+			"date": 1762905600,
+			"url": "https://elevenlabs.io/docs/changelog/2025/11/12"
+		},
+		{
+			"slug": "eleven-music",
+			"label": "Eleven Music",
+			"date": 1754870400,
+			"url": "https://elevenlabs.io/docs/changelog/2025/8/11"
+		},
+		{
+			"slug": "eleven-v3",
+			"label": "Eleven v3",
+			"date": 1749340800,
+			"url": "https://elevenlabs.io/docs/changelog/2025/6/8"
+		},
+		{
+			"slug": "scribe-v1-experimental",
+			"label": "scribe_v1_experimental",
+			"date": 1743984000,
+			"url": "https://elevenlabs.io/docs/changelog/2025/4/7"
+		},
+		{
+			"slug": "scribe-v1",
+			"label": "Scribe v1",
+			"date": 1740441600,
+			"url": "https://elevenlabs.io/docs/changelog/2025/2/25"
+		},
+		{
+			"slug": "flash",
+			"label": "Flash",
+			"date": 1734566400,
+			"url": "https://elevenlabs.io/docs/changelog/2024/12/19"
+		}
+	]
+}

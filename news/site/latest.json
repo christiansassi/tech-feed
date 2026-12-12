@@ -1,0 +1,144 @@
+{
+	"updated_at": 1797076903,
+	"items": [
+		{
+			"id": "d304b035c868",
+			"title": "Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory",
+			"source": "The Hacker News",
+			"url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+			"date": 1797068668,
+			"added_at": 1797073253,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"The Hacker News"
+			],
+			"summary": "Attackers suspected of belonging to Russia's Turla espionage group are using a Windows backdoor called ShadowWraith that compiles and runs C# source code sent by its operators in memory on an infected machine, Microsoft said yesterday. Because the code arrives from the operators, the backdoor's behavior is set after infection rather than being fixed in the file. The company's threat",
+			"target": null
+		},
+		{
+			"id": "f05dfc3fc680",
+			"title": "Ryanair Confirms Data Breach Affecting 500,000 Customers After APEXX Payment Provider Hack",
+			"source": "Cyberpress",
+			"url": "https://cyberpress.org/ryanair-confirms-data-breach/",
+			"date": 1797065887,
+			"added_at": 1797066022,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Cyberpress"
+			],
+			"summary": "Ryanair has confirmed a third-party supply-chain compromise at payment service provider APEXX that exposed personal data belonging to about 500,000 customers. The Irish carrier disclosed the incident on Friday, December 11, identifying the compromised records as names, contact details, and booking reference numbers. According to customer breach notifications, an unauthorized third party accessed APEXX’s database […]",
+			"target": null
+		},
+		{
+			"id": "a0beaac744c1",
+			"title": "Introducing GPT‑6.3 Astra",
+			"source": "OpenAI",
+			"url": "https://openai.com/index/introducing-gpt-6-3-astra",
+			"date": 1797015600,
+			"added_at": 1797019234,
+			"hot": false,
+			"coverage": 2,
+			"sources": [
+				"Hacker News",
+				"OpenAI"
+			],
+			"summary": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+			"target": null
+		},
+		{
+			"id": "ebb69547bdd2",
+			"title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+			"source": "The Hacker News",
+			"url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+			"date": 1797007297,
+			"added_at": 1797012162,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"The Hacker News"
+			],
+			"summary": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), an improper escaping vulnerability in Vite that could be exploited to achieve",
+			"target": null
+		},
+		{
+			"id": "34019ad79910",
+			"title": "Easing power grid congestion",
+			"source": "Google DeepMind",
+			"url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+			"date": 1797001174,
+			"added_at": 1797001390,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Google DeepMind"
+			],
+			"summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
+			"target": null
+		},
+		{
+			"id": "7879e0a3d354",
+			"title": "OpenFace – a permanent archive for open-source AI models",
+			"source": "Hacker News",
+			"url": "https://news.ycombinator.com/item?id=50850418",
+			"date": 1796979421,
+			"added_at": 1797004943,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Hacker News"
+			],
+			"summary": "OpenFace uses BitTorrent v2 and HTTP WebSeeds to archive AI models and datasets without storing model binaries centrally. The MIT-licensed project relies on volunteer nodes to automatically replicate models with the fewest active copies.",
+			"target": "https://openface.co/",
+			"intro_from": "page"
+		},
+		{
+			"id": "14b755c13309",
+			"title": "How do AI agents behave when facing human and AI adversaries?",
+			"source": "METR",
+			"url": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/",
+			"date": 1796976000,
+			"added_at": 1797015627,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"METR"
+			],
+			"summary": "Introduction Some AI takeover scenarios involve a rogue deployment 1 that is robust to high-priority human effort to shut it down. These scenarios may require agents to navigate settings very unlike those in traditional evaluations, where they face adversaries (humans and AIs) and react to dynamically changing environments. However, evidence on these settings is relatively limited, especially evidence on interactions between humans and agents. In this post, we present observations from three preliminary case studies of agents in adversarial scenarios: Adversarial scenario Case study Agents...",
+			"target": null
+		},
+		{
+			"id": "51f2b3cffcab",
+			"title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+			"source": "Hugging Face",
+			"url": "https://huggingface.co/blog/training-swarms-part-2",
+			"date": 1796947200,
+			"added_at": 1796997604,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Hugging Face"
+			],
+			"summary": "Ben Burtenshaw and Kashif Rasul have examined how four-agent teams perform against solo agents and independent voting at matched token budgets. In cited HiddenBench tests, fact forwarding achieved 95.9% accuracy compared with 36.9% for a conventional message board while using fewer tokens.",
+			"target": null,
+			"intro_from": "page"
+		},
+		{
+			"id": "8ba32cf769f5",
+			"title": "Inkling 2 Mini Base",
+			"source": "Thinking Machines",
+			"url": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+			"date": 1796947200,
+			"added_at": 1797030209,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Thinking Machines"
+			],
+			"summary": "Thinking Machines has released Inkling 2 Mini Base, the 26.4-billion-parameter checkpoint used to post-train its Inkling 2 Mini assistant, for research into model behavior and alignment. The weights are available under Apache 2.0 on Hugging Face, and Tinker supports LoRA fine-tuning.",
+			"target": null,
+			"intro_from": "page"
+		}
+	]
+}

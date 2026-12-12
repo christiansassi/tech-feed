@@ -1,0 +1,31 @@
+{
+	"slug": "poolside",
+	"label": "Poolside",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "laguna-s-2-1",
+			"label": "Laguna S 2.1",
+			"date": 1784592000,
+			"url": "https://poolside.ai/blog/introducing-laguna-s-2-1"
+		},
+		{
+			"slug": "laguna-xs-2-1",
+			"label": "Laguna XS 2.1",
+			"date": 1782950400,
+			"url": "https://poolside.ai/blog/introducing-laguna-xs-2-1"
+		},
+		{
+			"slug": "laguna-xs-2",
+			"label": "Laguna XS.2",
+			"date": 1777334400,
+			"url": "https://poolside.ai/blog/introducing-laguna-xs2-m1"
+		},
+		{
+			"slug": "laguna-m-1",
+			"label": "Laguna M.1",
+			"date": 1777334400,
+			"url": "https://poolside.ai/blog/introducing-laguna-xs2-m1"
+		}
+	]
+}

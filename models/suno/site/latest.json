@@ -1,0 +1,31 @@
+{
+	"slug": "suno",
+	"label": "Suno",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "suno-v6",
+			"label": "Suno v6",
+			"date": 1788968400,
+			"url": "https://suno.com/blog/introducing-v6"
+		},
+		{
+			"slug": "suno-v5-5",
+			"label": "Suno v5.5",
+			"date": 1774540800,
+			"url": "https://suno.com/blog/v5-5"
+		},
+		{
+			"slug": "suno-v4-5",
+			"label": "Suno v4.5",
+			"date": 1746115200,
+			"url": "https://suno.com/blog/introducing-v4-5"
+		},
+		{
+			"slug": "suno-v4",
+			"label": "Suno v4",
+			"date": 1732035600,
+			"url": "https://suno.com/blog/v4"
+		}
+	]
+}

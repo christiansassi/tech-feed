@@ -1,0 +1,121 @@
+{
+	"slug": "sakanaai",
+	"label": "Sakana AI",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "sakana-namazu-small",
+			"label": "Sakana Namazu Small",
+			"date": 1795532400,
+			"url": "https://sakana.ai/namazu-small/"
+		},
+		{
+			"slug": "fwpkm",
+			"label": "fwpkm",
+			"date": 1785144077,
+			"url": "https://huggingface.co/SakanaAI/fwpkm-l12-fa-pkm2_6_10"
+		},
+		{
+			"slug": "dreamcubed",
+			"label": "DreamCubed",
+			"date": 1776171700,
+			"url": "https://huggingface.co/SakanaAI/DreamCubedDP4"
+		},
+		{
+			"slug": "kame",
+			"label": "kame",
+			"date": 1775709580,
+			"url": "https://huggingface.co/SakanaAI/kame"
+		},
+		{
+			"slug": "sparselm",
+			"label": "SparseLM",
+			"date": 1774278585,
+			"url": "https://huggingface.co/SakanaAI/SparseLM0.5B"
+		},
+		{
+			"slug": "doc-to-lora",
+			"label": "doc-to-lora",
+			"date": 1770876193,
+			"url": "https://huggingface.co/SakanaAI/doc-to-lora"
+		},
+		{
+			"slug": "ctm",
+			"label": "ctm",
+			"date": 1760326729,
+			"url": "https://huggingface.co/SakanaAI/ctm-imagenet"
+		},
+		{
+			"slug": "rlt",
+			"label": "RLT",
+			"date": 1750499404,
+			"url": "https://huggingface.co/SakanaAI/RLT-7B"
+		},
+		{
+			"slug": "text-to-lora",
+			"label": "text-to-lora",
+			"date": 1747917968,
+			"url": "https://huggingface.co/SakanaAI/text-to-lora"
+		},
+		{
+			"slug": "tinyswallow-1-5b",
+			"label": "TinySwallow-1.5B",
+			"date": 1735193991,
+			"url": "https://huggingface.co/SakanaAI/TinySwallow-1.5B"
+		},
+		{
+			"slug": "metom",
+			"label": "Metom",
+			"date": 1732093097,
+			"url": "https://huggingface.co/SakanaAI/Metom"
+		},
+		{
+			"slug": "taid-vlm-2b",
+			"label": "TAID-VLM-2B",
+			"date": 1723679667,
+			"url": "https://huggingface.co/SakanaAI/TAID-VLM-2B"
+		},
+		{
+			"slug": "taid-llm-1-5b",
+			"label": "TAID-LLM-1.5B",
+			"date": 1723074510,
+			"url": "https://huggingface.co/SakanaAI/TAID-LLM-1.5B"
+		},
+		{
+			"slug": "llama-3-evovlm-jp-v2",
+			"label": "Llama-3-EvoVLM-JP-v2",
+			"date": 1722230647,
+			"url": "https://huggingface.co/SakanaAI/Llama-3-EvoVLM-JP-v2"
+		},
+		{
+			"slug": "evo-nishikie-v1",
+			"label": "Evo-Nishikie-v1",
+			"date": 1720687146,
+			"url": "https://huggingface.co/SakanaAI/Evo-Nishikie-v1"
+		},
+		{
+			"slug": "evo-ukiyoe-v1",
+			"label": "Evo-Ukiyoe-v1",
+			"date": 1720687061,
+			"url": "https://huggingface.co/SakanaAI/Evo-Ukiyoe-v1"
+		},
+		{
+			"slug": "evosdxl-jp-v1",
+			"label": "EvoSDXL-JP-v1",
+			"date": 1710384405,
+			"url": "https://huggingface.co/SakanaAI/EvoSDXL-JP-v1"
+		},
+		{
+			"slug": "evollm-jp-v1",
+			"label": "EvoLLM-JP-v1",
+			"date": 1709712007,
+			"url": "https://huggingface.co/SakanaAI/EvoLLM-JP-v1-7B"
+		},
+		{
+			"slug": "evovlm-jp-v1-7b",
+			"label": "EvoVLM-JP-v1-7B",
+			"date": 1709532814,
+			"url": "https://huggingface.co/SakanaAI/EvoVLM-JP-v1-7B"
+		}
+	]
+}

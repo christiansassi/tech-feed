@@ -1,0 +1,67 @@
+{
+	"slug": "cognition",
+	"label": "Cognition",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "swe-2-1",
+			"label": "SWE-2.1",
+			"date": 1795536000,
+			"url": "https://cognition.com/blog/swe-2-1"
+		},
+		{
+			"slug": "swe-2-flash",
+			"label": "SWE-2 Flash",
+			"date": 1793815200,
+			"url": "https://cognition.com/blog/swe-2-flash"
+		},
+		{
+			"slug": "swe-2",
+			"label": "SWE-2",
+			"date": 1789059600,
+			"url": "https://cognition.com/blog/swe-2"
+		},
+		{
+			"slug": "swe-1-7",
+			"label": "SWE-1.7",
+			"date": 1783530120,
+			"url": "https://cognition.com/blog/swe-1-7"
+		},
+		{
+			"slug": "swe-check",
+			"label": "SWE-Check",
+			"date": 1776124800,
+			"url": "https://cognition.com/blog/swe-check-10x-faster"
+		},
+		{
+			"slug": "swe-1-6",
+			"label": "SWE-1.6",
+			"date": 1775520000,
+			"url": "https://cognition.com/blog/swe-1-6"
+		},
+		{
+			"slug": "swe-1-5",
+			"label": "SWE-1.5",
+			"date": 1761696000,
+			"url": "https://cognition.com/blog/swe-1-5"
+		},
+		{
+			"slug": "swe-grep",
+			"label": "SWE-grep",
+			"date": 1760572800,
+			"url": "https://cognition.com/blog/swe-grep"
+		},
+		{
+			"slug": "swe-grep-mini",
+			"label": "SWE-grep-mini",
+			"date": 1760572800,
+			"url": "https://cognition.com/blog/swe-grep"
+		},
+		{
+			"slug": "kevin-32b",
+			"label": "Kevin-32B",
+			"date": 1746489600,
+			"url": "https://cognition.com/blog/kevin-32b"
+		}
+	]
+}

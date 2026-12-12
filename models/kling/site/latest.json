@@ -1,0 +1,139 @@
+{
+	"slug": "kling",
+	"label": "Kling AI",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "handsonworld",
+			"label": "HandsOnWorld",
+			"date": 1795604951,
+			"url": "https://huggingface.co/KlingTeam/HandsOnWorld"
+		},
+		{
+			"slug": "pixelmoe",
+			"label": "PixelMoE",
+			"date": 1793180789,
+			"url": "https://huggingface.co/KlingTeam/PixelMoE"
+		},
+		{
+			"slug": "timeple",
+			"label": "TimePLE",
+			"date": 1786783538,
+			"url": "https://huggingface.co/KlingTeam/TimePLE"
+		},
+		{
+			"slug": "streamhoi",
+			"label": "StreamHOI",
+			"date": 1785398439,
+			"url": "https://huggingface.co/KlingTeam/StreamHOI"
+		},
+		{
+			"slug": "unityvideo",
+			"label": "UnityVideo",
+			"date": 1784050319,
+			"url": "https://huggingface.co/KlingTeam/UnityVideo"
+		},
+		{
+			"slug": "decmem",
+			"label": "DecMem",
+			"date": 1780295637,
+			"url": "https://huggingface.co/KlingTeam/DecMem"
+		},
+		{
+			"slug": "x-dub",
+			"label": "X-Dub",
+			"date": 1773847529,
+			"url": "https://huggingface.co/KlingTeam/X-Dub"
+		},
+		{
+			"slug": "shotstream",
+			"label": "ShotStream",
+			"date": 1773736756,
+			"url": "https://huggingface.co/KlingTeam/ShotStream"
+		},
+		{
+			"slug": "multishotmaster",
+			"label": "MultiShotMaster",
+			"date": 1770639928,
+			"url": "https://huggingface.co/KlingTeam/MultiShotMaster"
+		},
+		{
+			"slug": "stereopilot",
+			"label": "StereoPilot",
+			"date": 1765969769,
+			"url": "https://huggingface.co/KlingTeam/StereoPilot"
+		},
+		{
+			"slug": "memflow",
+			"label": "MemFlow",
+			"date": 1765721036,
+			"url": "https://huggingface.co/KlingTeam/MemFlow"
+		},
+		{
+			"slug": "svg-t2i",
+			"label": "SVG-T2I",
+			"date": 1765558827,
+			"url": "https://huggingface.co/KlingTeam/SVG-T2I"
+		},
+		{
+			"slug": "videmo",
+			"label": "VidEmo",
+			"date": 1764581936,
+			"url": "https://huggingface.co/KlingTeam/VidEmo-3B"
+		},
+		{
+			"slug": "vans",
+			"label": "VANS",
+			"date": 1763622453,
+			"url": "https://huggingface.co/KlingTeam/VANS"
+		},
+		{
+			"slug": "univideo",
+			"label": "UniVideo",
+			"date": 1760819419,
+			"url": "https://huggingface.co/KlingTeam/UniVideo"
+		},
+		{
+			"slug": "stylemaster",
+			"label": "StyleMaster",
+			"date": 1752664724,
+			"url": "https://huggingface.co/KlingTeam/StyleMaster"
+		},
+		{
+			"slug": "moda",
+			"label": "MODA",
+			"date": 1752146066,
+			"url": "https://huggingface.co/KlingTeam/MODA"
+		},
+		{
+			"slug": "robomaster",
+			"label": "RoboMaster",
+			"date": 1748842875,
+			"url": "https://huggingface.co/KlingTeam/RoboMaster"
+		},
+		{
+			"slug": "humanaesexpert",
+			"label": "HumanAesExpert",
+			"date": 1741600841,
+			"url": "https://huggingface.co/KlingTeam/HumanAesExpert-1B"
+		},
+		{
+			"slug": "videoreward",
+			"label": "VideoReward",
+			"date": 1739016362,
+			"url": "https://huggingface.co/KlingTeam/VideoReward"
+		},
+		{
+			"slug": "3dtrajmaster",
+			"label": "3DTrajMaster",
+			"date": 1736321627,
+			"url": "https://huggingface.co/KlingTeam/3DTrajMaster"
+		},
+		{
+			"slug": "liveportrait",
+			"label": "LivePortrait",
+			"date": 1720453176,
+			"url": "https://huggingface.co/KlingTeam/LivePortrait"
+		}
+	]
+}

@@ -1,0 +1,421 @@
+{
+	"slug": "ibm",
+	"label": "IBM",
+	"updated_at": 1796054467,
+	"models": [
+		{
+			"slug": "granite-docling-v2",
+			"label": "Granite Docling V2",
+			"date": 1796050800,
+			"url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work?utm_medium=rss&utm_source=rss"
+		},
+		{
+			"slug": "granite-vision-5-0-4b",
+			"label": "Granite Vision 5.0 4B",
+			"date": 1796050800,
+			"url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work?utm_medium=rss&utm_source=rss"
+		},
+		{
+			"slug": "granite-embedding-748m-vision-r2",
+			"label": "Granite Embedding 748M Vision R2",
+			"date": 1796050800,
+			"url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work?utm_medium=rss&utm_source=rss"
+		},
+		{
+			"slug": "granite-docling-v2-2b",
+			"label": "granite-docling-v2-2b",
+			"date": 1795442637,
+			"url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+		},
+		{
+			"slug": "granite-switch-4-1",
+			"label": "Granite Switch 4.1",
+			"date": 1792012992,
+			"url": "https://huggingface.co/ibm-granite/granite-switch-4.1-30b"
+		},
+		{
+			"slug": "granite-speech-5-0-2b",
+			"label": "granite-speech-5.0-2b",
+			"date": 1791389449,
+			"url": "https://huggingface.co/ibm-granite/granite-speech-5.0-2b"
+		},
+		{
+			"slug": "granite-4-1-llmon-preview",
+			"label": "Granite 4.1 LLMON Preview",
+			"date": 1790863145,
+			"url": "https://huggingface.co/ibm-granite/granite-4.1-3b-llmon-preview"
+		},
+		{
+			"slug": "granite-timeseries-ensemble-r1",
+			"label": "granite-timeseries-ensemble-r1",
+			"date": 1790182919,
+			"url": "https://huggingface.co/ibm-granite/granite-timeseries-ensemble-r1"
+		},
+		{
+			"slug": "granite-4-2",
+			"label": "Granite 4.2",
+			"date": 1786120003,
+			"url": "https://huggingface.co/ibm-granite/granite-4.2-3b"
+		},
+		{
+			"slug": "granite-timeseries-patchtst-fm-r2",
+			"label": "granite-timeseries-patchtst-fm-r2",
+			"date": 1786113146,
+			"url": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r2"
+		},
+		{
+			"slug": "granite-speech-5-0-470m-turboctc",
+			"label": "granite-speech-5.0-470m-turboctc",
+			"date": 1785852433,
+			"url": "https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc"
+		},
+		{
+			"slug": "granite-swash",
+			"label": "Granite Swash",
+			"date": 1782941343,
+			"url": "https://huggingface.co/ibm-granite/granite-swash-2b"
+		},
+		{
+			"slug": "granite-timeseries-ttm-r3",
+			"label": "granite-timeseries-ttm-r3",
+			"date": 1779369759,
+			"url": "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r3"
+		},
+		{
+			"slug": "granite-switch-4-1-preview",
+			"label": "Granite Switch 4.1 Preview",
+			"date": 1777642690,
+			"url": "https://huggingface.co/ibm-granite/granite-switch-4.1-3b-preview"
+		},
+		{
+			"slug": "granite-embedding-multilingual-r2",
+			"label": "Granite Embedding Multilingual R2",
+			"date": 1776698155,
+			"url": "https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2"
+		},
+		{
+			"slug": "granite-guardian-4-1-8b",
+			"label": "granite-guardian-4.1-8b",
+			"date": 1776347930,
+			"url": "https://huggingface.co/ibm-granite/granite-guardian-4.1-8b"
+		},
+		{
+			"slug": "granite-vision-4-1-4b",
+			"label": "granite-vision-4.1-4b",
+			"date": 1776347887,
+			"url": "https://huggingface.co/ibm-granite/granite-vision-4.1-4b"
+		},
+		{
+			"slug": "granite-speech-4-1-2b",
+			"label": "granite-speech-4.1-2b",
+			"date": 1776347659,
+			"url": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b"
+		},
+		{
+			"slug": "granite-4-1",
+			"label": "Granite 4.1",
+			"date": 1775481492,
+			"url": "https://huggingface.co/ibm-granite/granite-4.1-3b"
+		},
+		{
+			"slug": "granite-guardian-4-0-3b-toxicity-ja",
+			"label": "granite-guardian-4.0-3b-toxicity-ja",
+			"date": 1775480240,
+			"url": "https://huggingface.co/ibm-granite/granite-guardian-4.0-3b-toxicity-ja"
+		},
+		{
+			"slug": "granite-timeseries-patchtst-fm-r1",
+			"label": "granite-timeseries-patchtst-fm-r1",
+			"date": 1773257880,
+			"url": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst-fm-r1"
+		},
+		{
+			"slug": "granite-speech-4-1-2b-nar",
+			"label": "granite-speech-4.1-2b-nar",
+			"date": 1773145280,
+			"url": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b-nar"
+		},
+		{
+			"slug": "granite-4-0-3b-vision",
+			"label": "granite-4.0-3b-vision",
+			"date": 1772561008,
+			"url": "https://huggingface.co/ibm-granite/granite-4.0-3b-vision"
+		},
+		{
+			"slug": "granite-4-0-1b-speech",
+			"label": "granite-4.0-1b-speech",
+			"date": 1772231179,
+			"url": "https://huggingface.co/ibm-granite/granite-4.0-1b-speech"
+		},
+		{
+			"slug": "granite-vision-3-3-2b-chart2csv-preview",
+			"label": "granite-vision-3.3-2b-chart2csv-preview",
+			"date": 1769712488,
+			"url": "https://huggingface.co/ibm-granite/granite-vision-3.3-2b-chart2csv-preview"
+		},
+		{
+			"slug": "granite-3-3-8b-math-prm-v2",
+			"label": "granite-3.3-8b-math-prm-v2",
+			"date": 1767795059,
+			"url": "https://huggingface.co/ibm-granite/granite-3.3-8b-math-prm-v2"
+		},
+		{
+			"slug": "granite-guardian-3-2-8b-factuality-detection",
+			"label": "granite-guardian-3.2-8b-factuality-detection",
+			"date": 1762803058,
+			"url": "https://huggingface.co/ibm-granite/granite-guardian-3.2-8b-factuality-detection"
+		},
+		{
+			"slug": "granite-4-0",
+			"label": "Granite 4.0",
+			"date": 1758051974,
+			"url": "https://huggingface.co/ibm-granite/granite-4.0-h-micro"
+		},
+		{
+			"slug": "granite-geospatial-ocean",
+			"label": "granite-geospatial-ocean",
+			"date": 1758034589,
+			"url": "https://huggingface.co/ibm-granite/granite-geospatial-ocean"
+		},
+		{
+			"slug": "granite-timeseries-flowstate-r1",
+			"label": "granite-timeseries-flowstate-r1",
+			"date": 1757522715,
+			"url": "https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1"
+		},
+		{
+			"slug": "granite-embedding-reranker-english-r2",
+			"label": "granite-embedding-reranker-english-r2",
+			"date": 1754327832,
+			"url": "https://huggingface.co/ibm-granite/granite-embedding-reranker-english-r2"
+		},
+		{
+			"slug": "granite-embedding-english-r2",
+			"label": "Granite Embedding English R2",
+			"date": 1752784893,
+			"url": "https://huggingface.co/ibm-granite/granite-embedding-english-r2"
+		},
+		{
+			"slug": "granite-guardian-3-3-8b",
+			"label": "granite-guardian-3.3-8b",
+			"date": 1748976701,
+			"url": "https://huggingface.co/ibm-granite/granite-guardian-3.3-8b"
+		},
+		{
+			"slug": "granite-vision-3-3-2b",
+			"label": "granite-vision-3.3-2b",
+			"date": 1748976586,
+			"url": "https://huggingface.co/ibm-granite/granite-vision-3.3-2b"
+		},
+		{
+			"slug": "granite-timeseries-tspulse-r1",
+			"label": "granite-timeseries-tspulse-r1",
+			"date": 1748955606,
+			"url": "https://huggingface.co/ibm-granite/granite-timeseries-tspulse-r1"
+		},
+		{
+			"slug": "granite-docling-258m",
+			"label": "granite-docling-258M",
+			"date": 1747684391,
+			"url": "https://huggingface.co/ibm-granite/granite-docling-258M"
+		},
+		{
+			"slug": "granite-4-0-tiny-preview",
+			"label": "Granite 4.0 Tiny Preview",
+			"date": 1745986478,
+			"url": "https://huggingface.co/ibm-granite/granite-4.0-tiny-base-preview"
+		},
+		{
+			"slug": "granite-speech-3-3",
+			"label": "Granite Speech 3.3",
+			"date": 1744645391,
+			"url": "https://huggingface.co/ibm-granite/granite-speech-3.3-8b"
+		},
+		{
+			"slug": "granite-3-3",
+			"label": "Granite 3.3",
+			"date": 1744198835,
+			"url": "https://huggingface.co/ibm-granite/granite-3.3-2b-base"
+		},
+		{
+			"slug": "granite-speech-3-2-8b",
+			"label": "granite-speech-3.2-8b",
+			"date": 1743019458,
+			"url": "https://huggingface.co/ibm-granite/granite-speech-3.2-8b"
+		},
+		{
+			"slug": "gneissweb-7b",
+			"label": "GneissWeb.7B",
+			"date": 1740184582,
+			"url": "https://huggingface.co/ibm-granite/GneissWeb.7B_ablation_model_on_350B_FineWeb.seed1"
+		},
+		{
+			"slug": "granite-embedding-30m-sparse",
+			"label": "granite-embedding-30m-sparse",
+			"date": 1739832989,
+			"url": "https://huggingface.co/ibm-granite/granite-embedding-30m-sparse"
+		},
+		{
+			"slug": "granite-3-2",
+			"label": "Granite 3.2",
+			"date": 1739832755,
+			"url": "https://huggingface.co/ibm-granite/granite-3.2-2b-instruct"
+		},
+		{
+			"slug": "granite-vision-3-2-2b",
+			"label": "granite-vision-3.2-2b",
+			"date": 1739832624,
+			"url": "https://huggingface.co/ibm-granite/granite-vision-3.2-2b"
+		},
+		{
+			"slug": "gneissweb-classifiers",
+			"label": "GneissWeb Classifiers",
+			"date": 1739390818,
+			"url": "https://huggingface.co/ibm-granite/GneissWeb.Sci_classifier"
+		},
+		{
+			"slug": "gneissweb-quality-annotator",
+			"label": "GneissWeb.Quality_annotator",
+			"date": 1739390366,
+			"url": "https://huggingface.co/ibm-granite/GneissWeb.Quality_annotator"
+		},
+		{
+			"slug": "granite-3-2-8b-instruct-preview",
+			"label": "granite-3.2-8b-instruct-preview",
+			"date": 1738893559,
+			"url": "https://huggingface.co/ibm-granite/granite-3.2-8b-instruct-preview"
+		},
+		{
+			"slug": "granite-vision-3-1-2b-preview",
+			"label": "granite-vision-3.1-2b-preview",
+			"date": 1738019420,
+			"url": "https://huggingface.co/ibm-granite/granite-vision-3.1-2b-preview"
+		},
+		{
+			"slug": "granite-guardian-3-2",
+			"label": "Granite Guardian 3.2",
+			"date": 1737594501,
+			"url": "https://huggingface.co/ibm-granite/granite-guardian-3.2-5b"
+		},
+		{
+			"slug": "granite-guardian-3-1",
+			"label": "Granite Guardian 3.1",
+			"date": 1734445851,
+			"url": "https://huggingface.co/ibm-granite/granite-guardian-3.1-2b"
+		},
+		{
+			"slug": "granite-3-1",
+			"label": "Granite 3.1",
+			"date": 1733514949,
+			"url": "https://huggingface.co/ibm-granite/granite-3.1-8b-base"
+		},
+		{
+			"slug": "granite-embedding",
+			"label": "Granite Embedding",
+			"date": 1733344088,
+			"url": "https://huggingface.co/ibm-granite/granite-embedding-125m-english"
+		},
+		{
+			"slug": "granite-geospatial-uki",
+			"label": "Granite Geospatial UKI",
+			"date": 1733207576,
+			"url": "https://huggingface.co/ibm-granite/granite-geospatial-uki-flooddetection"
+		},
+		{
+			"slug": "granite-geospatial-land-surface-temperature",
+			"label": "granite-geospatial-land-surface-temperature",
+			"date": 1730795287,
+			"url": "https://huggingface.co/ibm-granite/granite-geospatial-land-surface-temperature"
+		},
+		{
+			"slug": "granite-geospatial-canopyheight",
+			"label": "granite-geospatial-canopyheight",
+			"date": 1730794998,
+			"url": "https://huggingface.co/ibm-granite/granite-geospatial-canopyheight"
+		},
+		{
+			"slug": "granite-guardian-3-0",
+			"label": "Granite Guardian 3.0",
+			"date": 1729014553,
+			"url": "https://huggingface.co/ibm-granite/granite-guardian-3.0-8b"
+		},
+		{
+			"slug": "granite-timeseries-ttm-r2",
+			"label": "granite-timeseries-ttm-r2",
+			"date": 1728384445,
+			"url": "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r2"
+		},
+		{
+			"slug": "granite-3-0",
+			"label": "Granite 3.0",
+			"date": 1727903231,
+			"url": "https://huggingface.co/ibm-granite/granite-3.0-2b-base"
+		},
+		{
+			"slug": "granite-geospatial-wxc-downscaling",
+			"label": "granite-geospatial-wxc-downscaling",
+			"date": 1726857709,
+			"url": "https://huggingface.co/ibm-granite/granite-geospatial-wxc-downscaling"
+		},
+		{
+			"slug": "granite-guardian-hap",
+			"label": "Granite Guardian HAP",
+			"date": 1725547060,
+			"url": "https://huggingface.co/ibm-granite/granite-guardian-hap-38m"
+		},
+		{
+			"slug": "granite-20b-code-r1-1",
+			"label": "Granite 20B Code R1.1",
+			"date": 1720555418,
+			"url": "https://huggingface.co/ibm-granite/granite-20b-code-base-r1.1"
+		},
+		{
+			"slug": "granite-20b-functioncalling",
+			"label": "granite-20b-functioncalling",
+			"date": 1720504961,
+			"url": "https://huggingface.co/ibm-granite/granite-20b-functioncalling"
+		},
+		{
+			"slug": "granite-code-128k",
+			"label": "Granite Code 128K",
+			"date": 1719624278,
+			"url": "https://huggingface.co/ibm-granite/granite-3b-code-base-128k"
+		},
+		{
+			"slug": "granite-geospatial-biomass",
+			"label": "granite-geospatial-biomass",
+			"date": 1719514094,
+			"url": "https://huggingface.co/ibm-granite/granite-geospatial-biomass"
+		},
+		{
+			"slug": "granite-code",
+			"label": "Granite Code",
+			"date": 1713685796,
+			"url": "https://huggingface.co/ibm-granite/granite-20b-code-base-8k"
+		},
+		{
+			"slug": "granite-7b",
+			"label": "Granite 7B",
+			"date": 1713544702,
+			"url": "https://huggingface.co/ibm-granite/granite-7b-base"
+		},
+		{
+			"slug": "granite-timeseries-ttm-r1",
+			"label": "granite-timeseries-ttm-r1",
+			"date": 1712287210,
+			"url": "https://huggingface.co/ibm-granite/granite-timeseries-ttm-r1"
+		},
+		{
+			"slug": "granite-timeseries-patchtst",
+			"label": "granite-timeseries-patchtst",
+			"date": 1705635094,
+			"url": "https://huggingface.co/ibm-granite/granite-timeseries-patchtst"
+		},
+		{
+			"slug": "granite-timeseries-patchtsmixer",
+			"label": "granite-timeseries-patchtsmixer",
+			"date": 1694783686,
+			"url": "https://huggingface.co/ibm-granite/granite-timeseries-patchtsmixer"
+		}
+	]
+}

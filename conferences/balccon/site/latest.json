@@ -1,0 +1,15 @@
+{
+	"slug": "balccon",
+	"label": "BalCCon",
+	"updated_at": 1795906870,
+	"edition": {
+		"start": 1821139200,
+		"end": 1821312000,
+		"place": "Novi Sad, Serbia",
+		"url": "https://balccon.org/",
+		"tickets": {
+			"status": "unknown",
+			"url": null
+		}
+	}
+}

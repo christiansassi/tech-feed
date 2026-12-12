@@ -1,0 +1,589 @@
+{
+	"slug": "nvidia",
+	"label": "NVIDIA",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "nemotron-3-5-rerank-1b",
+			"label": "Nemotron-3.5-Rerank-1B",
+			"date": 1794571559,
+			"url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-1B-BF16"
+		},
+		{
+			"slug": "nemotron-labs-sigma-distill",
+			"label": "Nemotron-Labs-Sigma-distill",
+			"date": 1794188032,
+			"url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2"
+		},
+		{
+			"slug": "nvidia-nemotron-labs-dory1-0-4b",
+			"label": "NVIDIA-Nemotron-Labs-Dory1.0-4B",
+			"date": 1792175129,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16"
+		},
+		{
+			"slug": "nvidia-nemotron-3-5-super-vl",
+			"label": "NVIDIA Nemotron 3.5 Super VL",
+			"date": 1792087260,
+			"url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-super-vl-powers-specialized-agents-with-multimodal-reasoning/"
+		},
+		{
+			"slug": "nemotron-3-5-rerank-8b",
+			"label": "Nemotron-3.5-Rerank-8B",
+			"date": 1792053762,
+			"url": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16"
+		},
+		{
+			"slug": "nvidia-nemotron-3-5-bolt-74b-a9b",
+			"label": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B",
+			"date": 1791549914,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16"
+		},
+		{
+			"slug": "nvidia-nemotron-3-5-transcribe-30b-a4b",
+			"label": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+			"date": 1791413421,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+		},
+		{
+			"slug": "nemotron-3-5-embed",
+			"label": "Nemotron-3.5-Embed",
+			"date": 1791369978,
+			"url": "https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16"
+		},
+		{
+			"slug": "nvidia-nemotron-3-5-bolt-e4b",
+			"label": "NVIDIA-Nemotron-3.5-Bolt-E4B",
+			"date": 1791174348,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+		},
+		{
+			"slug": "nemotron-labs-sigma",
+			"label": "Nemotron-Labs-Sigma",
+			"date": 1791166972,
+			"url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B"
+		},
+		{
+			"slug": "nemotron-labs-image-30b-a3b",
+			"label": "Nemotron-Labs-Image-30B-A3B",
+			"date": 1790284405,
+			"url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+		},
+		{
+			"slug": "nvidia-nemotronlabs-ai-for-media-sports-basketball",
+			"label": "NVIDIA-NemotronLabs-AI-for-Media-Sports-Basketball",
+			"date": 1789687997,
+			"url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Basketball"
+		},
+		{
+			"slug": "nemotron-3-5-parse",
+			"label": "Nemotron-3.5-Parse",
+			"date": 1788416969,
+			"url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse"
+		},
+		{
+			"slug": "nemotron-3-labs-ultra-math",
+			"label": "Nemotron-3-Labs-Ultra-Math",
+			"date": 1788376292,
+			"url": "https://huggingface.co/nvidia/Nemotron-3-Labs-Ultra-Math-SFT"
+		},
+		{
+			"slug": "nvidia-nemotronlabs-ai-for-media-sports-tennis",
+			"label": "NVIDIA-NemotronLabs-AI-for-Media-Sports-Tennis",
+			"date": 1788292711,
+			"url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Tennis"
+		},
+		{
+			"slug": "nemotron-3-diarization",
+			"label": "Nemotron-3-Diarization",
+			"date": 1788268617,
+			"url": "https://huggingface.co/nvidia/Nemotron-3-Diarization"
+		},
+		{
+			"slug": "nvidia-nemotronlabs-re-use-laughter",
+			"label": "NVIDIA-NemotronLabs-RE-USE-laughter",
+			"date": 1788248536,
+			"url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE-laughter"
+		},
+		{
+			"slug": "nemotron-labs-unified-asr-0-6b",
+			"label": "nemotron-labs-unified-asr-0.6b",
+			"date": 1787304400,
+			"url": "https://huggingface.co/nvidia/nemotron-labs-unified-asr-0.6b"
+		},
+		{
+			"slug": "nvidia-nemotron-labs-teacher",
+			"label": "NVIDIA-Nemotron-Labs-Teacher",
+			"date": 1786727268,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Teacher-STEM"
+		},
+		{
+			"slug": "nvidia-nemotron-3-5-lightning",
+			"label": "NVIDIA Nemotron 3.5 Lightning",
+			"date": 1786453267,
+			"url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-lightning-delivers-fast-accurate-specialized-task-execution-for-long-running-agents/"
+		},
+		{
+			"slug": "nvidia-nemotronlabs-voicechat-11b",
+			"label": "NVIDIA-NemotronLabs-VoiceChat-11B",
+			"date": 1785347208,
+			"url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B"
+		},
+		{
+			"slug": "nvidia-nemotronlabs-re-use",
+			"label": "NVIDIA-NemotronLabs-RE-USE",
+			"date": 1784724739,
+			"url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE"
+		},
+		{
+			"slug": "nemotron-3-embed",
+			"label": "Nemotron-3-Embed",
+			"date": 1784014338,
+			"url": "https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16"
+		},
+		{
+			"slug": "nemotron-labs-audex",
+			"label": "Nemotron-Labs-Audex",
+			"date": 1783354828,
+			"url": "https://huggingface.co/nvidia/Nemotron-Labs-Audex-30B-A3B"
+		},
+		{
+			"slug": "nvidia-nemotron-parse-2-0",
+			"label": "NVIDIA-Nemotron-Parse-2.0",
+			"date": 1782850490,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0"
+		},
+		{
+			"slug": "nvidia-nemotron-labs-3-puzzle-75b-a9b",
+			"label": "NVIDIA-Nemotron-Labs-3-Puzzle-75B-A9B",
+			"date": 1782315154,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-3-Puzzle-75B-A9B-BF16"
+		},
+		{
+			"slug": "nvidia-nemotron-3-ultra",
+			"label": "NVIDIA Nemotron 3 Ultra",
+			"date": 1780578169,
+			"url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-ultra-powers-faster-more-efficient-reasoning-for-long-running-agents/"
+		},
+		{
+			"slug": "nvidia-nemotron-3-ultra-550b-a55b-genrm",
+			"label": "NVIDIA-Nemotron-3-Ultra-550B-A55B-GenRM",
+			"date": 1779835365,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-GenRM"
+		},
+		{
+			"slug": "nemotron-3-5-content-safety",
+			"label": "Nemotron-3.5-Content-Safety",
+			"date": 1779416039,
+			"url": "https://huggingface.co/nvidia/Nemotron-3.5-Content-Safety"
+		},
+		{
+			"slug": "nemotron-3-5-asr-streaming-0-6b",
+			"label": "nemotron-3.5-asr-streaming-0.6b",
+			"date": 1778881945,
+			"url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b"
+		},
+		{
+			"slug": "nemotron-climb-proxy-models",
+			"label": "nemotron-climb-proxy-models",
+			"date": 1778874674,
+			"url": "https://huggingface.co/nvidia/nemotron-climb-proxy-models"
+		},
+		{
+			"slug": "nemotron-climb-fasttext-classifiers",
+			"label": "nemotron-climb-fasttext-classifiers",
+			"date": 1778534796,
+			"url": "https://huggingface.co/nvidia/nemotron-climb-fasttext-classifiers"
+		},
+		{
+			"slug": "nemotron-labs-diffusion-vlm-8b",
+			"label": "Nemotron-Labs-Diffusion-VLM-8B",
+			"date": 1778262340,
+			"url": "https://huggingface.co/nvidia/Nemotron-Labs-Diffusion-VLM-8B"
+		},
+		{
+			"slug": "nvidia-nemotron-3-nano-omni",
+			"label": "NVIDIA Nemotron 3 Nano Omni",
+			"date": 1777392072,
+			"url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-nano-omni-powers-multimodal-agent-reasoning-in-a-single-efficient-open-model/"
+		},
+		{
+			"slug": "nemotron-labs-diffusion-14b",
+			"label": "Nemotron-Labs-Diffusion-14B",
+			"date": 1776899168,
+			"url": "https://huggingface.co/nvidia/Nemotron-Labs-Diffusion-14B"
+		},
+		{
+			"slug": "nemotron-labs-twotower-30b-a3b",
+			"label": "Nemotron-Labs-TwoTower-30B-A3B",
+			"date": 1775869131,
+			"url": "https://huggingface.co/nvidia/Nemotron-Labs-TwoTower-30B-A3B-Base-BF16"
+		},
+		{
+			"slug": "nvidia-nemotron-labs-3-elastic-30b-a3b",
+			"label": "NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B",
+			"date": 1775079859,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-3-Elastic-30B-A3B-BF16"
+		},
+		{
+			"slug": "nemotron-ocr-v2",
+			"label": "nemotron-ocr-v2",
+			"date": 1775073429,
+			"url": "https://huggingface.co/nvidia/nemotron-ocr-v2"
+		},
+		{
+			"slug": "nemotron-cascade-2-30b-a3b",
+			"label": "Nemotron-Cascade-2-30B-A3B",
+			"date": 1773867461,
+			"url": "https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B"
+		},
+		{
+			"slug": "nemotron-3-super",
+			"label": "Nemotron 3 Super",
+			"date": 1773244800,
+			"url": "https://developer.nvidia.com/blog/introducing-nemotron-3-super-an-open-hybrid-mamba-transformer-moe-for-agentic-reasoning/"
+		},
+		{
+			"slug": "nvidia-nemotron-3-nano-4b",
+			"label": "NVIDIA-Nemotron-3-Nano-4B",
+			"date": 1772846615,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16"
+		},
+		{
+			"slug": "nemotron-3-content-safety",
+			"label": "Nemotron-3-Content-Safety",
+			"date": 1772818128,
+			"url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety"
+		},
+		{
+			"slug": "nvidia-nemotron-parse-v1-2",
+			"label": "NVIDIA-Nemotron-Parse-v1.2",
+			"date": 1771443817,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-v1.2"
+		},
+		{
+			"slug": "nemotron-terminal",
+			"label": "Nemotron-Terminal",
+			"date": 1771369659,
+			"url": "https://huggingface.co/nvidia/Nemotron-Terminal-8B"
+		},
+		{
+			"slug": "nemotron-labs-diffusion-3b",
+			"label": "Nemotron-Labs-Diffusion-3B",
+			"date": 1770247446,
+			"url": "https://huggingface.co/nvidia/Nemotron-Labs-Diffusion-3B-Base"
+		},
+		{
+			"slug": "nvidia-nemotron-nano-9b-v2-japanese",
+			"label": "NVIDIA-Nemotron-Nano-9B-v2-Japanese",
+			"date": 1770194939,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2-Japanese"
+		},
+		{
+			"slug": "nemotron-labs-diffusion-8b",
+			"label": "Nemotron-Labs-Diffusion-8B",
+			"date": 1768416983,
+			"url": "https://huggingface.co/nvidia/Nemotron-Labs-Diffusion-8B-Base"
+		},
+		{
+			"slug": "nemotron-colembed-vl-v2",
+			"label": "nemotron-colembed-vl-v2",
+			"date": 1768405790,
+			"url": "https://huggingface.co/nvidia/llama-nemotron-colembed-vl-3b-v2"
+		},
+		{
+			"slug": "nemotron-research-goosereason-4b-instruct",
+			"label": "Nemotron-Research-GooseReason-4B-Instruct",
+			"date": 1768355388,
+			"url": "https://huggingface.co/nvidia/Nemotron-Research-GooseReason-4B-Instruct"
+		},
+		{
+			"slug": "nemotron-speech-streaming-en-0-6b",
+			"label": "nemotron-speech-streaming-en-0.6b",
+			"date": 1765933658,
+			"url": "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b"
+		},
+		{
+			"slug": "nvidia-nemotron-3-nano",
+			"label": "NVIDIA Nemotron 3 Nano",
+			"date": 1765807200,
+			"url": "https://developer.nvidia.com/blog/inside-nvidia-nemotron-3-techniques-tools-and-data-that-make-it-efficient-and-accurate/"
+		},
+		{
+			"slug": "nemotron-cascade",
+			"label": "Nemotron-Cascade",
+			"date": 1765225307,
+			"url": "https://huggingface.co/nvidia/Nemotron-Cascade-8B-Thinking"
+		},
+		{
+			"slug": "llama-nemotron-rerank-vl-1b-v2",
+			"label": "llama-nemotron-rerank-vl-1b-v2",
+			"date": 1764874013,
+			"url": "https://huggingface.co/nvidia/llama-nemotron-rerank-vl-1b-v2"
+		},
+		{
+			"slug": "llama-nemotron-embed-vl-1b-v2",
+			"label": "llama-nemotron-embed-vl-1b-v2",
+			"date": 1764781668,
+			"url": "https://huggingface.co/nvidia/llama-nemotron-embed-vl-1b-v2"
+		},
+		{
+			"slug": "nemotron-content-safety-reasoning-4b",
+			"label": "Nemotron-Content-Safety-Reasoning-4B",
+			"date": 1764154819,
+			"url": "https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B"
+		},
+		{
+			"slug": "nemotron-orchestrator-8b",
+			"label": "Nemotron-Orchestrator-8B",
+			"date": 1764112982,
+			"url": "https://huggingface.co/nvidia/Nemotron-Orchestrator-8B"
+		},
+		{
+			"slug": "nvidia-nemotron-parse-v1-1",
+			"label": "NVIDIA-Nemotron-Parse-v1.1",
+			"date": 1763219754,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-v1.1"
+		},
+		{
+			"slug": "nemotron-elastic-12b",
+			"label": "Nemotron-Elastic-12B",
+			"date": 1762811226,
+			"url": "https://huggingface.co/nvidia/Nemotron-Elastic-12B"
+		},
+		{
+			"slug": "nemotron-flash-1b",
+			"label": "Nemotron-Flash-1B",
+			"date": 1762450599,
+			"url": "https://huggingface.co/nvidia/Nemotron-Flash-1B"
+		},
+		{
+			"slug": "nvidia-nemotron-nano-12b-v2-vl",
+			"label": "NVIDIA-Nemotron-Nano-12B-v2-VL",
+			"date": 1761672645,
+			"url": "https://developer.nvidia.com/blog/develop-specialized-ai-agents-with-new-nvidia-nemotron-vision-rag-and-guardrail-models/"
+		},
+		{
+			"slug": "nemotron-ocr-v1",
+			"label": "nemotron-ocr-v1",
+			"date": 1761086159,
+			"url": "https://huggingface.co/nvidia/nemotron-ocr-v1"
+		},
+		{
+			"slug": "nemotron-table-structure-v1",
+			"label": "nemotron-table-structure-v1",
+			"date": 1760710744,
+			"url": "https://huggingface.co/nvidia/nemotron-table-structure-v1"
+		},
+		{
+			"slug": "nemotron-graphic-elements-v1",
+			"label": "nemotron-graphic-elements-v1",
+			"date": 1760710716,
+			"url": "https://huggingface.co/nvidia/nemotron-graphic-elements-v1"
+		},
+		{
+			"slug": "llama-nemotron-rerank-1b-v2",
+			"label": "llama-nemotron-rerank-1b-v2",
+			"date": 1760656162,
+			"url": "https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2"
+		},
+		{
+			"slug": "llama-nemotron-embed-1b-v2",
+			"label": "llama-nemotron-embed-1b-v2",
+			"date": 1760654673,
+			"url": "https://huggingface.co/nvidia/llama-nemotron-embed-1b-v2"
+		},
+		{
+			"slug": "nemotron-page-elements-v3",
+			"label": "nemotron-page-elements-v3",
+			"date": 1760625456,
+			"url": "https://huggingface.co/nvidia/nemotron-page-elements-v3"
+		},
+		{
+			"slug": "nemotron-flash-3b-instruct",
+			"label": "Nemotron-Flash-3B-Instruct",
+			"date": 1760467497,
+			"url": "https://huggingface.co/nvidia/Nemotron-Flash-3B-Instruct"
+		},
+		{
+			"slug": "llama-embed-nemotron-8b",
+			"label": "llama-embed-nemotron-8b",
+			"date": 1759856715,
+			"url": "https://huggingface.co/nvidia/llama-embed-nemotron-8b"
+		},
+		{
+			"slug": "omni-embed-nemotron-3b",
+			"label": "omni-embed-nemotron-3b",
+			"date": 1759240794,
+			"url": "https://huggingface.co/nvidia/omni-embed-nemotron-3b"
+		},
+		{
+			"slug": "nvidia-nemotron-nano-v2",
+			"label": "NVIDIA-Nemotron-Nano-v2",
+			"date": 1755038612,
+			"url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2"
+		},
+		{
+			"slug": "dler-llama-nemotron-8b-merge-research",
+			"label": "DLER-Llama-Nemotron-8B-Merge-Research",
+			"date": 1754951168,
+			"url": "https://huggingface.co/nvidia/DLER-Llama-Nemotron-8B-Merge-Research"
+		},
+		{
+			"slug": "nvidia-llama-nemotron-super-v1-5",
+			"label": "NVIDIA Llama Nemotron Super v1.5",
+			"date": 1753823700,
+			"url": "https://developer.nvidia.com/blog/build-more-accurate-and-efficient-ai-agents-with-the-new-nvidia-llama-nemotron-super-v1-5/"
+		},
+		{
+			"slug": "openreasoning-nemotron",
+			"label": "OpenReasoning-Nemotron",
+			"date": 1752614878,
+			"url": "https://huggingface.co/nvidia/OpenReasoning-Nemotron-32B"
+		},
+		{
+			"slug": "acereason-nemotron-1-1-7b",
+			"label": "AceReason-Nemotron-1.1-7B",
+			"date": 1750115480,
+			"url": "https://huggingface.co/nvidia/AceReason-Nemotron-1.1-7B"
+		},
+		{
+			"slug": "opencodereasoning-nemotron-1-1",
+			"label": "OpenCodeReasoning-Nemotron-1.1",
+			"date": 1749744369,
+			"url": "https://huggingface.co/nvidia/OpenCodeReasoning-Nemotron-1.1-14B"
+		},
+		{
+			"slug": "nemotron-h-8b-reasoning-128k",
+			"label": "Nemotron-H-8B-Reasoning-128K",
+			"date": 1749136676,
+			"url": "https://huggingface.co/nvidia/Nemotron-H-8B-Reasoning-128K"
+		},
+		{
+			"slug": "nvidia-llama-nemotron-nano-vision-language-model",
+			"label": "NVIDIA Llama Nemotron Nano Vision Language Model",
+			"date": 1748986610,
+			"url": "https://developer.nvidia.com/blog/new-nvidia-llama-nemotron-nano-vision-language-model-tops-ocr-benchmark-for-accuracy/"
+		},
+		{
+			"slug": "llama-3-3-nemotron-super-49b-genrm",
+			"label": "Llama-3_3-Nemotron-Super-49B-GenRM",
+			"date": 1748399696,
+			"url": "https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-GenRM"
+		},
+		{
+			"slug": "nemotron-h-47b-reasoning-128k",
+			"label": "Nemotron-H-47B-Reasoning-128K",
+			"date": 1747950287,
+			"url": "https://huggingface.co/nvidia/Nemotron-H-47B-Reasoning-128K"
+		},
+		{
+			"slug": "acereason-nemotron",
+			"label": "AceReason-Nemotron",
+			"date": 1747784447,
+			"url": "https://huggingface.co/nvidia/AceReason-Nemotron-14B"
+		},
+		{
+			"slug": "nemotron-flash-3b",
+			"label": "Nemotron-Flash-3B",
+			"date": 1747781308,
+			"url": "https://huggingface.co/nvidia/Nemotron-Flash-3B"
+		},
+		{
+			"slug": "opencodereasoning-nemotron-32b-ioi",
+			"label": "OpenCodeReasoning-Nemotron-32B-IOI",
+			"date": 1746635567,
+			"url": "https://huggingface.co/nvidia/OpenCodeReasoning-Nemotron-32B-IOI"
+		},
+		{
+			"slug": "llama-3-1-nemotron-nano-4b-v1-1",
+			"label": "Llama-3.1-Nemotron-Nano-4B-v1.1",
+			"date": 1746294223,
+			"url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1"
+		},
+		{
+			"slug": "acemath-rl-nemotron-7b",
+			"label": "AceMath-RL-Nemotron-7B",
+			"date": 1745358103,
+			"url": "https://huggingface.co/nvidia/AceMath-RL-Nemotron-7B"
+		},
+		{
+			"slug": "openmath-nemotron",
+			"label": "OpenMath-Nemotron",
+			"date": 1745344078,
+			"url": "https://huggingface.co/nvidia/OpenMath-Nemotron-1.5B"
+		},
+		{
+			"slug": "nemotron-h-4b-instruct-128k",
+			"label": "Nemotron-H-4B-Instruct-128K",
+			"date": 1744745042,
+			"url": "https://huggingface.co/nvidia/Nemotron-H-4B-Instruct-128K"
+		},
+		{
+			"slug": "opencodereasoning-nemotron",
+			"label": "OpenCodeReasoning-Nemotron",
+			"date": 1744678956,
+			"url": "https://huggingface.co/nvidia/OpenCodeReasoning-Nemotron-7B"
+		},
+		{
+			"slug": "llama-3-1-nemotron-ultra-253b-v1",
+			"label": "Llama-3_1-Nemotron-Ultra-253B-v1",
+			"date": 1744149900,
+			"url": "https://developer.nvidia.com/blog/build-enterprise-ai-agents-with-advanced-open-nvidia-llama-nemotron-reasoning-models/"
+		},
+		{
+			"slug": "llama-3-3-nemotron-super-49b-v1",
+			"label": "Llama-3_3-Nemotron-Super-49B-v1",
+			"date": 1744149900,
+			"url": "https://developer.nvidia.com/blog/build-enterprise-ai-agents-with-advanced-open-nvidia-llama-nemotron-reasoning-models/"
+		},
+		{
+			"slug": "llama-3-1-nemotron-nano-8b-v1",
+			"label": "Llama-3.1-Nemotron-Nano-8B-v1",
+			"date": 1744149900,
+			"url": "https://developer.nvidia.com/blog/build-enterprise-ai-agents-with-advanced-open-nvidia-llama-nemotron-reasoning-models/"
+		},
+		{
+			"slug": "nemotron-h",
+			"label": "Nemotron-H",
+			"date": 1742427436,
+			"url": "https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K"
+		},
+		{
+			"slug": "nemocurator-fineweb-nemotron-4-edu-classifier",
+			"label": "nemocurator-fineweb-nemotron-4-edu-classifier",
+			"date": 1738952983,
+			"url": "https://huggingface.co/nvidia/nemocurator-fineweb-nemotron-4-edu-classifier"
+		},
+		{
+			"slug": "nemotron-4-mini-hindi-4b",
+			"label": "Nemotron-4-Mini-Hindi-4B",
+			"date": 1729581544,
+			"url": "https://huggingface.co/nvidia/Nemotron-4-Mini-Hindi-4B-Base"
+		},
+		{
+			"slug": "llama-3-1-nemotron-51b-instruct",
+			"label": "Llama-3_1-Nemotron-51B-Instruct",
+			"date": 1726989899,
+			"url": "https://huggingface.co/nvidia/Llama-3_1-Nemotron-51B-Instruct"
+		},
+		{
+			"slug": "nemotron-mini-4b-instruct",
+			"label": "Nemotron-Mini-4B-Instruct",
+			"date": 1725984576,
+			"url": "https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct"
+		},
+		{
+			"slug": "nemotron-4-340b",
+			"label": "Nemotron-4-340B",
+			"date": 1718298097,
+			"url": "https://huggingface.co/nvidia/Nemotron-4-340B-Instruct"
+		},
+		{
+			"slug": "nemotron-3-8b",
+			"label": "nemotron-3-8b",
+			"date": 1699983170,
+			"url": "https://huggingface.co/nvidia/nemotron-3-8b-base-4k"
+		}
+	]
+}

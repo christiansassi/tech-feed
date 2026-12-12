@@ -1,0 +1,199 @@
+{
+	"slug": "stepfun",
+	"label": "StepFun",
+	"updated_at": 1796281218,
+	"models": [
+		{
+			"slug": "step-5",
+			"label": "Step 5",
+			"date": 1796083200,
+			"url": "https://www.stepfun.com/news/step-5"
+		},
+		{
+			"slug": "step-5-preview",
+			"label": "Step 5 Preview",
+			"date": 1789862400,
+			"url": "https://www.stepfun.com/news/step-5-preview"
+		},
+		{
+			"slug": "stepaudio-3",
+			"label": "StepAudio 3",
+			"date": 1789430400,
+			"url": "https://www.stepfun.com/news/stepaudio-3"
+		},
+		{
+			"slug": "step-edge",
+			"label": "Step Edge",
+			"date": 1783814400,
+			"url": "https://www.stepfun.com/news/step-edge"
+		},
+		{
+			"slug": "step-3-7-flash",
+			"label": "Step 3.7 Flash",
+			"date": 1780012800,
+			"url": "https://www.stepfun.com/news/step-3-7-flash"
+		},
+		{
+			"slug": "stepaudio-2-5-realtime",
+			"label": "StepAudio 2.5 Realtime",
+			"date": 1778198400,
+			"url": "https://www.stepfun.com/news/stepaudio-2-5-realtime"
+		},
+		{
+			"slug": "step-image-edit-2",
+			"label": "Step Image Edit 2",
+			"date": 1777420800,
+			"url": "https://www.stepfun.com/news/step-image-edit-2"
+		},
+		{
+			"slug": "stepaudio-2-5-asr",
+			"label": "StepAudio 2.5 ASR",
+			"date": 1776988800,
+			"url": "https://www.stepfun.com/news/stepaudio-2-5-asr"
+		},
+		{
+			"slug": "stepaudio-2-5-tts",
+			"label": "StepAudio 2.5 TTS",
+			"date": 1776297600,
+			"url": "https://www.stepfun.com/news/stepaudio-2-5-tts"
+		},
+		{
+			"slug": "step-3-5-flash",
+			"label": "Step 3.5 Flash",
+			"date": 1769990400,
+			"url": "https://www.stepfun.com/news/step-3-5-flash-launch"
+		},
+		{
+			"slug": "step-audio-r1-1",
+			"label": "Step-Audio-R1.1",
+			"date": 1768435200,
+			"url": "https://www.stepfun.com/news/audio-r1-1-global-first"
+		},
+		{
+			"slug": "step3-vl-10b",
+			"label": "Step3-VL-10B",
+			"date": 1768290922,
+			"url": "https://huggingface.co/stepfun-ai/Step3-VL-10B"
+		},
+		{
+			"slug": "nextstep-1-1",
+			"label": "NextStep-1.1",
+			"date": 1766503613,
+			"url": "https://huggingface.co/stepfun-ai/NextStep-1.1"
+		},
+		{
+			"slug": "rlvr-8b-0926",
+			"label": "RLVR-8B-0926",
+			"date": 1765266937,
+			"url": "https://huggingface.co/stepfun-ai/RLVR-8B-0926"
+		},
+		{
+			"slug": "pacore-8b",
+			"label": "PaCoRe-8B",
+			"date": 1765263158,
+			"url": "https://huggingface.co/stepfun-ai/PaCoRe-8B"
+		},
+		{
+			"slug": "gelab-zero-4b-preview",
+			"label": "GELab-Zero-4B-preview",
+			"date": 1764342026,
+			"url": "https://huggingface.co/stepfun-ai/GELab-Zero-4B-preview"
+		},
+		{
+			"slug": "step-audio-r1",
+			"label": "Step-Audio-R1",
+			"date": 1763473762,
+			"url": "https://huggingface.co/stepfun-ai/Step-Audio-R1"
+		},
+		{
+			"slug": "step-audio-editx",
+			"label": "Step-Audio-EditX",
+			"date": 1761738799,
+			"url": "https://huggingface.co/stepfun-ai/Step-Audio-EditX"
+		},
+		{
+			"slug": "step-audio-2-mini-think",
+			"label": "Step-Audio-2-mini-Think",
+			"date": 1757577598,
+			"url": "https://huggingface.co/stepfun-ai/Step-Audio-2-mini-Think"
+		},
+		{
+			"slug": "step1x-edit-v1p2",
+			"label": "Step1X-Edit-v1p2",
+			"date": 1757249147,
+			"url": "https://huggingface.co/stepfun-ai/Step1X-Edit-v1p2-preview"
+		},
+		{
+			"slug": "step-audio-2-mini",
+			"label": "Step-Audio-2-mini",
+			"date": 1756364841,
+			"url": "https://huggingface.co/stepfun-ai/Step-Audio-2-mini-Base"
+		},
+		{
+			"slug": "stepfun-formalizer",
+			"label": "StepFun-Formalizer",
+			"date": 1755570437,
+			"url": "https://huggingface.co/stepfun-ai/StepFun-Formalizer-7B"
+		},
+		{
+			"slug": "stepfun-prover-preview",
+			"label": "StepFun-Prover-Preview",
+			"date": 1755072619,
+			"url": "https://huggingface.co/stepfun-ai/StepFun-Prover-Preview-7B"
+		},
+		{
+			"slug": "nextstep-1-large",
+			"label": "NextStep-1-Large",
+			"date": 1754967451,
+			"url": "https://huggingface.co/stepfun-ai/NextStep-1-Large-Edit"
+		},
+		{
+			"slug": "step3",
+			"label": "Step3",
+			"date": 1753700853,
+			"url": "https://huggingface.co/stepfun-ai/step3"
+		},
+		{
+			"slug": "step-audio-aqaa",
+			"label": "Step-Audio-AQAA",
+			"date": 1749643771,
+			"url": "https://huggingface.co/stepfun-ai/Step-Audio-AQAA"
+		},
+		{
+			"slug": "step1x-3d",
+			"label": "Step1X-3D",
+			"date": 1746976800,
+			"url": "https://huggingface.co/stepfun-ai/Step1X-3D"
+		},
+		{
+			"slug": "step1x-edit",
+			"label": "Step1X-Edit",
+			"date": 1745386935,
+			"url": "https://huggingface.co/stepfun-ai/Step1X-Edit"
+		},
+		{
+			"slug": "step-video-ti2v",
+			"label": "Step-Video-TI2V",
+			"date": 1741852996,
+			"url": "https://huggingface.co/stepfun-ai/stepvideo-ti2v"
+		},
+		{
+			"slug": "step-audio",
+			"label": "Step-Audio",
+			"date": 1739458082,
+			"url": "https://huggingface.co/stepfun-ai/Step-Audio-Chat"
+		},
+		{
+			"slug": "step-video-t2v",
+			"label": "Step-Video-T2V",
+			"date": 1739340603,
+			"url": "https://huggingface.co/stepfun-ai/stepvideo-t2v-turbo"
+		},
+		{
+			"slug": "got-ocr2-0",
+			"label": "GOT-OCR2.0",
+			"date": 1726156948,
+			"url": "https://huggingface.co/stepfun-ai/GOT-OCR2_0"
+		}
+	]
+}

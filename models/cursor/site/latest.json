@@ -1,0 +1,13 @@
+{
+	"slug": "cursor",
+	"label": "Cursor",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "composer-2-5",
+			"label": "Composer 2.5",
+			"date": 1779062400,
+			"url": "https://cursor.com/changelog/composer-2-5"
+		}
+	]
+}

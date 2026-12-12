@@ -1,0 +1,601 @@
+{
+	"slug": "antgroup",
+	"label": "Ant Group",
+	"updated_at": 1796666477,
+	"models": [
+		{
+			"slug": "ling-3-2-flash",
+			"label": "Ling-3.2-flash",
+			"date": 1796612130,
+			"url": "https://huggingface.co/inclusionAI/Ling-3.2-flash"
+		},
+		{
+			"slug": "lemondecider-4b-preview",
+			"label": "LemonDecider-4B-preview",
+			"date": 1796293084,
+			"url": "https://huggingface.co/inclusionAI/LemonDecider-4B-preview"
+		},
+		{
+			"slug": "singvl-s1-27b",
+			"label": "SingVL_S1_27B",
+			"date": 1796092556,
+			"url": "https://huggingface.co/inclusionAI/SingVL_S1_27B"
+		},
+		{
+			"slug": "skill-venus-embedding-0-6b",
+			"label": "Skill-Venus-Embedding-0.6B",
+			"date": 1795698725,
+			"url": "https://huggingface.co/inclusionAI/Skill-Venus-Embedding-0.6B"
+		},
+		{
+			"slug": "ming-image-0-2-design",
+			"label": "Ming-Image-0.2-Design",
+			"date": 1795579364,
+			"url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design"
+		},
+		{
+			"slug": "ling-3-2-air",
+			"label": "Ling-3.2-air",
+			"date": 1795406112,
+			"url": "https://huggingface.co/inclusionAI/Ling-3.2-air"
+		},
+		{
+			"slug": "lingsante-pulse-1-0",
+			"label": "LingSante-Pulse-1.0",
+			"date": 1795163975,
+			"url": "https://huggingface.co/inclusionAI/LingSante-Pulse-1.0"
+		},
+		{
+			"slug": "lingsante-3-1-air-vl",
+			"label": "LingSante-3.1-air-VL",
+			"date": 1795062666,
+			"url": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL"
+		},
+		{
+			"slug": "lingsante-3-1",
+			"label": "LingSante-3.1",
+			"date": 1795062630,
+			"url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash"
+		},
+		{
+			"slug": "lingsante-3-1-flash",
+			"label": "LingSante-3.1-flash",
+			"date": 1795062630,
+			"url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash"
+		},
+		{
+			"slug": "invoker-render-1-0",
+			"label": "invoker-render-1.0",
+			"date": 1794813851,
+			"url": "https://huggingface.co/inclusionAI/invoker-render-1.0"
+		},
+		{
+			"slug": "duo-1-0",
+			"label": "Duo-1.0",
+			"date": 1794465147,
+			"url": "https://huggingface.co/inclusionAI/Duo-1.0-distill"
+		},
+		{
+			"slug": "duo-1-2-causal-base",
+			"label": "Duo-1.2-causal-base",
+			"date": 1794465046,
+			"url": "https://huggingface.co/inclusionAI/Duo-1.2-causal-base"
+		},
+		{
+			"slug": "singvl-s1-4b",
+			"label": "SingVL_S1_4B",
+			"date": 1794369531,
+			"url": "https://huggingface.co/inclusionAI/SingVL_S1_4B"
+		},
+		{
+			"slug": "zoomgain",
+			"label": "ZoomGain",
+			"date": 1794310695,
+			"url": "https://huggingface.co/inclusionAI/ZoomGain-4B"
+		},
+		{
+			"slug": "ling-3-1-flash-1019",
+			"label": "Ling-3.1-flash-1019",
+			"date": 1793080011,
+			"url": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019"
+		},
+		{
+			"slug": "lbs-27b",
+			"label": "LBS-27B",
+			"date": 1792993012,
+			"url": "https://huggingface.co/inclusionAI/LBS-27B"
+		},
+		{
+			"slug": "ling-3-0-flash-sante",
+			"label": "Ling-3.0-flash-Sante",
+			"date": 1792431004,
+			"url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante"
+		},
+		{
+			"slug": "zwz2",
+			"label": "ZwZ2",
+			"date": 1792044666,
+			"url": "https://huggingface.co/inclusionAI/ZwZ2-4B"
+		},
+		{
+			"slug": "ling-3-0-ubtree",
+			"label": "Ling-3.0-UBTree",
+			"date": 1791974341,
+			"url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-UBTree"
+		},
+		{
+			"slug": "ming-3-0-asr-tiny",
+			"label": "Ming-3.0-asr-tiny",
+			"date": 1791970029,
+			"url": "https://huggingface.co/inclusionAI/Ming-3.0-asr-tiny"
+		},
+		{
+			"slug": "ling-3-1-flash",
+			"label": "Ling-3.1-flash",
+			"date": 1791890201,
+			"url": "https://huggingface.co/inclusionAI/Ling-3.1-flash"
+		},
+		{
+			"slug": "lemondecider",
+			"label": "LemonDecider",
+			"date": 1791174432,
+			"url": "https://huggingface.co/inclusionAI/LemonDecider"
+		},
+		{
+			"slug": "ming-3-0-tts",
+			"label": "Ming-3.0-tts",
+			"date": 1790081188,
+			"url": "https://huggingface.co/inclusionAI/Ming-3.0-tts-tiny"
+		},
+		{
+			"slug": "ming-image-0-1-design",
+			"label": "Ming-Image-0.1-Design",
+			"date": 1789629451,
+			"url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design"
+		},
+		{
+			"slug": "realtime-venus",
+			"label": "Realtime-Venus",
+			"date": 1789545748,
+			"url": "https://huggingface.co/inclusionAI/Realtime-Venus"
+		},
+		{
+			"slug": "llada-ui",
+			"label": "LLaDA-UI",
+			"date": 1788671295,
+			"url": "https://huggingface.co/inclusionAI/LLaDA-UI"
+		},
+		{
+			"slug": "llada2-2-mini",
+			"label": "LLaDA2.2-mini",
+			"date": 1788585379,
+			"url": "https://huggingface.co/inclusionAI/LLaDA2.2-mini"
+		},
+		{
+			"slug": "ling-3-0-flash-vl",
+			"label": "Ling-3.0-flash-VL",
+			"date": 1788535477,
+			"url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL"
+		},
+		{
+			"slug": "ming-3-0-audio",
+			"label": "Ming-3.0-audio",
+			"date": 1788435927,
+			"url": "https://huggingface.co/inclusionAI/Ming-3.0-audio-tiny"
+		},
+		{
+			"slug": "ling-3-0-flash-fin",
+			"label": "Ling-3.0-flash-Fin",
+			"date": 1788415793,
+			"url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin"
+		},
+		{
+			"slug": "llada-image",
+			"label": "LLaDA-Image",
+			"date": 1787883505,
+			"url": "https://huggingface.co/inclusionAI/LLaDA-Image"
+		},
+		{
+			"slug": "ui-venus-2-9b",
+			"label": "UI-Venus-2-9B",
+			"date": 1787755923,
+			"url": "https://huggingface.co/inclusionAI/UI-Venus-2-9B"
+		},
+		{
+			"slug": "armorocr",
+			"label": "ArmorOCR",
+			"date": 1787223271,
+			"url": "https://huggingface.co/inclusionAI/ArmorOCR"
+		},
+		{
+			"slug": "ling-3-0",
+			"label": "Ling-3.0",
+			"date": 1785687281,
+			"url": "https://huggingface.co/inclusionAI/Ling-3.0-flash"
+		},
+		{
+			"slug": "llada2-2-flash",
+			"label": "LLaDA2.2-flash",
+			"date": 1784173305,
+			"url": "https://huggingface.co/inclusionAI/LLaDA2.2-flash"
+		},
+		{
+			"slug": "singguard-nsfa",
+			"label": "SingGuard-NSFA",
+			"date": 1783675727,
+			"url": "https://huggingface.co/inclusionAI/SingGuard-NSFA-0.8B"
+		},
+		{
+			"slug": "singguard-0-8b",
+			"label": "SingGuard-0.8b",
+			"date": 1782265417,
+			"url": "https://huggingface.co/inclusionAI/SingGuard-0.8b"
+		},
+		{
+			"slug": "vista",
+			"label": "VISTA",
+			"date": 1781254781,
+			"url": "https://huggingface.co/inclusionAI/VISTA-4B"
+		},
+		{
+			"slug": "singguard",
+			"label": "SingGuard",
+			"date": 1779706105,
+			"url": "https://huggingface.co/inclusionAI/SingGuard-2b"
+		},
+		{
+			"slug": "argenseg-8b",
+			"label": "ARGenSeg-8B",
+			"date": 1778812432,
+			"url": "https://huggingface.co/inclusionAI/ARGenSeg-8B"
+		},
+		{
+			"slug": "ring-2-6-1t",
+			"label": "Ring-2.6-1T",
+			"date": 1778746202,
+			"url": "https://huggingface.co/inclusionAI/Ring-2.6-1T"
+		},
+		{
+			"slug": "ling-2-6",
+			"label": "Ling-2.6",
+			"date": 1777346876,
+			"url": "https://huggingface.co/inclusionAI/Ling-2.6-flash"
+		},
+		{
+			"slug": "llada2-0-uni",
+			"label": "LLaDA2.0-Uni",
+			"date": 1776877847,
+			"url": "https://huggingface.co/inclusionAI/LLaDA2.0-Uni"
+		},
+		{
+			"slug": "dr-venus-4b",
+			"label": "DR-Venus-4B",
+			"date": 1776756573,
+			"url": "https://huggingface.co/inclusionAI/DR-Venus-4B-SFT"
+		},
+		{
+			"slug": "tc-ae",
+			"label": "TC-AE",
+			"date": 1775628361,
+			"url": "https://huggingface.co/inclusionAI/TC-AE"
+		},
+		{
+			"slug": "zwz-2b",
+			"label": "ZwZ-2B",
+			"date": 1772612743,
+			"url": "https://huggingface.co/inclusionAI/ZwZ-2B"
+		},
+		{
+			"slug": "ming-omni-tts",
+			"label": "Ming-Omni-TTS",
+			"date": 1772582400,
+			"url": "https://www.inclusion-ai.org/blog/ming-omni-tts"
+		},
+		{
+			"slug": "areal-sea-235b-a22b",
+			"label": "AReaL-SEA-235B-A22B",
+			"date": 1772358964,
+			"url": "https://huggingface.co/inclusionAI/AReaL-SEA-235B-A22B"
+		},
+		{
+			"slug": "ling-2-5-1t",
+			"label": "Ling-2.5-1T",
+			"date": 1771055322,
+			"url": "https://huggingface.co/inclusionAI/Ling-2.5-1T"
+		},
+		{
+			"slug": "zwz",
+			"label": "ZwZ",
+			"date": 1770886354,
+			"url": "https://huggingface.co/inclusionAI/ZwZ-8B"
+		},
+		{
+			"slug": "ring-2-5-1t",
+			"label": "Ring-2.5-1T",
+			"date": 1770727540,
+			"url": "https://huggingface.co/inclusionAI/Ring-2.5-1T"
+		},
+		{
+			"slug": "ming-flash-omni-2-0",
+			"label": "Ming-flash-omni-2.0",
+			"date": 1770706635,
+			"url": "https://huggingface.co/inclusionAI/Ming-flash-omni-2.0"
+		},
+		{
+			"slug": "ui-venus-1-5",
+			"label": "UI-Venus-1.5",
+			"date": 1770623182,
+			"url": "https://huggingface.co/inclusionAI/UI-Venus-1.5-2B"
+		},
+		{
+			"slug": "llada2-1",
+			"label": "LLaDA2.1",
+			"date": 1770622027,
+			"url": "https://huggingface.co/inclusionAI/LLaDA2.1-mini"
+		},
+		{
+			"slug": "llada2-0-cap",
+			"label": "LLaDA2.0-CAP",
+			"date": 1765369256,
+			"url": "https://huggingface.co/inclusionAI/LLaDA2.0-flash-CAP"
+		},
+		{
+			"slug": "audiomcq",
+			"label": "AudioMCQ",
+			"date": 1763133936,
+			"url": "https://huggingface.co/inclusionAI/AudioMCQ-Mixed-To-Strong"
+		},
+		{
+			"slug": "llada-moe-7b-a1b-instruct-td",
+			"label": "LLaDA-MoE-7B-A1B-Instruct-TD",
+			"date": 1761638222,
+			"url": "https://huggingface.co/inclusionAI/LLaDA-MoE-7B-A1B-Instruct-TD"
+		},
+		{
+			"slug": "ming-flash-omni-preview",
+			"label": "Ming-flash-omni-Preview",
+			"date": 1761609600,
+			"url": "https://www.inclusion-ai.org/blog/ming-flash-omni-preview"
+		},
+		{
+			"slug": "twinflow",
+			"label": "TwinFlow",
+			"date": 1761290370,
+			"url": "https://huggingface.co/inclusionAI/TwinFlow"
+		},
+		{
+			"slug": "ming-videomar",
+			"label": "Ming-VideoMAR",
+			"date": 1761123646,
+			"url": "https://huggingface.co/inclusionAI/Ming-VideoMAR"
+		},
+		{
+			"slug": "ring-flash-linear-2-0-128k",
+			"label": "Ring-flash-linear-2.0-128k",
+			"date": 1761015429,
+			"url": "https://huggingface.co/inclusionAI/Ring-flash-linear-2.0-128k"
+		},
+		{
+			"slug": "llada2-0",
+			"label": "LLaDA2.0",
+			"date": 1760686584,
+			"url": "https://huggingface.co/inclusionAI/LLaDA2.0-mini-preview"
+		},
+		{
+			"slug": "ring-mini-sparse-2-0-exp",
+			"label": "Ring-mini-sparse-2.0-exp",
+			"date": 1760432343,
+			"url": "https://huggingface.co/inclusionAI/Ring-mini-sparse-2.0-exp"
+		},
+		{
+			"slug": "ring-1t",
+			"label": "Ring-1T",
+			"date": 1760114344,
+			"url": "https://huggingface.co/inclusionAI/Ring-1T"
+		},
+		{
+			"slug": "v2p-7b",
+			"label": "V2P-7B",
+			"date": 1760098397,
+			"url": "https://huggingface.co/inclusionAI/V2P-7B"
+		},
+		{
+			"slug": "ling-1t",
+			"label": "Ling-1T",
+			"date": 1759412515,
+			"url": "https://huggingface.co/inclusionAI/Ling-1T"
+		},
+		{
+			"slug": "ming-uniaudio",
+			"label": "Ming-UniAudio",
+			"date": 1759276800,
+			"url": "https://www.inclusion-ai.org/blog/ming-uniaudio"
+		},
+		{
+			"slug": "ming-univision",
+			"label": "Ming-UniVision",
+			"date": 1759276800,
+			"url": "https://www.inclusion-ai.org/blog/mingtok"
+		},
+		{
+			"slug": "ring-linear-2-0",
+			"label": "Ring-linear-2.0",
+			"date": 1758704912,
+			"url": "https://huggingface.co/inclusionAI/Ring-mini-linear-2.0"
+		},
+		{
+			"slug": "ring-flash-2-0",
+			"label": "Ring-flash-2.0",
+			"date": 1758265896,
+			"url": "https://huggingface.co/inclusionAI/Ring-flash-2.0"
+		},
+		{
+			"slug": "ling-flash-2-0",
+			"label": "Ling-flash-2.0",
+			"date": 1758076831,
+			"url": "https://huggingface.co/inclusionAI/Ling-flash-2.0"
+		},
+		{
+			"slug": "llada-moe-7b-a1b",
+			"label": "LLaDA-MoE-7B-A1B",
+			"date": 1757495572,
+			"url": "https://huggingface.co/inclusionAI/LLaDA-MoE-7B-A1B-Base"
+		},
+		{
+			"slug": "ring-mini-2-0",
+			"label": "Ring-mini-2.0",
+			"date": 1757342703,
+			"url": "https://huggingface.co/inclusionAI/Ring-mini-2.0"
+		},
+		{
+			"slug": "ling-mini-2-0",
+			"label": "Ling-mini-2.0",
+			"date": 1757339024,
+			"url": "https://huggingface.co/inclusionAI/Ling-mini-2.0"
+		},
+		{
+			"slug": "rubicon-preview",
+			"label": "Rubicon-Preview",
+			"date": 1755501314,
+			"url": "https://huggingface.co/inclusionAI/Rubicon-Preview"
+		},
+		{
+			"slug": "grovemoe",
+			"label": "GroveMoE",
+			"date": 1755494931,
+			"url": "https://huggingface.co/inclusionAI/GroveMoE-Inst"
+		},
+		{
+			"slug": "gui-g2",
+			"label": "GUI-G2",
+			"date": 1755264620,
+			"url": "https://huggingface.co/inclusionAI/GUI-G2-3B"
+		},
+		{
+			"slug": "ui-venus",
+			"label": "UI-Venus",
+			"date": 1755263444,
+			"url": "https://huggingface.co/inclusionAI/UI-Venus-Ground-7B"
+		},
+		{
+			"slug": "ling-lite-1-5-2507",
+			"label": "Ling-lite-1.5-2507",
+			"date": 1754640473,
+			"url": "https://huggingface.co/inclusionAI/Ling-lite-1.5-2507"
+		},
+		{
+			"slug": "ring-lite-2506",
+			"label": "Ring-lite-2506",
+			"date": 1754458217,
+			"url": "https://huggingface.co/inclusionAI/Ring-lite-2506"
+		},
+		{
+			"slug": "asearcher",
+			"label": "ASearcher",
+			"date": 1754388736,
+			"url": "https://huggingface.co/inclusionAI/ASearcher-Web-14B"
+		},
+		{
+			"slug": "ring-lite-2507",
+			"label": "Ring-lite-2507",
+			"date": 1754352000,
+			"url": "https://www.inclusion-ai.org/blog/ring-lite-2507"
+		},
+		{
+			"slug": "ling-lite-1-5-2506",
+			"label": "Ling-lite-1.5-2506",
+			"date": 1753266093,
+			"url": "https://huggingface.co/inclusionAI/Ling-lite-1.5-2506"
+		},
+		{
+			"slug": "ming-lite-omni-v1-5",
+			"label": "Ming-Lite-Omni V1.5",
+			"date": 1753056000,
+			"url": "https://www.inclusion-ai.org/blog/ming-lite-omni-1_5"
+		},
+		{
+			"slug": "m2-reasoning",
+			"label": "M2-Reasoning",
+			"date": 1752192000,
+			"url": "https://www.inclusion-ai.org/blog/m2-reasoning"
+		},
+		{
+			"slug": "ring-lite",
+			"label": "Ring-lite",
+			"date": 1750133919,
+			"url": "https://huggingface.co/inclusionAI/Ring-lite"
+		},
+		{
+			"slug": "ming-omni",
+			"label": "Ming-Omni",
+			"date": 1749600000,
+			"url": "https://www.inclusion-ai.org/blog/ming-omni"
+		},
+		{
+			"slug": "areal-boba-2",
+			"label": "AReaL-boba-2",
+			"date": 1748958491,
+			"url": "https://huggingface.co/inclusionAI/AReaL-boba-2-8B-Open"
+		},
+		{
+			"slug": "vilasr",
+			"label": "ViLaSR",
+			"date": 1748793361,
+			"url": "https://huggingface.co/inclusionAI/ViLaSR"
+		},
+		{
+			"slug": "ling-lite-1-5",
+			"label": "Ling-lite-1.5",
+			"date": 1746941558,
+			"url": "https://huggingface.co/inclusionAI/Ling-lite-1.5"
+		},
+		{
+			"slug": "ling",
+			"label": "Ling",
+			"date": 1746662400,
+			"url": "https://www.inclusion-ai.org/blog/ling"
+		},
+		{
+			"slug": "ming-lite-uni",
+			"label": "Ming-Lite-Uni",
+			"date": 1746576000,
+			"url": "https://www.inclusion-ai.org/blog/ming-lite-uni"
+		},
+		{
+			"slug": "ming-lite-omni-preview",
+			"label": "Ming-Lite-Omni-Preview",
+			"date": 1746403200,
+			"url": "https://www.inclusion-ai.org/blog/ming-lite-omni-preview"
+		},
+		{
+			"slug": "ring-lite-linear-preview",
+			"label": "Ring-lite-linear-preview",
+			"date": 1745463526,
+			"url": "https://huggingface.co/inclusionAI/Ring-lite-linear-preview"
+		},
+		{
+			"slug": "ring-lite-distill-preview",
+			"label": "Ring-lite-distill-preview",
+			"date": 1743250440,
+			"url": "https://huggingface.co/inclusionAI/Ring-lite-distill-preview"
+		},
+		{
+			"slug": "areal-boba",
+			"label": "AReaL-boba",
+			"date": 1743230692,
+			"url": "https://huggingface.co/inclusionAI/AReaL-boba-SFT-32B"
+		},
+		{
+			"slug": "ling-coder-lite",
+			"label": "Ling-Coder-lite",
+			"date": 1741398471,
+			"url": "https://huggingface.co/inclusionAI/Ling-Coder-lite"
+		},
+		{
+			"slug": "areal-1-5b-preview",
+			"label": "AReaL-1.5B-Preview",
+			"date": 1740385862,
+			"url": "https://huggingface.co/inclusionAI/AReaL-1.5B-Preview-Stage-1"
+		}
+	]
+}

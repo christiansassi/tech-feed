@@ -1,0 +1,103 @@
+{
+	"slug": "perplexity",
+	"label": "Perplexity",
+	"updated_at": 1796241655,
+	"models": [
+		{
+			"slug": "pplx-embed-v2-context-9b",
+			"label": "pplx-embed-v2-context-9b",
+			"date": 1795035358,
+			"url": "https://docs.perplexity.ai/docs/resources/changelog#november-2026"
+		},
+		{
+			"slug": "pplx-embed-v2-context-0-6b",
+			"label": "pplx-embed-v2-context-0.6b",
+			"date": 1795035358,
+			"url": "https://docs.perplexity.ai/docs/resources/changelog#november-2026"
+		},
+		{
+			"slug": "pplx-embed-v2-context",
+			"label": "pplx-embed-v2-context",
+			"date": 1795035358,
+			"url": "https://docs.perplexity.ai/docs/resources/changelog#november-2026"
+		},
+		{
+			"slug": "pplx-decider-v1-3",
+			"label": "pplx-decider-v1.3",
+			"date": 1794213521,
+			"url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.3"
+		},
+		{
+			"slug": "pplx-decider-flash-v1-3",
+			"label": "pplx-decider-flash-v1.3",
+			"date": 1794213502,
+			"url": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.3"
+		},
+		{
+			"slug": "pplx-decider-flash-v1-2",
+			"label": "pplx-decider-flash-v1.2",
+			"date": 1792083458,
+			"url": "https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2"
+		},
+		{
+			"slug": "pplx-decider-v1-2",
+			"label": "pplx-decider-v1.2",
+			"date": 1792050000,
+			"url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2"
+		},
+		{
+			"slug": "pplx-decider-v1-1-27b",
+			"label": "pplx-decider-v1.1-27b",
+			"date": 1791203547,
+			"url": "https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b"
+		},
+		{
+			"slug": "pplx-decider-v1-27b",
+			"label": "pplx-decider-v1-27b",
+			"date": 1790889851,
+			"url": "https://huggingface.co/perplexity-ai/pplx-decider-v1-27b"
+		},
+		{
+			"slug": "pplx-embed-v2-late-0-6b",
+			"label": "pplx-embed-v2-late-0.6b",
+			"date": 1785753446,
+			"url": "https://huggingface.co/perplexity-ai/pplx-embed-v2-late-0.6b"
+		},
+		{
+			"slug": "pplx-embed-v2-late-9b",
+			"label": "pplx-embed-v2-late-9b",
+			"date": 1784542016,
+			"url": "https://huggingface.co/perplexity-ai/pplx-embed-v2-late-9b"
+		},
+		{
+			"slug": "pii-tracer",
+			"label": "PII-Tracer",
+			"date": 1784245859,
+			"url": "https://huggingface.co/perplexity-ai/PII-Tracer"
+		},
+		{
+			"slug": "pplx-embed-v1-late-0-6b",
+			"label": "pplx-embed-v1-late-0.6b",
+			"date": 1773414450,
+			"url": "https://huggingface.co/perplexity-ai/pplx-embed-v1-late-0.6b"
+		},
+		{
+			"slug": "pplx-embed-context-v1",
+			"label": "pplx-embed-context-v1",
+			"date": 1768909414,
+			"url": "https://huggingface.co/perplexity-ai/pplx-embed-context-v1-0.6b"
+		},
+		{
+			"slug": "pplx-embed-v1",
+			"label": "pplx-embed-v1",
+			"date": 1768403125,
+			"url": "https://huggingface.co/perplexity-ai/pplx-embed-v1-0.6b"
+		},
+		{
+			"slug": "browsesafe",
+			"label": "browsesafe",
+			"date": 1763155412,
+			"url": "https://huggingface.co/perplexity-ai/browsesafe"
+		}
+	]
+}
