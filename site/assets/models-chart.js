@@ -798,7 +798,7 @@ function buildReleaseChart(entries, onFocus) {
 		}
 	};
 
-	// The filter of a spot from locate, or null on a spot that has none, such as the name column outside the rows.
+	// The filter of a spot from locate, or null on a spot that has none, such as the name column outside the rows or a cell without releases.
 	const filterOf = ({key, at, row}) => {
 		const whole = key.startsWith("name:");
 
@@ -806,7 +806,15 @@ function buildReleaseChart(entries, onFocus) {
 			return null;
 		}
 
-		return {lab: row === null ? null : [...rowOf.keys()][row], whole, at, start: periods[whole ? 0 : at].start, end: periods[whole ? periods.length - 1 : at].end};
+		const lab = row === null ? null : [...rowOf.keys()][row];
+		const releases = whole ? counts.reduce((sum, count) => sum + (count.labs.get(lab) || 0), 0) : lab === null ? counts[at].total : counts[at].labs.get(lab) || 0;
+
+		// A spot without releases filters nothing: the list would show only its empty state.
+		if (!releases) {
+			return null;
+		}
+
+		return {lab, whole, at, start: periods[whole ? 0 : at].start, end: periods[whole ? periods.length - 1 : at].end};
 	};
 
 	// Filter the list to a spot from locate: the releases of a lab in the range, of a lab in a period, or of every lab in a period. The same pick again clears the filter.
