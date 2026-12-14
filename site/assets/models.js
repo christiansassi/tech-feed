@@ -120,13 +120,18 @@ const ROWS_PER_FRAME = 60;
  *
  * @param {HTMLElement} container Element that receives the month groups.
  * @param {Array<{lab: object, model: object}>} entries Models from `loadModels`.
+ * @param {function(HTMLElement): boolean} [keep] Filter of the release chart, applied to each line as it is drawn; every line passes when it is left out.
  * @returns {Promise<void>} Resolves when every line is in the page; the first FIRST_ROWS are there when the call returns.
  */
-function renderModels(container, entries) {
+function renderModels(container, entries, keep = () => true) {
 	requireInstance("container", container, HTMLElement);
 
 	if (!Array.isArray(entries)) {
 		throw new TypeError("entries must be an array");
+	}
+
+	if (typeof keep !== "function") {
+		throw new TypeError("keep must be a function");
 	}
 
 	container.replaceChildren();
@@ -147,8 +152,9 @@ function renderModels(container, entries) {
 
 		if (month !== current) {
 			current = month;
-			rows = element("div", "rows");
-			container.append(element("div", "month", month), rows);
+			// A month stays hidden until one of its lines shows, so the lines the filter hides never flash in while the list is drawn.
+			rows = element("div", "rows filtered");
+			container.append(element("div", "month filtered", month), rows);
 		}
 
 		const row = rowElement(model.url);
@@ -161,7 +167,12 @@ function renderModels(container, entries) {
 			row.dataset.date = String(model.date);
 		}
 
-		row.classList.toggle("filtered", HIDDEN_LABS.has(lab.slug));
+		row.classList.toggle("filtered", HIDDEN_LABS.has(lab.slug) || !keep(row));
+
+		if (!row.classList.contains("filtered")) {
+			rows.classList.remove("filtered");
+			rows.previousElementSibling.classList.remove("filtered");
+		}
 		row.append(labIcon(lab.slug), element("span", "model", model.label), element("span", "dots"), element("span", "lab", lab.label), element("span", "day", when));
 		appendRow(rows, row);
 	};
@@ -280,7 +291,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 	if (container) {
 		const entries = await loadModels(index);
 		const chart = buildReleaseChart(entries, () => applyLabFilter(container, chart.keep));
-		const rest = renderModels(container, entries);
+		const rest = renderModels(container, entries, chart?.keep);
 
 		renderFilterChips(labEntries(index), "labs", HIDDEN_LABS, HIDDEN_KEY, () => {
 			applyLabFilter(container, chart?.keep);

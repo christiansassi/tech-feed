@@ -5,8 +5,8 @@
  * scroll, and above it otherwise; the browser remembers the range. Inside: a
  * matrix of every followed lab over a range (1M, 3M, 6M, 9M, 1Y, All), most active first,
  * that scrolls past eight rows; the number of models they released and a line of
- * their releases together, on the same columns as the matrix. Hovering a row of
- * the list lights its cell. A click or a tap on the name of a lab, a cell or a
+ * their releases together, on the same columns as the matrix. The list shows the
+ * releases of the range. Hovering a row of the list lights its cell. A click or a tap on the name of a lab, a cell or a
  * period filters the list to those releases and keeps them lit until the same
  * click again; meanwhile hovers light nothing else.
  * models.js builds it once the models are loaded and refreshes it when the
@@ -214,8 +214,8 @@ function smoothPath(points) {
  * Build the release chart, insert it under the page header and keep it in step with the range, the pointer and the list.
  *
  * @param {Array<{lab: {slug: string, label: string}, model: object}>} entries Models from `loadModels`.
- * @param {function(): void} onFocus Called when a click on the chart sets or clears the filter of the list, so the caller can apply `keep` to the rows.
- * @returns {?{refresh: function(): void, keep: function(HTMLElement): boolean}} Handle that draws the chart again after the followed labs change and tests a row of the list against the filter picked on the chart, or null when no model has a date.
+ * @param {function(): void} onFocus Called when a click on the chart sets or clears the filter of the list, or the range changes, so the caller can apply `keep` to the rows.
+ * @returns {?{refresh: function(): void, keep: function(HTMLElement): boolean}} Handle that draws the chart again after the followed labs change and tests a row of the list against the range and the filter picked on the chart, or null when no model has a date.
  */
 function buildReleaseChart(entries, onFocus) {
 	if (!Array.isArray(entries)) {
@@ -279,7 +279,10 @@ function buildReleaseChart(entries, onFocus) {
 		return (filter.lab === null || row.dataset.key === filter.lab) && date >= filter.start && date < filter.end;
 	};
 
-	const keep = (row) => !focus || within(row, focus);
+	// The list shows the releases of the range, so it matches the chart; rows without a date only under All.
+	const inRange = (row) => (row.dataset.date ? Number(row.dataset.date) >= periods[0].start && Number(row.dataset.date) < periods.at(-1).end : range === "all");
+
+	const keep = (row) => inRange(row) && (!focus || within(row, focus));
 
 	const rangeTotal = () => counts.reduce((sum, entry) => sum + entry.total, 0);
 
@@ -564,6 +567,10 @@ function buildReleaseChart(entries, onFocus) {
 		// A lab picked by its name keeps its filter over the new range; a cell or a period belonged to the old one.
 		if (focus) {
 			focus = focus.whole && !HIDDEN_LABS.has(focus.lab) ? {...focus, start: periods[0].start, end: periods.at(-1).end} : null;
+		}
+
+		// The list follows the new range; on the first render the caller applies the filter itself.
+		if (fade) {
 			applyFocus();
 		}
 
