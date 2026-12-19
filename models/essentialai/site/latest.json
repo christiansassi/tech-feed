@@ -1,0 +1,25 @@
+{
+	"slug": "essentialai",
+	"label": "Essential AI",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "rnj-1-5-instruct",
+			"label": "rnj-1.5-instruct",
+			"date": 1776886790,
+			"url": "https://huggingface.co/EssentialAI/rnj-1.5-instruct"
+		},
+		{
+			"slug": "rnj-1",
+			"label": "rnj-1",
+			"date": 1763074397,
+			"url": "https://huggingface.co/EssentialAI/rnj-1"
+		},
+		{
+			"slug": "eai-distill-0-5b",
+			"label": "eai-distill-0.5b",
+			"date": 1749944547,
+			"url": "https://huggingface.co/EssentialAI/eai-distill-0.5b"
+		}
+	]
+}

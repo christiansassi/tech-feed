@@ -1,0 +1,85 @@
+{
+	"slug": "amazon",
+	"label": "Amazon",
+	"updated_at": 1796255181,
+	"models": [
+		{
+			"slug": "amazon-ergo",
+			"label": "Amazon Ergo",
+			"date": 1796147105,
+			"url": "https://www.aboutamazon.com/amazon-ergo?utm_source=rss"
+		},
+		{
+			"slug": "amazon-nova-2-5-sonic",
+			"label": "Amazon Nova 2.5 Sonic",
+			"date": 1791187800,
+			"url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-sonic/"
+		},
+		{
+			"slug": "amazon-nova-2-sonic",
+			"label": "Amazon Nova 2 Sonic",
+			"date": 1764687600,
+			"url": "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-nova-2-sonic-real-time-conversational-ai/"
+		},
+		{
+			"slug": "amazon-nova-2-lite",
+			"label": "Amazon Nova 2 Lite",
+			"date": 1764680400,
+			"url": "https://aws.amazon.com/about-aws/whats-new/2025/12/nova-2-foundation-models-amazon-bedrock/"
+		},
+		{
+			"slug": "amazon-nova-2-pro",
+			"label": "Amazon Nova 2 Pro",
+			"date": 1764680400,
+			"url": "https://aws.amazon.com/about-aws/whats-new/2025/12/nova-2-foundation-models-amazon-bedrock/"
+		},
+		{
+			"slug": "amazon-nova-2-omni",
+			"label": "Amazon Nova 2 Omni",
+			"date": 1764680400,
+			"url": "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-nova-2-omni-preview"
+		},
+		{
+			"slug": "amazon-nova-multimodal-embeddings",
+			"label": "Amazon Nova Multimodal Embeddings",
+			"date": 1761634800,
+			"url": "https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-nova-multimodal-embeddings/"
+		},
+		{
+			"slug": "amazon-nova-premier",
+			"label": "Amazon Nova Premier",
+			"date": 1746007200,
+			"url": "https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-nova-premier-complex-tasks-model-distillation"
+		},
+		{
+			"slug": "amazon-nova-sonic",
+			"label": "Amazon Nova Sonic",
+			"date": 1744131600,
+			"url": "https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-nova-sonic-speech-to-speech-conversations-bedrock/"
+		},
+		{
+			"slug": "amazon-nova-reel-1-1",
+			"label": "Amazon Nova Reel 1.1",
+			"date": 1744045200,
+			"url": "https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-nova-reel-1-1/"
+		},
+		{
+			"slug": "amazon-nova-micro",
+			"label": "Amazon Nova Micro",
+			"date": 1733248800,
+			"url": "https://aws.amazon.com/about-aws/whats-new/2024/12/amazon-nova-foundation-models-bedrock"
+		},
+		{
+			"slug": "amazon-nova-lite",
+			"label": "Amazon Nova Lite",
+			"date": 1733248800,
+			"url": "https://aws.amazon.com/about-aws/whats-new/2024/12/amazon-nova-foundation-models-bedrock"
+		},
+		{
+			"slug": "amazon-nova-pro",
+			"label": "Amazon Nova Pro",
+			"date": 1733248800,
+			"url": "https://aws.amazon.com/about-aws/whats-new/2024/12/amazon-nova-foundation-models-bedrock"
+		}
+	]
+}

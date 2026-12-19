@@ -1,0 +1,19 @@
+{
+	"slug": "midjourney",
+	"label": "Midjourney",
+	"updated_at": 1797552077,
+	"models": [
+		{
+			"slug": "edit-model",
+			"label": "Edit Model",
+			"date": 1797365891,
+			"url": "https://docs.midjourney.com/hc/en-us/articles/48495453462797-Edit-Model"
+		},
+		{
+			"slug": "v9",
+			"label": "V9",
+			"date": 1797024126,
+			"url": "https://docs.midjourney.com/hc/en-us/articles/51097586555149-Public-Summary-V9"
+		}
+	]
+}

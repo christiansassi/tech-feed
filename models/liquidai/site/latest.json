@@ -1,0 +1,271 @@
+{
+	"slug": "liquidai",
+	"label": "Liquid AI",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "d1-2",
+			"label": "d1.2",
+			"date": 1794787200,
+			"url": "https://www.liquid.ai/blog/d1-2"
+		},
+		{
+			"slug": "lfm3",
+			"label": "LFM3",
+			"date": 1793059200,
+			"url": "https://www.liquid.ai/blog/lfm3"
+		},
+		{
+			"slug": "d1-omni-2b",
+			"label": "d1-Omni-2B",
+			"date": 1792870258,
+			"url": "https://huggingface.co/LiquidAI/d1-Omni-2B"
+		},
+		{
+			"slug": "d1-2b",
+			"label": "d1-2B",
+			"date": 1792870234,
+			"url": "https://huggingface.co/LiquidAI/d1-2B"
+		},
+		{
+			"slug": "lfm2-5-24b-a2b-dspark",
+			"label": "LFM2.5-24B-A2B-DSpark",
+			"date": 1792449566,
+			"url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-DSpark"
+		},
+		{
+			"slug": "d1-ultra",
+			"label": "d1-ultra",
+			"date": 1792022400,
+			"url": "https://www.liquid.ai/blog/d1-ultra"
+		},
+		{
+			"slug": "lfm2-5-24b-a2b",
+			"label": "LFM2.5-24B-A2B",
+			"date": 1791849600,
+			"url": "https://www.liquid.ai/blog/lfm2-5-24b-a2b"
+		},
+		{
+			"slug": "open-d1",
+			"label": "Open d1",
+			"date": 1791331200,
+			"url": "https://www.liquid.ai/blog/d1-open"
+		},
+		{
+			"slug": "d1",
+			"label": "d1",
+			"date": 1791158400,
+			"url": "https://www.liquid.ai/blog/d1-decision-model"
+		},
+		{
+			"slug": "lfm2-5-vl-dspark",
+			"label": "LFM2.5-VL-DSpark",
+			"date": 1790208000,
+			"url": "https://www.liquid.ai/blog/lfm2-5-vl-dspark"
+		},
+		{
+			"slug": "liquid-codec",
+			"label": "Liquid-Codec",
+			"date": 1789593895,
+			"url": "https://huggingface.co/LiquidAI/Liquid-Codec"
+		},
+		{
+			"slug": "lfm2-5-dspark",
+			"label": "LFM2.5-DSpark",
+			"date": 1787184000,
+			"url": "https://www.liquid.ai/blog/lfm2.5-dspark"
+		},
+		{
+			"slug": "lfm2-5-vl-3b",
+			"label": "LFM2.5-VL-3B",
+			"date": 1786492800,
+			"url": "https://www.liquid.ai/blog/lfm2-5-vl-3b"
+		},
+		{
+			"slug": "lfm2-5-2-6b",
+			"label": "LFM2.5-2.6B",
+			"date": 1785801600,
+			"url": "https://www.liquid.ai/blog/lfm2-5-2-6b"
+		},
+		{
+			"slug": "lfm2-5-encoders",
+			"label": "LFM2.5-Encoders",
+			"date": 1785196800,
+			"url": "https://www.liquid.ai/blog/lfm2-5-encoders"
+		},
+		{
+			"slug": "lfm2-5-encoder-350m-prompt-router",
+			"label": "LFM2.5-Encoder-350M-Prompt-Router",
+			"date": 1783975296,
+			"url": "https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Prompt-Router"
+		},
+		{
+			"slug": "lfm2-5-encoder-350m-policy-linter",
+			"label": "LFM2.5-Encoder-350M-Policy-Linter",
+			"date": 1783795381,
+			"url": "https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Policy-Linter"
+		},
+		{
+			"slug": "lfm2-5-encoder-350m-diffusion",
+			"label": "LFM2.5-Encoder-350M-Diffusion",
+			"date": 1783714782,
+			"url": "https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Diffusion"
+		},
+		{
+			"slug": "lfm2-5-encoder-350m-spellchecker",
+			"label": "LFM2.5-Encoder-350M-Spellchecker",
+			"date": 1783179329,
+			"url": "https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Spellchecker"
+		},
+		{
+			"slug": "lfm2-5-230m",
+			"label": "LFM2.5-230M",
+			"date": 1782345600,
+			"url": "https://www.liquid.ai/blog/lfm2-5-230m"
+		},
+		{
+			"slug": "lfm2-5-retrievers",
+			"label": "LFM2.5 Retrievers",
+			"date": 1781740800,
+			"url": "https://www.liquid.ai/blog/lfm2-5-retrievers"
+		},
+		{
+			"slug": "lfm2-5-encoder-350m-pii-detector",
+			"label": "LFM2.5-Encoder-350M-PII-Detector",
+			"date": 1781277049,
+			"url": "https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-PII-Detector"
+		},
+		{
+			"slug": "lfm2-5-8b-a1b",
+			"label": "LFM2.5-8B-A1B",
+			"date": 1779926400,
+			"url": "https://www.liquid.ai/blog/lfm2-5-8b-a1b"
+		},
+		{
+			"slug": "lfm2-5-vl-extract",
+			"label": "LFM2.5-VL-Extract",
+			"date": 1779772498,
+			"url": "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-Extract"
+		},
+		{
+			"slug": "lfm2-5-1-2b-jp-202606",
+			"label": "LFM2.5-1.2B-JP-202606",
+			"date": 1779771017,
+			"url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-JP-202606"
+		},
+		{
+			"slug": "lfm2-5-audio-1-5b-jp",
+			"label": "LFM2.5-Audio-1.5B-JP",
+			"date": 1779763253,
+			"url": "https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B-JP"
+		},
+		{
+			"slug": "lfm2-longevity",
+			"label": "LFM2-Longevity",
+			"date": 1779740894,
+			"url": "https://huggingface.co/LiquidAI/LFM2-1.2B-Longevity"
+		},
+		{
+			"slug": "lfm2-5-vl-450m",
+			"label": "LFM2.5-VL-450M",
+			"date": 1775606400,
+			"url": "https://www.liquid.ai/blog/lfm2-5-vl-450m"
+		},
+		{
+			"slug": "lfm2-5-350m",
+			"label": "LFM2.5-350M",
+			"date": 1774915200,
+			"url": "https://www.liquid.ai/blog/lfm2-5-350m-no-size-left-behind"
+		},
+		{
+			"slug": "lfm2-24b-a2b",
+			"label": "LFM2-24B-A2B",
+			"date": 1771891200,
+			"url": "https://www.liquid.ai/blog/lfm2-24b-a2b"
+		},
+		{
+			"slug": "lfm2-5-1-2b-thinking",
+			"label": "LFM2.5-1.2B-Thinking",
+			"date": 1768867200,
+			"url": "https://www.liquid.ai/blog/lfm2-5-1-2b-thinking-on-device-reasoning-under-1gb"
+		},
+		{
+			"slug": "lfm2-2-6b-transcript",
+			"label": "LFM2-2.6B-Transcript",
+			"date": 1767656772,
+			"url": "https://huggingface.co/LiquidAI/LFM2-2.6B-Transcript"
+		},
+		{
+			"slug": "lfm2-5",
+			"label": "LFM2.5",
+			"date": 1767571200,
+			"url": "https://www.liquid.ai/blog/introducing-lfm2-5-the-next-generation-of-on-device-ai"
+		},
+		{
+			"slug": "lfm2-2-6b-exp",
+			"label": "LFM2-2.6B-Exp",
+			"date": 1766660926,
+			"url": "https://huggingface.co/LiquidAI/LFM2-2.6B-Exp"
+		},
+		{
+			"slug": "lfm2-colbert-350m",
+			"label": "LFM2-ColBERT-350M",
+			"date": 1761609600,
+			"url": "https://www.liquid.ai/blog/lfm2-colbert-350m-one-model-to-embed-them-all"
+		},
+		{
+			"slug": "lfm2-vl-3b",
+			"label": "LFM2-VL-3B",
+			"date": 1761091200,
+			"url": "https://www.liquid.ai/blog/lfm2-vl-3b-a-new-efficient-vision-language-for-the-edge"
+		},
+		{
+			"slug": "lfm2-8b-a1b",
+			"label": "LFM2-8B-A1B",
+			"date": 1759795200,
+			"url": "https://www.liquid.ai/blog/lfm2-8b-a1b-an-efficient-on-device-mixture-of-experts"
+		},
+		{
+			"slug": "lfm2-audio",
+			"label": "LFM2-Audio",
+			"date": 1759276800,
+			"url": "https://www.liquid.ai/blog/lfm2-audio-an-end-to-end-audio-foundation-model"
+		},
+		{
+			"slug": "lfm2-350m-pii-extract-jp",
+			"label": "LFM2-350M-PII-Extract-JP",
+			"date": 1759216136,
+			"url": "https://huggingface.co/LiquidAI/LFM2-350M-PII-Extract-JP"
+		},
+		{
+			"slug": "liquid-nanos",
+			"label": "Liquid Nanos",
+			"date": 1758758400,
+			"url": "https://www.liquid.ai/blog/introducing-liquid-nanos-frontier-grade-performance-on-everyday-devices"
+		},
+		{
+			"slug": "lfm2-2-6b",
+			"label": "LFM2-2.6B",
+			"date": 1758585600,
+			"url": "https://www.liquid.ai/blog/introducing-lfm2-2-6b-redefining-efficiency-in-language-models"
+		},
+		{
+			"slug": "lfm2-350m-enjp-mt",
+			"label": "LFM2-350M-ENJP-MT",
+			"date": 1756872907,
+			"url": "https://huggingface.co/LiquidAI/LFM2-350M-ENJP-MT"
+		},
+		{
+			"slug": "lfm2-vl",
+			"label": "LFM2-VL",
+			"date": 1754956800,
+			"url": "https://www.liquid.ai/blog/lfm2-vl-efficient-vision-language-models"
+		},
+		{
+			"slug": "lfm2",
+			"label": "LFM2",
+			"date": 1752148884,
+			"url": "https://huggingface.co/LiquidAI/LFM2-350M"
+		}
+	]
+}
