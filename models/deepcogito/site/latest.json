@@ -1,0 +1,25 @@
+{
+	"slug": "deepcogito",
+	"label": "Deep Cogito",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "cogito-v2-1",
+			"label": "Cogito v2.1",
+			"date": 1763510400,
+			"url": "https://www.deepcogito.com/research/cogito-v2-1"
+		},
+		{
+			"slug": "cogito-v2-preview",
+			"label": "Cogito v2 Preview",
+			"date": 1753920000,
+			"url": "https://www.deepcogito.com/research/cogito-v2-preview"
+		},
+		{
+			"slug": "cogito-v1-preview",
+			"label": "Cogito v1 Preview",
+			"date": 1744070400,
+			"url": "https://www.deepcogito.com/research/cogito-v1-preview"
+		}
+	]
+}

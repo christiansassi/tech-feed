@@ -1,0 +1,61 @@
+{
+	"slug": "reka",
+	"label": "Reka AI",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "rho-1",
+			"label": "Rho-1",
+			"date": 1791158400,
+			"url": "https://reka.ai/news/rho-1-collapsing-the-multimodal-stack"
+		},
+		{
+			"slug": "reka-inverse-dynamics-model",
+			"label": "Reka Inverse Dynamics Model",
+			"date": 1790899200,
+			"url": "https://reka.ai/news/reka-inverse-dynamics-model-for-interactive-world-models"
+		},
+		{
+			"slug": "reka-edgeq",
+			"label": "Reka EdgeQ",
+			"date": 1790035200,
+			"url": "https://reka.ai/news/reka-edgeq"
+		},
+		{
+			"slug": "reka-edge",
+			"label": "Reka Edge",
+			"date": 1773187200,
+			"url": "https://reka.ai/news/reka-edge-frontier-level-edge-intelligence-for-physical-ai"
+		},
+		{
+			"slug": "reka-speech",
+			"label": "Reka Speech",
+			"date": 1757980800,
+			"url": "https://reka.ai/news/reka-speech-high-throughput-speech-transcription-and-translation-model-with-timestamps"
+		},
+		{
+			"slug": "reka-flash-3-1",
+			"label": "Reka Flash 3.1",
+			"date": 1752105600,
+			"url": "https://reka.ai/news/reka-flash-3-1-and-reka-quant"
+		},
+		{
+			"slug": "reka-flash-3",
+			"label": "Reka Flash 3",
+			"date": 1741564800,
+			"url": "https://reka.ai/news/introducing-reka-flash"
+		},
+		{
+			"slug": "reka-core",
+			"label": "Reka Core",
+			"date": 1713139200,
+			"url": "https://reka.ai/news/reka-core-our-frontier-class-multimodal-language-model"
+		},
+		{
+			"slug": "reka-flash",
+			"label": "Reka Flash",
+			"date": 1707696000,
+			"url": "https://reka.ai/news/reka-flash-efficient-and-capable-multimodal-language-models"
+		}
+	]
+}

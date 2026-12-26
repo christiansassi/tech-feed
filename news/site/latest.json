@@ -1,0 +1,51 @@
+{
+	"updated_at": 1798318804,
+	"items": [
+		{
+			"id": "cf6c0c7e0c0b",
+			"title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+			"source": "Hacker News",
+			"url": "https://news.ycombinator.com/item?id=51062875",
+			"date": 1798301959,
+			"added_at": 1798311604,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Hacker News"
+			],
+			"summary": "Since January 2024, the most capable open-weight AI models that fit on a 48GB MacBook Pro have taken 11.2 months on average to match earlier frontier models on the Epoch Capabilities Index, Avery Yen found. These models let users run coding agents locally without a cloud API.",
+			"target": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+			"intro_from": "page"
+		},
+		{
+			"id": "9aaff387ad44",
+			"title": "Agentic Offensive AI Frameworks Found Hosting Nmap, Nuclei, Mimikatz and Cobalt Strike Tools",
+			"source": "Cyberpress",
+			"url": "https://cyberpress.org/agentic-offensive-ai-frameworks/",
+			"date": 1798271833,
+			"added_at": 1798272004,
+			"hot": false,
+			"coverage": 2,
+			"sources": [
+				"Cyberpress"
+			],
+			"summary": "Internet-facing infrastructure associated with agentic offensive frameworks (AOFs) is staging established post-exploitation tradecraft, including Nmap, Nuclei, Mimikatz, and Cobalt Strike. ExtraHop Threat Labs analyzed Hunt.io open-directory telemetry captured between October 31 and November 30, 2026, and identified recognizable offensive tooling on 237 of 756 AOF-associated servers. The findings indicate that LLM-driven orchestration accelerates intrusion kill […]",
+			"target": null
+		},
+		{
+			"id": "90da9cebf1c7",
+			"title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+			"source": "The Hacker News",
+			"url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+			"date": 1798267571,
+			"added_at": 1798268404,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"The Hacker News"
+			],
+			"summary": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer was present on the retailer's checkout page from November 10 until December 24, 2026. In a statement shared with Australia's public broadcaster, a",
+			"target": null
+		}
+	]
+}

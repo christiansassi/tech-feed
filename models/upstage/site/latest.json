@@ -1,0 +1,127 @@
+{
+	"slug": "upstage",
+	"label": "Upstage",
+	"updated_at": 1796277631,
+	"models": [
+		{
+			"slug": "solar-mini-4-5",
+			"label": "Solar Mini 4.5",
+			"date": 1796256000,
+			"url": "https://www.upstage.ai/blog/en/solar-mini-4-5"
+		},
+		{
+			"slug": "solar-mini-4",
+			"label": "Solar Mini 4",
+			"date": 1790812800,
+			"url": "https://www.upstage.ai/blog/en/solar-mini-4"
+		},
+		{
+			"slug": "solar-pro-4",
+			"label": "Solar Pro 4",
+			"date": 1786406400,
+			"url": "https://www.upstage.ai/blog/en/solar-pro-4"
+		},
+		{
+			"slug": "solar-open-2",
+			"label": "Solar Open 2",
+			"date": 1784678400,
+			"url": "https://www.upstage.ai/blog/en/solar-open-2"
+		},
+		{
+			"slug": "tinysolar",
+			"label": "TinySolar",
+			"date": 1779851481,
+			"url": "https://huggingface.co/upstage/TinySolar-111m-4k"
+		},
+		{
+			"slug": "solar-pro-3",
+			"label": "Solar Pro 3",
+			"date": 1769385600,
+			"url": "https://www.upstage.ai/blog/en/solar-pro-3-0127"
+		},
+		{
+			"slug": "solar-open-100b",
+			"label": "Solar-Open-100B",
+			"date": 1765329035,
+			"url": "https://huggingface.co/upstage/Solar-Open-100B"
+		},
+		{
+			"slug": "tflop",
+			"label": "TFLOP",
+			"date": 1762411538,
+			"url": "https://huggingface.co/upstage/TFLOP"
+		},
+		{
+			"slug": "syn-pro",
+			"label": "Syn Pro",
+			"date": 1761177600,
+			"url": "https://www.upstage.ai/blog/en/upstage-ai-jp-syn-pro"
+		},
+		{
+			"slug": "solar-pro-2",
+			"label": "Solar Pro 2",
+			"date": 1752105600,
+			"url": "https://www.upstage.ai/blog/en/solar-pro-2-launch"
+		},
+		{
+			"slug": "solar-pro-2-preview",
+			"label": "Solar Pro 2 Preview",
+			"date": 1747699200,
+			"url": "https://www.upstage.ai/blog/en/solar-pro-2-preview-small-powerful-now-with-reasoning"
+		},
+		{
+			"slug": "solar-mini",
+			"label": "Solar Mini",
+			"date": 1745798400,
+			"url": "https://www.upstage.ai/blog/en/experience-stronger-korean-fluency-in-the-new-solar-llms"
+		},
+		{
+			"slug": "solar-pro",
+			"label": "Solar Pro",
+			"date": 1733356800,
+			"url": "https://www.upstage.ai/blog/en/solar-pro"
+		},
+		{
+			"slug": "solar-pro-preview",
+			"label": "Solar Pro Preview",
+			"date": 1725926400,
+			"url": "https://www.upstage.ai/blog/en/solar-pro-preview-the-most-intelligent-llm-on-a-single-gpu"
+		},
+		{
+			"slug": "writeup",
+			"label": "WriteUp",
+			"date": 1717545600,
+			"url": "https://www.upstage.ai/blog/en/on-device-writeup"
+		},
+		{
+			"slug": "solar-mini-chat-ja",
+			"label": "Solar Mini Chat ja",
+			"date": 1716336000,
+			"url": "https://www.upstage.ai/blog/en/solar-mini-chat-ja"
+		},
+		{
+			"slug": "solar-embedding-1-large",
+			"label": "Solar Embedding 1 Large",
+			"date": 1715817600,
+			"url": "https://www.upstage.ai/blog/en/solar-embedding-1-large"
+		},
+		{
+			"slug": "tinysolar-248m-4k",
+			"label": "TinySolar-248m-4k",
+			"date": 1707276821,
+			"url": "https://huggingface.co/upstage/TinySolar-248m-4k-py"
+		},
+		{
+			"slug": "solar-10-7b-v1-0",
+			"label": "SOLAR-10.7B-v1.0",
+			"date": 1702384762,
+			"url": "https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0"
+		},
+		{
+			"slug": "solar-0-70b-16bit",
+			"label": "SOLAR-0-70b-16bit",
+			"date": 1690679453,
+			"url": "https://huggingface.co/upstage/SOLAR-0-70b-16bit"
+		}
+	]
+}

@@ -1,0 +1,175 @@
+{
+	"slug": "arcee",
+	"label": "Arcee AI",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "genesis-science-1",
+			"label": "Genesis-Science-1",
+			"date": 1784678400,
+			"url": "https://www.arcee.ai/blog/genesis-science-1"
+		},
+		{
+			"slug": "trinity-large-thinking",
+			"label": "Trinity-Large-Thinking",
+			"date": 1775001600,
+			"url": "https://www.arcee.ai/blog/trinity-large-thinking"
+		},
+		{
+			"slug": "trinity-large",
+			"label": "Trinity Large",
+			"date": 1769472000,
+			"url": "https://www.arcee.ai/blog/trinity-large"
+		},
+		{
+			"slug": "trinity-mini",
+			"label": "Trinity Mini",
+			"date": 1764547200,
+			"url": "https://www.arcee.ai/blog/the-trinity-manifesto"
+		},
+		{
+			"slug": "trinity-nano",
+			"label": "Trinity Nano",
+			"date": 1764547200,
+			"url": "https://www.arcee.ai/blog/the-trinity-manifesto"
+		},
+		{
+			"slug": "afm-4-5b",
+			"label": "AFM-4.5B",
+			"date": 1753747200,
+			"url": "https://www.arcee.ai/blog/announcing-the-official-launch-of-afm-4-5b"
+		},
+		{
+			"slug": "arcee-supernova-v1",
+			"label": "Arcee-SuperNova-v1",
+			"date": 1749541945,
+			"url": "https://huggingface.co/arcee-ai/Arcee-SuperNova-v1"
+		},
+		{
+			"slug": "caller",
+			"label": "Caller",
+			"date": 1749501669,
+			"url": "https://huggingface.co/arcee-ai/Caller"
+		},
+		{
+			"slug": "virtuoso-large",
+			"label": "Virtuoso-Large",
+			"date": 1749489825,
+			"url": "https://huggingface.co/arcee-ai/Virtuoso-Large"
+		},
+		{
+			"slug": "homunculus",
+			"label": "Homunculus",
+			"date": 1748890017,
+			"url": "https://huggingface.co/arcee-ai/Homunculus"
+		},
+		{
+			"slug": "arcee-maestro-7b-preview",
+			"label": "Arcee-Maestro-7B-Preview",
+			"date": 1739229799,
+			"url": "https://huggingface.co/arcee-ai/Arcee-Maestro-7B-Preview"
+		},
+		{
+			"slug": "arcee-blitz",
+			"label": "Arcee-Blitz",
+			"date": 1738914943,
+			"url": "https://huggingface.co/arcee-ai/Arcee-Blitz"
+		},
+		{
+			"slug": "virtuoso-lite",
+			"label": "Virtuoso-Lite",
+			"date": 1738099915,
+			"url": "https://huggingface.co/arcee-ai/Virtuoso-Lite"
+		},
+		{
+			"slug": "virtuoso-v2",
+			"label": "Virtuoso-v2",
+			"date": 1738021797,
+			"url": "https://huggingface.co/arcee-ai/Virtuoso-Medium-v2"
+		},
+		{
+			"slug": "virtuoso-small",
+			"label": "Virtuoso-Small",
+			"date": 1733092035,
+			"url": "https://huggingface.co/arcee-ai/Virtuoso-Small"
+		},
+		{
+			"slug": "arcee-vylinh",
+			"label": "Arcee-VyLinh",
+			"date": 1730234986,
+			"url": "https://huggingface.co/arcee-ai/Arcee-VyLinh"
+		},
+		{
+			"slug": "kidrails",
+			"label": "KidRails",
+			"date": 1729184028,
+			"url": "https://huggingface.co/arcee-ai/KidRails"
+		},
+		{
+			"slug": "meraj-mini",
+			"label": "Meraj-Mini",
+			"date": 1728206868,
+			"url": "https://huggingface.co/arcee-ai/Meraj-Mini"
+		},
+		{
+			"slug": "raspberry-3b",
+			"label": "raspberry-3B",
+			"date": 1728134131,
+			"url": "https://huggingface.co/arcee-ai/raspberry-3B"
+		},
+		{
+			"slug": "supernova-medius",
+			"label": "SuperNova-Medius",
+			"date": 1727851801,
+			"url": "https://huggingface.co/arcee-ai/SuperNova-Medius"
+		},
+		{
+			"slug": "witchlm-1-5b",
+			"label": "WitchLM-1.5B",
+			"date": 1725239186,
+			"url": "https://huggingface.co/arcee-ai/WitchLM-1.5B"
+		},
+		{
+			"slug": "arcee-lite",
+			"label": "arcee-lite",
+			"date": 1722518456,
+			"url": "https://huggingface.co/arcee-ai/arcee-lite"
+		},
+		{
+			"slug": "arcee-scribe",
+			"label": "Arcee-Scribe",
+			"date": 1721173877,
+			"url": "https://huggingface.co/arcee-ai/Arcee-Scribe"
+		},
+		{
+			"slug": "arcee-nova",
+			"label": "Arcee-Nova",
+			"date": 1721137849,
+			"url": "https://huggingface.co/arcee-ai/Arcee-Nova"
+		},
+		{
+			"slug": "arcee-agent",
+			"label": "Arcee-Agent",
+			"date": 1719891381,
+			"url": "https://huggingface.co/arcee-ai/Arcee-Agent"
+		},
+		{
+			"slug": "arcee-spark",
+			"label": "Arcee-Spark",
+			"date": 1719072140,
+			"url": "https://huggingface.co/arcee-ai/Arcee-Spark"
+		},
+		{
+			"slug": "gpt-my",
+			"label": "gpt-my",
+			"date": 1712371041,
+			"url": "https://huggingface.co/arcee-ai/gpt-my"
+		},
+		{
+			"slug": "patent-7b",
+			"label": "Patent-7b",
+			"date": 1709218232,
+			"url": "https://huggingface.co/arcee-ai/Patent-Instruct-7b"
+		}
+	]
+}
