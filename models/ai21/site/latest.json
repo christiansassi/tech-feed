@@ -1,0 +1,43 @@
+{
+	"slug": "ai21",
+	"label": "AI21 Labs",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "ai21-jamba2",
+			"label": "AI21-Jamba2",
+			"date": 1767687514,
+			"url": "https://huggingface.co/ai21labs/AI21-Jamba2-Mini"
+		},
+		{
+			"slug": "ai21-jamba-reasoning-3b",
+			"label": "AI21-Jamba-Reasoning-3B",
+			"date": 1759657385,
+			"url": "https://huggingface.co/ai21labs/AI21-Jamba-Reasoning-3B"
+		},
+		{
+			"slug": "ai21-jamba-1-7",
+			"label": "AI21-Jamba-1.7",
+			"date": 1751366787,
+			"url": "https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.7"
+		},
+		{
+			"slug": "ai21-jamba-1-6",
+			"label": "AI21-Jamba-1.6",
+			"date": 1740672042,
+			"url": "https://huggingface.co/ai21labs/AI21-Jamba-Large-1.6"
+		},
+		{
+			"slug": "ai21-jamba-1-5",
+			"label": "AI21-Jamba-1.5",
+			"date": 1724051085,
+			"url": "https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.5"
+		},
+		{
+			"slug": "jamba-v0-1",
+			"label": "Jamba-v0.1",
+			"date": 1711629142,
+			"url": "https://huggingface.co/ai21labs/Jamba-v0.1"
+		}
+	]
+}

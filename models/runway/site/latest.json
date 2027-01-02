@@ -1,0 +1,97 @@
+{
+	"slug": "runway",
+	"label": "Runway",
+	"updated_at": 1796673658,
+	"models": [
+		{
+			"slug": "praxis-1",
+			"label": "Praxis-1",
+			"date": 1795996800,
+			"url": "https://runway.com/research/praxis-1-video-pretraining-to-robot-control"
+		},
+		{
+			"slug": "gwm-worlds-2",
+			"label": "GWM Worlds 2",
+			"date": 1788393600,
+			"url": "https://runway.com/research/introducing-gwm-worlds-2"
+		},
+		{
+			"slug": "runway-ruby",
+			"label": "Runway Ruby",
+			"date": 1787184000,
+			"url": "https://runway.com/changelog"
+		},
+		{
+			"slug": "aleph-2-0",
+			"label": "Aleph 2.0",
+			"date": 1779321600,
+			"url": "https://runway.com/changelog"
+		},
+		{
+			"slug": "gen-4-5",
+			"label": "Gen-4.5",
+			"date": 1765411200,
+			"url": "https://runway.com/changelog"
+		},
+		{
+			"slug": "aleph",
+			"label": "Aleph",
+			"date": 1753920000,
+			"url": "https://runway.com/changelog"
+		},
+		{
+			"slug": "act-two",
+			"label": "Act-Two",
+			"date": 1752710400,
+			"url": "https://runway.com/changelog"
+		},
+		{
+			"slug": "gen-4-references-improved-object-consistency",
+			"label": "Gen-4 References: Improved Object Consistency",
+			"date": 1750809600,
+			"url": "https://runway.com/changelog"
+		},
+		{
+			"slug": "gen-4-references",
+			"label": "Gen-4 References",
+			"date": 1745971200,
+			"url": "https://runway.com/changelog"
+		},
+		{
+			"slug": "gen-4-turbo",
+			"label": "Gen-4 Turbo",
+			"date": 1743984000,
+			"url": "https://runway.com/changelog"
+		},
+		{
+			"slug": "gen-4",
+			"label": "Gen-4",
+			"date": 1743465600,
+			"url": "https://runway.com/changelog"
+		},
+		{
+			"slug": "frames",
+			"label": "Frames",
+			"date": 1737072000,
+			"url": "https://runway.com/changelog"
+		},
+		{
+			"slug": "act-one",
+			"label": "Act-One",
+			"date": 1729814400,
+			"url": "https://runway.com/changelog"
+		},
+		{
+			"slug": "gen-3-alpha-turbo",
+			"label": "Gen-3 Alpha Turbo",
+			"date": 1723593600,
+			"url": "https://runway.com/changelog"
+		},
+		{
+			"slug": "gen-3-alpha",
+			"label": "Gen-3 Alpha",
+			"date": 1719792000,
+			"url": "https://runway.com/changelog"
+		}
+	]
+}

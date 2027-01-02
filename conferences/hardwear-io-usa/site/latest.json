@@ -1,0 +1,16 @@
+{
+	"slug": "hardwear-io-usa",
+	"label": "hardwear.io USA",
+	"updated_at": 1797980591,
+	"edition": {
+		"start": 1810512000,
+		"end": 1810857600,
+		"place": "Santa Clara, USA",
+		"url": "https://hardwear.io/",
+		"tickets": {
+			"status": "not_yet",
+			"url": null
+		}
+	},
+	"icon": "icon.png"
+}

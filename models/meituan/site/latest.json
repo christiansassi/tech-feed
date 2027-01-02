@@ -1,0 +1,145 @@
+{
+	"slug": "meituan",
+	"label": "Meituan",
+	"updated_at": 1796889629,
+	"models": [
+		{
+			"slug": "longcat-audiodit2",
+			"label": "LongCat-AudioDiT2",
+			"date": 1796803234,
+			"url": "https://github.com/meituan-longcat/LongCat-AudioDiT2"
+		},
+		{
+			"slug": "vgr-searcher",
+			"label": "VGR-Searcher",
+			"date": 1795754214,
+			"url": "https://github.com/meituan-longcat/VGR-Searcher"
+		},
+		{
+			"slug": "longcat-video-avatar-1-6",
+			"label": "LongCat-Video-Avatar-1.6",
+			"date": 1794537933,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6"
+		},
+		{
+			"slug": "longcat-2-5",
+			"label": "LongCat-2.5",
+			"date": 1793577600,
+			"url": "https://tech.meituan.com/2026/11/02/Meituan-LongCat-2.5.html"
+		},
+		{
+			"slug": "longcat-flash-lite-sparse",
+			"label": "LongCat-Flash-Lite-Sparse",
+			"date": 1785491625,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite-Sparse"
+		},
+		{
+			"slug": "longcat-2-0",
+			"label": "LongCat-2.0",
+			"date": 1782737162,
+			"url": "https://github.com/meituan-longcat/LongCat-2.0"
+		},
+		{
+			"slug": "longcat-video-avatar-1-5",
+			"label": "LongCat-Video-Avatar-1.5",
+			"date": 1779354355,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5"
+		},
+		{
+			"slug": "longcat-audiodit",
+			"label": "LongCat-AudioDiT",
+			"date": 1774838354,
+			"url": "https://github.com/meituan-longcat/LongCat-AudioDiT"
+		},
+		{
+			"slug": "longcat-next",
+			"label": "LongCat-Next",
+			"date": 1774444719,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Next"
+		},
+		{
+			"slug": "longcat-flash-prover",
+			"label": "LongCat-Flash-Prover",
+			"date": 1773974688,
+			"url": "https://github.com/meituan-longcat/LongCat-Flash-Prover"
+		},
+		{
+			"slug": "longcat-image-edit-turbo",
+			"label": "LongCat-Image-Edit-Turbo",
+			"date": 1770112013,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Image-Edit-Turbo"
+		},
+		{
+			"slug": "longcat-flash-lite",
+			"label": "LongCat-Flash-Lite",
+			"date": 1769501001,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite"
+		},
+		{
+			"slug": "longcat-flash-thinking-zigzag",
+			"label": "LongCat-Flash-Thinking-ZigZag",
+			"date": 1769136613,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking-ZigZag"
+		},
+		{
+			"slug": "longcat-heavymode-summary",
+			"label": "LongCat-HeavyMode-Summary",
+			"date": 1768387497,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-HeavyMode-Summary"
+		},
+		{
+			"slug": "longcat-flash-thinking-2601",
+			"label": "LongCat-Flash-Thinking-2601",
+			"date": 1768374245,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking-2601"
+		},
+		{
+			"slug": "longcat-video-avatar",
+			"label": "LongCat-Video-Avatar",
+			"date": 1765616588,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar"
+		},
+		{
+			"slug": "longcat-image-edit",
+			"label": "LongCat-Image-Edit",
+			"date": 1764920093,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Image-Edit"
+		},
+		{
+			"slug": "longcat-image",
+			"label": "LongCat-Image",
+			"date": 1764743214,
+			"url": "https://github.com/meituan-longcat/LongCat-Image"
+		},
+		{
+			"slug": "longcat-video",
+			"label": "LongCat-Video",
+			"date": 1761321848,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Video"
+		},
+		{
+			"slug": "longcat-flash-omni",
+			"label": "LongCat-Flash-Omni",
+			"date": 1761212544,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Omni"
+		},
+		{
+			"slug": "longcat-audio-codec",
+			"label": "LongCat-Audio-Codec",
+			"date": 1760670553,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Audio-Codec"
+		},
+		{
+			"slug": "longcat-flash-thinking",
+			"label": "LongCat-Flash-Thinking",
+			"date": 1758440769,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking"
+		},
+		{
+			"slug": "longcat-flash-chat",
+			"label": "LongCat-Flash-Chat",
+			"date": 1756453190,
+			"url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Chat"
+		}
+	]
+}

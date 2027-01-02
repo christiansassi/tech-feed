@@ -1,0 +1,295 @@
+{
+	"slug": "stabilityai",
+	"label": "Stability AI",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "stable-audio-3-0",
+			"label": "Stable Audio 3.0",
+			"date": 1779289167,
+			"url": "https://stability.ai/news-updates/meet-stable-audio-3-the-model-family-built-for-artistic-experimentation-with-open-weight-models"
+		},
+		{
+			"slug": "same",
+			"label": "SAME",
+			"date": 1778984278,
+			"url": "https://huggingface.co/stabilityai/SAME-S"
+		},
+		{
+			"slug": "sp4d",
+			"label": "SP4D",
+			"date": 1762206208,
+			"url": "https://huggingface.co/stabilityai/sp4d"
+		},
+		{
+			"slug": "stable-audio-2-5",
+			"label": "Stable Audio 2.5",
+			"date": 1757513227,
+			"url": "https://stability.ai/news-updates/stability-ai-introduces-stable-audio-25-the-first-audio-model-built-for-enterprise-sound-production-at-scale"
+		},
+		{
+			"slug": "stable-video-4d-2-0",
+			"label": "Stable Video 4D 2.0",
+			"date": 1747753214,
+			"url": "https://stability.ai/news-updates/stable-video-4d-20-new-upgrades-for-high-fidelity-novel-views-and-4d-generation-from-a-single-video"
+		},
+		{
+			"slug": "stable-audio-open-small",
+			"label": "Stable Audio Open Small",
+			"date": 1747234682,
+			"url": "https://stability.ai/news-updates/stability-ai-and-arm-release-stable-audio-open-small-enabling-real-world-deployment-for-on-device-audio-control"
+		},
+		{
+			"slug": "stable-virtual-camera",
+			"label": "Stable Virtual Camera",
+			"date": 1742313654,
+			"url": "https://stability.ai/news-updates/introducing-stable-virtual-camera-multi-view-video-generation-with-3d-camera-control"
+		},
+		{
+			"slug": "stable-codec-speech-16k",
+			"label": "Stable Codec Speech 16k",
+			"date": 1736502065,
+			"url": "https://huggingface.co/stabilityai/stable-codec-speech-16k"
+		},
+		{
+			"slug": "stable-point-aware-3d",
+			"label": "Stable Point Aware 3D",
+			"date": 1735402765,
+			"url": "https://huggingface.co/stabilityai/stable-point-aware-3d"
+		},
+		{
+			"slug": "stable-diffusion-3-5",
+			"label": "Stable Diffusion 3.5",
+			"date": 1729582197,
+			"url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large"
+		},
+		{
+			"slug": "arabic-stable-lm-2",
+			"label": "Arabic Stable LM 2",
+			"date": 1722241098,
+			"url": "https://huggingface.co/stabilityai/ar-stablelm-2-base"
+		},
+		{
+			"slug": "stable-fast-3d",
+			"label": "Stable Fast 3D",
+			"date": 1721206189,
+			"url": "https://huggingface.co/stabilityai/stable-fast-3d"
+		},
+		{
+			"slug": "stable-video-diffusion-4d",
+			"label": "Stable Video Diffusion 4D",
+			"date": 1721091267,
+			"url": "https://huggingface.co/stabilityai/sv4d"
+		},
+		{
+			"slug": "stable-diffusion-3-medium",
+			"label": "Stable Diffusion 3 Medium",
+			"date": 1717054693,
+			"url": "https://huggingface.co/stabilityai/stable-diffusion-3-medium"
+		},
+		{
+			"slug": "stable-audio-open-1-0",
+			"label": "Stable Audio Open 1.0",
+			"date": 1716527480,
+			"url": "https://huggingface.co/stabilityai/stable-audio-open-1.0"
+		},
+		{
+			"slug": "japanese-stable-lm-2-1-6b",
+			"label": "Japanese Stable LM 2 1.6B",
+			"date": 1714628055,
+			"url": "https://huggingface.co/stabilityai/japanese-stablelm-2-base-1_6b"
+		},
+		{
+			"slug": "cosxl",
+			"label": "CosXL",
+			"date": 1712544750,
+			"url": "https://huggingface.co/stabilityai/cosxl"
+		},
+		{
+			"slug": "stable-lm-2-12b",
+			"label": "Stable LM 2 12B",
+			"date": 1711051532,
+			"url": "https://huggingface.co/stabilityai/stablelm-2-12b"
+		},
+		{
+			"slug": "stable-video-3d",
+			"label": "Stable Video 3D",
+			"date": 1710773499,
+			"url": "https://huggingface.co/stabilityai/sv3d"
+		},
+		{
+			"slug": "stable-code-instruct-3b",
+			"label": "Stable Code Instruct 3B",
+			"date": 1709747181,
+			"url": "https://huggingface.co/stabilityai/stable-code-instruct-3b"
+		},
+		{
+			"slug": "triposr",
+			"label": "TripoSR",
+			"date": 1709211676,
+			"url": "https://huggingface.co/stabilityai/TripoSR"
+		},
+		{
+			"slug": "stable-cascade",
+			"label": "Stable Cascade",
+			"date": 1707242327,
+			"url": "https://huggingface.co/stabilityai/stable-cascade"
+		},
+		{
+			"slug": "stable-video-diffusion-1-1",
+			"label": "Stable Video Diffusion 1.1",
+			"date": 1706888453,
+			"url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1"
+		},
+		{
+			"slug": "stable-lm-2-1-6b",
+			"label": "Stable LM 2 1.6B",
+			"date": 1705592955,
+			"url": "https://huggingface.co/stabilityai/stablelm-2-1_6b"
+		},
+		{
+			"slug": "stable-code-3b",
+			"label": "Stable Code 3B",
+			"date": 1704765838,
+			"url": "https://huggingface.co/stabilityai/stable-code-3b"
+		},
+		{
+			"slug": "stable-zero123",
+			"label": "Stable Zero123",
+			"date": 1702061899,
+			"url": "https://huggingface.co/stabilityai/stable-zero123"
+		},
+		{
+			"slug": "sd-turbo",
+			"label": "SD-Turbo",
+			"date": 1701103280,
+			"url": "https://huggingface.co/stabilityai/sd-turbo"
+		},
+		{
+			"slug": "sdxl-turbo",
+			"label": "SDXL Turbo",
+			"date": 1701098351,
+			"url": "https://huggingface.co/stabilityai/sdxl-turbo"
+		},
+		{
+			"slug": "stable-lm-zephyr-3b",
+			"label": "Stable LM Zephyr 3B",
+			"date": 1700583910,
+			"url": "https://huggingface.co/stabilityai/stablelm-zephyr-3b"
+		},
+		{
+			"slug": "stable-video-diffusion",
+			"label": "Stable Video Diffusion",
+			"date": 1700497140,
+			"url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid"
+		},
+		{
+			"slug": "japanese-stable-diffusion-xl",
+			"label": "Japanese Stable Diffusion XL",
+			"date": 1698823384,
+			"url": "https://huggingface.co/stabilityai/japanese-stable-diffusion-xl"
+		},
+		{
+			"slug": "japanese-stable-clip",
+			"label": "Japanese Stable CLIP",
+			"date": 1698818574,
+			"url": "https://huggingface.co/stabilityai/japanese-stable-clip-vit-l-16"
+		},
+		{
+			"slug": "japanese-stable-vlm",
+			"label": "Japanese Stable VLM",
+			"date": 1698817802,
+			"url": "https://huggingface.co/stabilityai/japanese-stable-vlm"
+		},
+		{
+			"slug": "japanese-stable-lm-beta",
+			"label": "Japanese Stable LM Beta",
+			"date": 1698651816,
+			"url": "https://huggingface.co/stabilityai/japanese-stablelm-base-beta-7b"
+		},
+		{
+			"slug": "japanese-stable-lm-gamma-7b",
+			"label": "Japanese Stable LM Gamma 7B",
+			"date": 1697444114,
+			"url": "https://huggingface.co/stabilityai/japanese-stablelm-base-gamma-7b"
+		},
+		{
+			"slug": "japanese-stable-lm-3b-4e1t",
+			"label": "Japanese Stable LM 3B 4E1T",
+			"date": 1697436298,
+			"url": "https://huggingface.co/stabilityai/japanese-stablelm-3b-4e1t-base"
+		},
+		{
+			"slug": "stable-lm-3b-4e1t",
+			"label": "Stable LM 3B 4E1T",
+			"date": 1695967521,
+			"url": "https://huggingface.co/stabilityai/stablelm-3b-4e1t"
+		},
+		{
+			"slug": "japanese-stable-lm-instruct-alpha-7b-v2",
+			"label": "Japanese Stable LM Instruct Alpha 7B v2",
+			"date": 1695706111,
+			"url": "https://huggingface.co/stabilityai/japanese-stablelm-instruct-alpha-7b-v2"
+		},
+		{
+			"slug": "japanese-instructblip-alpha",
+			"label": "Japanese InstructBLIP Alpha",
+			"date": 1692101220,
+			"url": "https://huggingface.co/stabilityai/japanese-instructblip-alpha"
+		},
+		{
+			"slug": "japanese-stable-lm-alpha-7b",
+			"label": "Japanese Stable LM Alpha 7B",
+			"date": 1691591409,
+			"url": "https://huggingface.co/stabilityai/japanese-stablelm-base-alpha-7b"
+		},
+		{
+			"slug": "stable-lm-base-alpha-v2",
+			"label": "Stable LM Base Alpha v2",
+			"date": 1691123936,
+			"url": "https://huggingface.co/stabilityai/stablelm-base-alpha-7b-v2"
+		},
+		{
+			"slug": "stablecode-alpha-3b",
+			"label": "StableCode Alpha 3B",
+			"date": 1690818221,
+			"url": "https://huggingface.co/stabilityai/stablecode-completion-alpha-3b"
+		},
+		{
+			"slug": "stable-diffusion-xl-1-0",
+			"label": "Stable Diffusion XL 1.0",
+			"date": 1690291551,
+			"url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0"
+		},
+		{
+			"slug": "stable-diffusion-xl-0-9",
+			"label": "Stable Diffusion XL 0.9",
+			"date": 1687188611,
+			"url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-0.9"
+		},
+		{
+			"slug": "stable-lm-alpha",
+			"label": "Stable LM Alpha",
+			"date": 1681192514,
+			"url": "https://huggingface.co/stabilityai/stablelm-base-alpha-7b"
+		},
+		{
+			"slug": "stable-diffusion-x2-latent-upscaler",
+			"label": "Stable Diffusion x2 Latent Upscaler",
+			"date": 1675423442,
+			"url": "https://huggingface.co/stabilityai/sd-x2-latent-upscaler"
+		},
+		{
+			"slug": "stable-diffusion-x4-upscaler",
+			"label": "Stable Diffusion x4 Upscaler",
+			"date": 1669225324,
+			"url": "https://huggingface.co/stabilityai/stable-diffusion-x4-upscaler"
+		},
+		{
+			"slug": "stable-diffusion-vae",
+			"label": "Stable Diffusion VAE",
+			"date": 1665633336,
+			"url": "https://huggingface.co/stabilityai/sd-vae-ft-ema-original"
+		}
+	]
+}

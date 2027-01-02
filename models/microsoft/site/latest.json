@@ -1,0 +1,85 @@
+{
+	"slug": "microsoft",
+	"label": "Microsoft",
+	"updated_at": 1796320853,
+	"models": [
+		{
+			"slug": "mai-transcribe-2-5",
+			"label": "MAI Transcribe 2.5",
+			"date": 1796317328,
+			"url": "https://microsoft.ai/news/mai-transcribe-2-5/"
+		},
+		{
+			"slug": "mai-image-2-7",
+			"label": "MAI Image 2.7",
+			"date": 1794939396,
+			"url": "https://microsoft.ai/news/introducing-mai-image-2-7/"
+		},
+		{
+			"slug": "mai-realtime-1",
+			"label": "MAI Realtime 1",
+			"date": 1794939377,
+			"url": "https://microsoft.ai/news/introducing-mai-realtime-1/"
+		},
+		{
+			"slug": "mai-cyber-2-flash",
+			"label": "MAI Cyber 2 Flash",
+			"date": 1794939334,
+			"url": "https://microsoft.ai/news/introducing-mai-cyber-2-flash/"
+		},
+		{
+			"slug": "mai-code-2",
+			"label": "MAI Code 2",
+			"date": 1794939316,
+			"url": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+		},
+		{
+			"slug": "mai-code-2-flash",
+			"label": "MAI Code 2 Flash",
+			"date": 1794939316,
+			"url": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/"
+		},
+		{
+			"slug": "mai-cyber-1-1-flash",
+			"label": "MAI Cyber 1.1 Flash",
+			"date": 1793113200,
+			"url": "https://microsoft.ai/news/mai-cyber-1-1-flash/"
+		},
+		{
+			"slug": "mai-transcribe-2",
+			"label": "MAI Transcribe 2",
+			"date": 1788444000,
+			"url": "https://microsoft.ai/models/mai-transcribe-2/"
+		},
+		{
+			"slug": "mai-thinking-1",
+			"label": "MAI Thinking 1",
+			"date": 1786550400,
+			"url": "https://microsoft.ai/models/mai-thinking-1/"
+		},
+		{
+			"slug": "mai-voice-2",
+			"label": "MAI Voice 2",
+			"date": 1784823900,
+			"url": "https://microsoft.ai/models/mai-voice-2/"
+		},
+		{
+			"slug": "maira-2-sae",
+			"label": "maira-2-sae",
+			"date": 1750845028,
+			"url": "https://huggingface.co/microsoft/maira-2-sae"
+		},
+		{
+			"slug": "maira-2",
+			"label": "maira-2",
+			"date": 1722266661,
+			"url": "https://huggingface.co/microsoft/maira-2"
+		},
+		{
+			"slug": "rad-dino-maira-2",
+			"label": "rad-dino-maira-2",
+			"date": 1722010034,
+			"url": "https://huggingface.co/microsoft/rad-dino-maira-2"
+		}
+	]
+}

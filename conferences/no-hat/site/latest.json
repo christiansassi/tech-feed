@@ -1,0 +1,16 @@
+{
+	"slug": "no-hat",
+	"label": "No Hat",
+	"updated_at": 1797980591,
+	"edition": {
+		"start": 1822435200,
+		"end": 1822435200,
+		"place": "Bergamo, Italy",
+		"url": "https://www.nohat.it/",
+		"tickets": {
+			"status": "unknown",
+			"url": null
+		}
+	},
+	"icon": "icon.svg"
+}

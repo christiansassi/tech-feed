@@ -1,0 +1,16 @@
+{
+	"slug": "ekoparty",
+	"label": "Ekoparty",
+	"updated_at": 1797202924,
+	"edition": {
+		"start": 1810252800,
+		"end": 1810339200,
+		"place": "Fort Lauderdale, United States",
+		"url": "https://ekoparty.org/",
+		"tickets": {
+			"status": "available",
+			"url": null
+		}
+	},
+	"icon": "icon.png"
+}

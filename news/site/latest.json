@@ -1,0 +1,98 @@
+{
+	"updated_at": 1798916418,
+	"items": [
+		{
+			"id": "8a7c0776a5c4",
+			"title": "Hackers Harvest 23,900+ WhatsApp Business Tokens to Text Customers as Real Businesses",
+			"source": "The Hacker News",
+			"url": "https://thehackernews.com/2027/01/hackers-harvest-23900-whatsapp-business.html",
+			"date": 1798892716,
+			"added_at": 1798894867,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"The Hacker News"
+			],
+			"summary": "Attackers could send WhatsApp messages from the real numbers of banks, stores, and government agencies, using credentials collected in an ongoing campaign against the providers that send messages for businesses, cybersecurity company CloudSEK said today. A message sent with a stolen credential lands in the customer's existing chat with that organization, under its real name and, on verified",
+			"target": null
+		},
+		{
+			"id": "fc60300b7538",
+			"title": "EtherHiding Attack Hides Malware Command-and-Control Servers Across Ethereum and Polygon",
+			"source": "Cyberpress",
+			"url": "https://cyberpress.org/etherhiding-attack-hides-malware-command/",
+			"date": 1798882501,
+			"added_at": 1798884004,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Cyberpress"
+			],
+			"summary": "Threat actors are weaponizing public smart contracts as decentralized dead-drop resolvers, allowing implants to recover replacement command-and-control (C2) endpoints after domain seizures or server takedowns. A December 31 report from Palo Alto Networks Unit 42 examines this tradecraft across Aeternum, Smargaft, ClearFake, and ErrTraffic, which abuse Ethereum-compatible networks, including Polygon and BNB Smart Chain (BSC). […]",
+			"target": null
+		},
+		{
+			"id": "f254f5126b48",
+			"title": "Microsoft MAI Cyber 2 Flash Detects 85% of Vulnerabilities at 11% of AI Model Cost",
+			"source": "Cyberpress",
+			"url": "https://cyberpress.org/microsoft-mai-cyber-2-flash/",
+			"date": 1798879106,
+			"added_at": 1798880405,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Cyberpress"
+			],
+			"summary": "Microsoft has integrated MAI Cyber 2 Flash, a purpose-built security model, into MDASH, its agentic system for discovering exploitable code defects. In internal evaluations, the model achieved an 85.14% discovery task success rate against known security flaws, compared with 90.70% for GPT-6 Cyber, at approximately 11% of the model inference cost. The release targets a […]",
+			"target": null
+		},
+		{
+			"id": "b28bb47515f3",
+			"title": "TRELLIS.3",
+			"source": "Hacker News",
+			"url": "https://news.ycombinator.com/item?id=51148915",
+			"date": 1798823218,
+			"added_at": 1798833604,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Hacker News"
+			],
+			"summary": "A team from Microsoft Research, Tsinghua University, and USTC has introduced TRELLIS.3, a 3D generation model built around a sparse Transformer with 3.88 billion parameters. It works directly on geometry, allowing creators and AI agents to chain object generation, local edits, and surface refinement.",
+			"target": "https://microsoft.github.io/TRELLIS.3/",
+			"intro_from": "page"
+		},
+		{
+			"id": "eaa449a933f3",
+			"title": "Newer Claude seems more willing to implement user tracking",
+			"source": "Hacker News",
+			"url": "https://news.ycombinator.com/item?id=51148557",
+			"date": 1798821510,
+			"added_at": 1798880405,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Hacker News"
+			],
+			"summary": null,
+			"target": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+			"intro_from": "none"
+		},
+		{
+			"id": "50284f133895",
+			"title": "A toy phone sold on Amazon had a hidden program in it to check in and send texts",
+			"source": "Hacker News",
+			"url": "https://news.ycombinator.com/item?id=51144190",
+			"date": 1798791198,
+			"added_at": 1798837204,
+			"hot": false,
+			"coverage": 1,
+			"sources": [
+				"Hacker News"
+			],
+			"summary": "Aaddrick Williams used Claude to find firmware code on a KOKODI PH05 toy phone sold on Amazon that was designed to report a SIM card's IMSI to a server and send texts on command. The code also appeared in firmware for five other phones, and Williams found no way for the toy to connect to a network.",
+			"target": "https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home",
+			"intro_from": "page"
+		}
+	]
+}

@@ -1,0 +1,121 @@
+{
+	"slug": "baidu",
+	"label": "Baidu",
+	"updated_at": 1796094034,
+	"models": [
+		{
+			"slug": "unlimited-svg",
+			"label": "Unlimited-SVG",
+			"date": 1795578042,
+			"url": "https://huggingface.co/baidu/Unlimited-SVG"
+		},
+		{
+			"slug": "ernie-5-5-flash-preview",
+			"label": "ERNIE 5.5 Flash Preview",
+			"date": 1794355200,
+			"url": "https://ernie.baidu.com/release/ernie-5-5-flash-preview/"
+		},
+		{
+			"slug": "ernie-5-5-flash-base",
+			"label": "ERNIE 5.5 Flash Base",
+			"date": 1793836800,
+			"url": "https://ernie.baidu.com/release/ernie-5-5-flash-base/"
+		},
+		{
+			"slug": "unlimited-ocr-2",
+			"label": "Unlimited-OCR-2",
+			"date": 1792987066,
+			"url": "https://huggingface.co/baidu/Unlimited-OCR-2"
+		},
+		{
+			"slug": "unlimited-ocr",
+			"label": "Unlimited-OCR",
+			"date": 1781862033,
+			"url": "https://huggingface.co/baidu/Unlimited-OCR"
+		},
+		{
+			"slug": "nava",
+			"label": "NAVA",
+			"date": 1780021042,
+			"url": "https://huggingface.co/baidu/NAVA"
+		},
+		{
+			"slug": "ernie-image-aes",
+			"label": "ERNIE-Image-Aes",
+			"date": 1779095537,
+			"url": "https://huggingface.co/baidu/ERNIE-Image-Aes"
+		},
+		{
+			"slug": "ernie-5-1",
+			"label": "ERNIE 5.1",
+			"date": 1778284800,
+			"url": "https://ernie.baidu.com/research/posts/ernie-5.1-0508-release/"
+		},
+		{
+			"slug": "ernie-image",
+			"label": "ERNIE-Image",
+			"date": 1776211200,
+			"url": "https://ernie.baidu.com/research/posts/ernie-image/"
+		},
+		{
+			"slug": "qianfan-ocr",
+			"label": "Qianfan-OCR",
+			"date": 1773820123,
+			"url": "https://huggingface.co/baidu/Qianfan-OCR"
+		},
+		{
+			"slug": "ernie-5-0",
+			"label": "ERNIE 5.0",
+			"date": 1770336000,
+			"url": "https://ernie.baidu.com/research/posts/ernie5.0/"
+		},
+		{
+			"slug": "paddleocr-vl-1-5",
+			"label": "PaddleOCR-VL-1.5",
+			"date": 1769644800,
+			"url": "https://ernie.baidu.com/research/posts/paddleocr-vl-1.5/"
+		},
+		{
+			"slug": "ernie-5-0-preview-1120",
+			"label": "ERNIE-5.0-Preview-1120",
+			"date": 1763683200,
+			"url": "https://ernie.baidu.com/research/posts/ernie-5.0-preview-1120-release-on-lmarena/"
+		},
+		{
+			"slug": "ernie-4-5-vl-28b-a3b-thinking",
+			"label": "ERNIE-4.5-VL-28B-A3B-Thinking",
+			"date": 1762819200,
+			"url": "https://ernie.baidu.com/research/posts/ernie-4.5-vl-28b-a3b-thinking/"
+		},
+		{
+			"slug": "ernie-5-0-preview-1022",
+			"label": "ERNIE-5.0-Preview-1022",
+			"date": 1762473600,
+			"url": "https://ernie.baidu.com/research/posts/ernie-5.0-preview-1022-release-on-lmarena/"
+		},
+		{
+			"slug": "paddleocr-vl",
+			"label": "PaddleOCR-VL",
+			"date": 1760572800,
+			"url": "https://ernie.baidu.com/research/posts/paddleocr-vl/"
+		},
+		{
+			"slug": "qianfan-vl",
+			"label": "Qianfan-VL",
+			"date": 1758032292,
+			"url": "https://huggingface.co/baidu/Qianfan-VL-3B"
+		},
+		{
+			"slug": "ernie-4-5-21b-a3b-thinking",
+			"label": "ERNIE-4.5-21B-A3B-Thinking",
+			"date": 1757341111,
+			"url": "https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-Thinking"
+		},
+		{
+			"slug": "ernie-4-5",
+			"label": "ERNIE 4.5",
+			"date": 1751241600,
+			"url": "https://ernie.baidu.com/research/posts/ernie4.5/"
+		}
+	]
+}

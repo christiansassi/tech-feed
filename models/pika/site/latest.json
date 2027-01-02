@@ -1,0 +1,37 @@
+{
+	"slug": "pika",
+	"label": "Pika",
+	"updated_at": 1796034431,
+	"models": [
+		{
+			"slug": "pika-h3-flex",
+			"label": "Pika H3 Flex",
+			"date": 1793232000,
+			"url": "https://pika.art/blog/pika-h3-flex"
+		},
+		{
+			"slug": "pika-soundtrack",
+			"label": "Pika Soundtrack",
+			"date": 1786665600,
+			"url": "https://pika.art/blog/pika-audio-models"
+		},
+		{
+			"slug": "pika-music",
+			"label": "Pika Music",
+			"date": 1786665600,
+			"url": "https://pika.art/blog/pika-audio-models"
+		},
+		{
+			"slug": "pika-sfx",
+			"label": "Pika SFX",
+			"date": 1786665600,
+			"url": "https://pika.art/blog/pika-audio-models"
+		},
+		{
+			"slug": "pika-speech",
+			"label": "Pika Speech",
+			"date": 1786665600,
+			"url": "https://pika.art/blog/pika-audio-models"
+		}
+	]
+}

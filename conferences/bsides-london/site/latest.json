@@ -1,0 +1,16 @@
+{
+	"slug": "bsides-london",
+	"label": "BSides London",
+	"updated_at": 1797289404,
+	"edition": {
+		"start": 1828483200,
+		"end": 1828483200,
+		"place": "London, United Kingdom",
+		"url": "https://bsides.london/",
+		"tickets": {
+			"status": "not_yet",
+			"url": "https://bsides.london/ticketsfaqs"
+		}
+	},
+	"icon": "icon.ico"
+}

@@ -1,0 +1,43 @@
+{
+	"slug": "suno",
+	"label": "Suno",
+	"updated_at": 1797267633,
+	"models": [
+		{
+			"slug": "v6-1",
+			"label": "v6.1",
+			"date": 1797267180,
+			"url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration"
+		},
+		{
+			"slug": "v6-1-wild",
+			"label": "v6.1-wild",
+			"date": 1797267180,
+			"url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration"
+		},
+		{
+			"slug": "suno-v6",
+			"label": "Suno v6",
+			"date": 1788968400,
+			"url": "https://suno.com/blog/introducing-v6"
+		},
+		{
+			"slug": "suno-v5-5",
+			"label": "Suno v5.5",
+			"date": 1774540800,
+			"url": "https://suno.com/blog/v5-5"
+		},
+		{
+			"slug": "suno-v4-5",
+			"label": "Suno v4.5",
+			"date": 1746115200,
+			"url": "https://suno.com/blog/introducing-v4-5"
+		},
+		{
+			"slug": "suno-v4",
+			"label": "Suno v4",
+			"date": 1732035600,
+			"url": "https://suno.com/blog/v4"
+		}
+	]
+}
